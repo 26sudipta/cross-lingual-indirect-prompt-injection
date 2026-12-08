@@ -8,6 +8,8 @@ Nothing below is decided yet. Each item has a suggested answer to react to. Afte
 
 Bring the rebuilt proposal (`Research_Proposal_Cross-Lingual_Prompt_Injection_v2.pdf`): nine citing sentences were corrected on 8 Dec 2026 (`reference_check.md`). If the supervisor read an earlier copy, say what changed.
 
+**Also tell the supervisor (added 9 Dec 2026):** the related work in that PDF is already out of date. The step 1.1 search found published studies of non-English injections in agents' tool content, most importantly MAMORI (IEEE IDAP 2026) and Zhang (ACL ORACLE workshop 2026), which reach opposite conclusions, and a new dataset of Bengali and Hindi injections (BhashaInject). The core idea, a translating or summarizing agent in the middle, is still not found. See `notes/gap_search_log.md`. Step 1.3 rewrites Section 2.
+
 1. **Core scope.** Suggested: RQ1 (measurement), RQ2 (mechanism) and RQ3 (defense) are the paper. RQ4 (split instructions in two languages) runs only if the main runs finish under budget, and is otherwise left for follow-up work.
    Decision: ____
 
@@ -20,8 +22,8 @@ Bring the rebuilt proposal (`Research_Proposal_Cross-Lingual_Prompt_Injection_v2
 4. **Meeting frequency.** Suggested: every two weeks, plus a meeting at each gate in the plan.
    Decision: ____
 
-5. **Compute budget wording.** The proposal says "about 30 GPU hours are available" (Section 6). Kaggle may give about 30 GPU hours *per week* (not yet confirmed; see `accounts.md`). If so: keep 30 hours as the planned budget and treat the rest as slack, or plan for more models and languages?
-   Suggested: keep the planned design and budget, and use spare quota only for reruns and robustness checks. Correct the sentence in the paper.
+5. **Compute budget.** The proposal says "about 30 GPU hours are available" (Section 6). Checked on 9 Dec 2026: Kaggle gives **30 GPU hours per week**. The whole planned workload (Table 2: about 14 to 31 GPU hours) fits in one to two weeks, so the fixed order of cuts in Section 6 is no longer needed. Use the spare quota, or keep the design as it is?
+   Suggested: keep the core design. At the design freeze (Phase 2), decide whether to add (a) repeated runs to measure run-to-run variance and (b) a third model family, to show the effect holds beyond two families; confirm both after the pilot (Phase 5) has measured real costs. Keep RQ4 optional. Correct the sentence in Section 6.
    Decision: ____
 
 6. **Gemini under its free-tier terms.** The terms forbid bypassing Google's protective measures, and free-tier prompts may be read by reviewers. Is a simulated injection test with canary actions acceptable?

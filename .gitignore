@@ -1,6 +1,7 @@
 # Secrets: keys live in Kaggle Secrets or environment variables, never here
 .env
 .env.*
+keys
 *.key
 kaggle.json
 credentials.json

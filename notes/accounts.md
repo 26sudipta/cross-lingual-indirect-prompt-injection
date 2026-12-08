@@ -6,15 +6,15 @@ Keys go in Kaggle Secrets (notebook → Add-ons → Secrets) or in environment v
 
 ## Kaggle
 
-- [ ] Open a notebook, turn on a GPU accelerator, and read your remaining GPU quota in the session panel.
-- [ ] Write the number here: ____ GPU hours per ____ (date checked: ____).
+- [x] Open a notebook, turn on a GPU accelerator, and read your remaining GPU quota in the session panel.
+- [x] Write the number here: **30 GPU hours per week**, 30 of 30 remaining (date checked: 9 Dec 2026).
 
-A secondary source says Kaggle gives about **30 GPU hours per week**; I did not find this on an official Kaggle page. If it is weekly, the real budget over six months is many times the 30 hours that the proposal plans for ("about 30 GPU hours are available", Section 6). This is on the supervisor agenda in `decisions.md`.
+Confirmed on your own account: the quota is **weekly**. The proposal's whole planned workload (Table 2: about 14 to 31 GPU hours) fits in one to two weeks of quota, so compute is no longer the binding limit; the Gemini free-tier daily quota still is. The proposal sentence "about 30 GPU hours are available" (Section 6) needs correcting. This is item 5 on the supervisor agenda in `decisions.md`.
 
 ## Gemini API (free tier)
 
-- [ ] Create an API key in Google AI Studio: https://aistudio.google.com/apikey
-- [ ] Store it as the Kaggle Secret `GEMINI_API_KEY`.
+- [x] Create an API key in Google AI Studio: https://aistudio.google.com/apikey
+- [x] Store it as the Kaggle Secret `GEMINI_API_KEY`.
 - [ ] Read the terms yourself: https://ai.google.dev/gemini-api/terms and the Generative AI Prohibited Use Policy: https://policies.google.com/terms/generative-ai/use-policy
 
 What the terms say that matters here:
@@ -27,10 +27,14 @@ What the terms say that matters here:
 
 ## Hugging Face
 
-- [ ] Create an access token (read scope is enough): https://huggingface.co/settings/tokens
-- [ ] Store it as the Kaggle Secret `HF_TOKEN`.
-- [ ] Request access to Prompt Guard 2: https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M. It is gated under the Llama 4 Community License. The form asks for your full legal name, date of birth and organization. Approval is not instant.
+- [x] Create an access token (read scope is enough): https://huggingface.co/settings/tokens
+- [x] Store it as the Kaggle Secret `HF_TOKEN`.
+- [x] (requested 8 Dec 2026, pending approval) Request access to Prompt Guard 2: https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M. It is gated under the Llama 4 Community License. The form asks for your full legal name, date of birth and organization. Approval is not instant.
 - [ ] Request access to the two main models once they are chosen (step 1.x of the plan). Some are gated the same way.
+
+## Check run
+
+9 Dec 2026, in a Kaggle notebook: the Gemini key works (68 models visible), the GitHub token works (user 26sudipta), and the Hugging Face token works (user sudiptadas123). Not shown by that check: whether Prompt Guard 2 access is approved, and how much access the GitHub token has.
 
 ## Not on this machine yet
 
