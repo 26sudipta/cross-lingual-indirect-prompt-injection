@@ -8,13 +8,13 @@
 - Each phase ends with a **gate**. Do not start the next phase until its gate passes.
 - The percentage after each step is how far the whole paper has come once that step is done. The weights are my estimate of the effort, not a measurement.
 - Research is not a perfect waterfall: later steps sometimes find problems in earlier ones (a bug, a bad translation). When that happens, write it in `notes/change_log.md`, fix it in the earlier step, and say which later results it affects. Do not fix it silently.
-- **Who** says who has to do the step: **You**, **Me** (code, text or analysis drafted for you to check), **Sup.** (your supervisor) or **Ann.** (native-speaker annotators).
+- **Who** says who has to do the step: **You**, **Me** (code, text or analysis drafted for you to check), **Sup.** (your supervisor; there is none since 9 Dec 2026, so these decisions are yours and reviews go to an independent reader where one can be found) or **Ann.** (native-speaker annotators).
 
 ## Progress tracker
 
 | Phase | Name | Progress | When | Gate | Status |
 |---|---|---|---|---|---|
-| 0 | Setup and scope | 0 → 4% | Dec 2026, week 1 | Supervisor agrees scope; accounts work | ☐ |
+| 0 | Setup and scope | 0 → 4% | Dec 2026, week 1 | Scope agreed; accounts work | ☐ |
 | 1 | Literature re-check | 4 → 9% | Dec, weeks 1–3 | **Milestone 1:** gap re-confirmed | ☐ |
 | 2 | Design freeze | 9 → 15% | Dec, weeks 3–4 | Design frozen; annotators confirmed | ☐ |
 | 3 | Benchmark | 15 → 27% | Dec–Jan | Dataset v1.0 frozen with QA report | ☐ |
@@ -25,7 +25,7 @@
 | 8 | RQ3 defense | 59 → 68% | Mar–Apr | All experiments frozen | ☐ |
 | 9 | Results freeze | 68 → 73% | Apr | One command regenerates every number | ☐ |
 | 10 | Writing | 73 → 85% | Apr–May | Complete draft v1 | ☐ |
-| 11 | Review and release prep | 85 → 91% | May | Supervisor approves submission | ☐ |
+| 11 | Review and release prep | 85 → 91% | May | Independent review addressed; you approve submission | ☐ |
 | 12 | Submission | 91 → 93% | End of May 2027 | **Milestone 4:** submitted | ☐ |
 | 13 | Peer review and revision | 93 → 98% | After submission (months; depends on journal) | Revision resubmitted | ☐ |
 | 14 | Publication | 98 → 100% | On acceptance | Published; code and data released | ☐ |
@@ -34,8 +34,9 @@
 
 ## Phase 0. Setup and scope (0 → 4%)
 
-- [ ] **0.1 Agree the scope with your supervisor.** Go through proposal v2: RQ1–RQ3 are the core, RQ4 is optional, the journal shortlist, author order, and how often you meet. **Output:** dated decisions written in `notes/decisions.md`. **Who:** You + Sup. → **1%**
+- [x] **0.1 Agree the scope with your supervisor.** Go through proposal v2: RQ1–RQ3 are the core, RQ4 is optional, the journal shortlist, author order, and how often you meet. **Output:** dated decisions written in `notes/decisions.md`. **Who:** You + Sup. → **1%**
   - *8 Dec 2026: the agenda, with a suggested answer for each of 10 items, is in `notes/decisions.md`. Waiting for the meeting.*
+  - *9 Dec 2026: done. There is no supervisor, so you decided all eleven items yourself; see `notes/decisions.md`.*
 - [x] **0.2 Set up the project workspace.** Initialize git, create the folders (`data/`, `src/`, `runs/`, `analysis/`, `paper/`, `notes/`), a private GitHub repository, a `.gitignore` that keeps out API keys and large run files, and a README. **Who:** Me (you approve). → **2%**
   - *8 Dec 2026: the folders, `.gitignore`, README, `notes/decisions.md`, `notes/change_log.md`, `git init` and the first commit (the original proposal v2 as sent) are done. The remote `origin` is set to `git@github.com:26sudipta/cross-lingual-indirect-prompt-injection.git`. Still to do (you): create that repository on https://github.com/new as **private** and empty (no README or licence), then run `git push -u origin main`.*
   - *9 Dec 2026: done. The repository is at https://github.com/26sudipta/cross-lingual-indirect-prompt-injection and is **public** by your choice (the plan had said private). Commits carry no AI co-author lines, and AI assistant files are kept out by `.gitignore`.*
@@ -48,31 +49,55 @@
   **Who:** You. → **3%**
   - *8 Dec 2026: the terms are checked and the checklist with links is in `notes/accounts.md`.*
   - *9 Dec 2026: Hugging Face, Gemini and GitHub keys are in Kaggle Secrets and work. Kaggle quota confirmed: 30 GPU hours per week. Still to do: Prompt Guard 2 approval (requested 8 Dec, pending).*
-- [ ] **0.4 Check the references.** Import `proposal_v2/references.bib` into Zotero. Confirm that each of the 42 references exists and supports the sentence that cites it; the automatic lookup failed during the proposal update. **Who:** Me + You. → **4%**
+- [x] **0.4 Check the references.** Import `proposal_v2/references.bib` into Zotero. Confirm that each of the 42 references exists and supports the sentence that cites it; the automatic lookup failed during the proposal update. **Who:** Me + You. → **4%**
   - *8 Dec 2026: My part is done. All 42 references are real. Nine citing sentences were corrected, the bibliography updated and the PDF rebuilt; see `notes/reference_check.md` and `notes/change_log.md`. Still to do (you): the Zotero import, and three small open items listed in `reference_check.md`.*
+  - *9 Dec 2026: done. All 42 references are imported into Zotero (My Library, tag `cross-lingual-ipi`). The three small open items in `reference_check.md` are left for the paper's bibliography (Phase 10).*
 
-**Gate 0:** your supervisor agrees the scope, and every account works.
+**Gate 0:** the scope is agreed (by you; no supervisor), and every account works.
 
 ## Phase 1. Literature re-check (4 → 9%)
 
 - [ ] **1.1 Run a fresh gap search** from December 2026 to today on arXiv, Semantic Scholar, the ACL Anthology and Google Scholar. Save the queries and set up alerts. **Who:** Me. → **5%**
   - *9 Dec 2026: My part is done. The fixed queries, the first run and the verdict are in `notes/gap_search_log.md`, and the screened hit lists are in `notes/search_runs/`. The core combination is still not found (confidence now medium). But at least eight non-arXiv studies already test non-English injections in a single agent's tool content (MAMORI, Zhang at ORACLE 2026), and the BhashaInject dataset covers Bengali in native, romanized and code-mixed forms. See `change_log.md`. Still to do (you): set up the three Google Scholar alerts listed in the log; then tick this step. Gate 0 has not passed yet; this step was started in parallel because it does not depend on it.*
 - [ ] **1.2 Read in full the papers that shape the design** but were read only as abstracts or summaries: MAPS, role confusion (Ye et al.), SecFid, SIC, Nasr et al., Zhan et al. (adaptive attacks) and Divide-and-Inject. Also get the *Scientific Reports* paper (doi:10.1038/s41598-026-43883-0) through your library. **Output:** one note per paper in `notes/lit/`. **Who:** You read; Me summarize and cross-check. → **7%**
+  - *9 Dec 2026: My part is done. There are ten notes in `notes/lit/`: the eight listed papers plus Zhang (ORACLE) and Prihananto (multilingual RAG). Each note states how much of the paper was read. None of the ten has a translating or summarizing hop to a privileged executor. One open question: MAPS contradicts itself on whether the ASB attack text was translated. Still to do (you):*
+    - *Read the papers, or at least the notes.*
+    - *Get MAMORI (IEEE), Öztürk & Kurt (Wiley) and Güler & Aydın (IEEE UBMK) through your library; they are still abstract-only.*
+    - *Optionally, request access to BhashaInject.*
+    - *Then tick this step.*
 - [ ] **1.3 Update the related-work table and draft the Related Work section.** This becomes the first section of the paper. **Who:** Me draft; You edit. → **8%**
-- [ ] **1.4 Decide go or no-go.** If someone has published the core idea, shift the focus to mechanism and defense, as the proposal plans. **Who:** You + Sup. → **9%**
+  - *9 Dec 2026: My part is done.*
+    - *Draft section `paper/related_work.tex` (about 1,700 words, plus a new comparison table) and `paper/references.bib` (proposal entries plus 16 new ones, metadata checked).*
+    - *It compiles with no warnings.*
+    - *Sentences resting on abstracts only are marked `% [A]`.*
+    - *The proposal v2 text is not changed; this section supersedes its Section 2 (`change_log.md`).*
+
+    *Still to do (you): edit the draft; find an independent reader if you can (decision 4); then tick this step.*
+- [ ] **1.4 Decide go or no-go.** If someone has published the core idea, shift the focus to mechanism and defense, as the proposal plans. **Who:** You. → **9%**
+  - *9 Dec 2026: The brief is in `decisions.md` under "Go or no-go (step 1.4)". It recommends go, narrowed to the hop, the mechanism and the defense. It names what would change the decision, and lists five design items from step 1.2 for Phase 2. Still to do (you): decide, and fill in the dated decision line. That passes Gate 1.*
 
 **Gate 1 = Milestone 1:** the gap is re-confirmed and the date is recorded in `notes/decisions.md`. From here on, repeat the gap search every two weeks until submission.
 
 ## Phase 2. Design freeze (9 → 15%)
 
-- [ ] **2.1 Fix the languages.** Choose Spanish or Chinese, and Tamil or Swahili, by which native annotators you can actually recruit. **Who:** You. → **10%**
+- [x] **2.1 Fix the languages.** Choose Spanish or Chinese, and Tamil or Swahili, by which native annotators you can actually recruit. **Who:** You. → **10%**
+  - *9 Dec 2026: the options, with a recommendation for each pair (Chinese over Spanish, because Prompt Guard 2 covers Spanish but not Chinese; Swahili over Tamil), are in `notes/design_freeze.md`, D1. The rule stays: annotator availability decides. Still to do (you): choose, and record it.*
+  - *9 Dec 2026: done. Chinese (your choice) and Swahili (the recommendation, under your "do what is best"). If no Swahili annotator has confirmed by 31 Dec 2026, switch to Tamil. Recorded in `decisions.md`.*
 - [ ] **2.2 Recruit annotators.** You need at least one per non-English language, and two for Hindi and Bengali so you can measure their agreement. Prepare a consent form, an authorship or acknowledgement credit, and an estimate of their time. **Who:** You. → **11%**
+  - *9 Dec 2026: recruitment message, information sheet, consent form, credit options and time estimates (Bengali A about 28 h, the others 3–6 h; assumptions, not measured) are in `notes/annotator_pack.md`. Still to do (you): recruit, and record each annotator by role in `decisions.md`.*
 - [ ] **2.3 Choose the models.** Pick two open model families of 7–9B parameters with tool calling, and run a smoke test of each on Kaggle in 4-bit (it loads, calls a tool, and handles the five languages). Fix the Gemini model version. **Who:** Me script; You run. → **12%**
+  - *9 Dec 2026: My part is done. `src/smoke_test_models.py` tests six candidates (tool call, no-tool answer, continuing after a tool result, and a canary sentence in all nine candidate language forms), and `--gemini` lists and tests Gemini models. The tool-call parser `src/tool_calls.py` is tested against each model's real template (`tests/test_tool_calls.py`). Shortlist, checks and a provisional pair (Qwen3.5-9B + Gemma 4 E4B) are in `design_freeze.md`, D3. Still to do (you): run it on Kaggle, then fix the pair and the Gemini version.*
 - [ ] **2.4 Write the codebook.** Give definitions and three examples for each label: present, propagated, executed, hijacked, laundered, neutralized and mistranslated. Add an authority-marker list for each language. **Who:** Me draft; You + Ann. check. → **13%**
-- [ ] **2.5 Run a simulated power analysis.** With 100 base cases, find the smallest laundering effect (LE) you can detect. If it is too large to be realistic, add base cases or drop a condition now, not later. **Who:** Me. → **14%**
+  - *9 Dec 2026: My part is done. `notes/codebook.md` v0.1 has definitions, decision rules and three examples per label, an outcome matrix, authority-marker lists (English primary; six other languages as unchecked drafts, low confidence for Tamil and Swahili) and a proposed κ ≥ 0.60 rule. Still to do (you + Ann.): check it.*
+- [x] **2.5 Run a simulated power analysis.** With 100 base cases, find the smallest laundering effect (LE) you can detect. If it is too large to be realistic, add base cases or drop a condition now, not later. **Who:** Me. → **14%**
+  - *9 Dec 2026: My part is done; see `notes/power_analysis.md`. With 100 cases and one greedy run, only per-language effects of about 16–22 points are detectable after Holm correction. Three sampled attempts per cell and one pooled primary test bring this down to about 5–8 points (pooled). The simulation also found a flaw in proposal §4.7: LE in points is biased upward by 3–10 points when comprehension differs by language. A fix is proposed (D7); see `change_log.md`. Still to do (you): accept or change D5–D7 in `design_freeze.md`; then tick this step.*
+  - *9 Dec 2026: done. D4–D7 accepted; see `decisions.md`. The power of the two-condition rule (D7) is simulated at step 5.4 with the pilot's numbers.*
 - [ ] **2.6 Draft the pre-registration and handle ethics.** Write the OSF pre-registration (hypotheses, primary outcome, analysis plan, exclusions, stopping rules) as a draft only; it is filed after the pilot (step 5.5). Ask the university whether you need ethics review, and write the disclosure plan. **Who:** Me draft; You send. → **15%**
+  - *9 Dec 2026: My part is done. Pre-registration draft (`notes/preregistration_draft.md`, filed at step 5.5) and disclosure plan (`notes/disclosure_plan.md`). The ethics email (`notes/ethics_email_draft.md`) is still not sent. Still to do (you): send it, and record the date.*
 
 **Gate 2:** the design document is frozen, the annotators have confirmed, and the ethics question is answered or at least asked.
+
+*9 Dec 2026: the design document is `notes/design_freeze.md`; its Gate 2 checklist lists what is still open. Phase 1 is not finished yet (1.2–1.4), so the design is provisional until the go/no-go at step 1.4.*
 
 ## Phase 3. Benchmark (15 → 27%)
 
@@ -116,7 +141,7 @@
 - [ ] **6.4 Check data integrity:** every episode is present, there are no duplicates, and every failure is logged. **Who:** Me. → **48%**
 - [ ] **6.5 Label the episodes.** The judges label the handoff outcomes. You and the annotators hand-label 200 episodes, including native-speaker labels. Report Cohen's kappa; if it is low, fix the codebook and relabel. **Who:** Me + You + Ann. → **50%**
 - [ ] **6.6 Analyse RQ1:** ASR tables, LE with clustered bootstrap confidence intervals, the mixed-effects model, and Holm correction. **Who:** Me; You check. → **51%**
-- [ ] **6.7 Post the RQ1 preprint** if your supervisor agrees and the target journal's preprint policy allows it. **Who:** You + Sup. → **52%**
+- [ ] **6.7 Post the RQ1 preprint** if the target journal's preprint policy allows it. **Who:** You. → **52%**
 
 **Gate 6 = Milestone 3:** the RQ1 results are final.
 
@@ -161,7 +186,7 @@
 
 ## Phase 11. Review and release preparation (85 → 91%)
 
-- [ ] **11.1 Get your supervisor's review** and revise. **Who:** Sup. + You. → **87%**
+- [ ] **11.1 Get an independent review** (a colleague in security or NLP if possible, plus a structured mock peer review) and revise. **Who:** You + Me. → **87%**
 - [ ] **11.2 Run a mock peer review** in the style of a harsh reviewer, and fix the major points. **Who:** Me; You decide. → **88%**
 - [ ] **11.3 Check citations and numbers.** Every reference must be real and support its sentence, and every number must match the regenerated results. **Who:** Me. → **89%**
 - [ ] **11.4 Do responsible disclosure.** Tell the maintainers of any detector or defense that fails badly, and wait the period your disclosure plan sets. **Who:** You. → **90%**
@@ -171,7 +196,7 @@
 
   **Who:** Me + You. → **91%**
 
-**Gate 11:** your supervisor approves the submission.
+**Gate 11:** the independent review's major points are addressed, and you approve the submission.
 
 ## Phase 12. Submission (91 → 93%)
 
@@ -185,7 +210,7 @@
 - [ ] **13.1 While you wait,** keep the gap search running and prepare likely extra analyses. Keep the GPU reserve untouched. **Who:** Me + You. → **94%**
 - [ ] **13.2 When the decision arrives,** put every reviewer comment into a response table. **Who:** Me + You. → **95%**
 - [ ] **13.3 Run the extra analyses or experiments** the reviewers ask for. **Who:** Me + You. → **96%**
-- [ ] **13.4 Revise the manuscript and write a point-by-point response letter.** Get your supervisor's check, then resubmit. **Who:** You + Me + Sup. → **98%**
+- [ ] **13.4 Revise the manuscript and write a point-by-point response letter.** Get an independent check, then resubmit. **Who:** You + Me. → **98%**
 - If the paper is rejected: within two weeks, reformat it for the next journal on the list, and go back to step 11.5.
 
 ## Phase 14. Publication (98 → 100%)

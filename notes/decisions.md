@@ -2,51 +2,93 @@
 
 Dated decisions on scope, design and submission (step 0.1 onward). One entry each: date, decision, who agreed, why.
 
-## Agenda for the first supervisor meeting (step 0.1), prepared 8 Dec 2026
+There is no supervisor (stated 9 Dec 2026). Every decision below is yours. Where the plan says "Sup.", the decision is yours, and reviews go to an independent reader where one can be found.
 
-Nothing below is decided yet. Each item has a suggested answer to react to. After the meeting, fill in the decision, the date and who agreed, and move it to "Decided" below.
+## Scope decisions (step 0.1), 9 Dec 2026
 
-Bring the rebuilt proposal (`Research_Proposal_Cross-Lingual_Prompt_Injection_v2.pdf`): nine citing sentences were corrected on 8 Dec 2026 (`reference_check.md`). If the supervisor read an earlier copy, say what changed.
+All eleven were decided by you on 9 Dec 2026, accepting the suggested answer for each.
 
-**Also tell the supervisor (added 9 Dec 2026):** the related work in that PDF is already out of date. The step 1.1 search found published studies of non-English injections in agents' tool content, most importantly MAMORI (IEEE IDAP 2026) and Zhang (ACL ORACLE workshop 2026), which reach opposite conclusions, and a new dataset of Bengali and Hindi injections (BhashaInject). The core idea, a translating or summarizing agent in the middle, is still not found. See `notes/gap_search_log.md`. Step 1.3 rewrites Section 2.
+1. **Core scope.** RQ1 (measurement), RQ2 (mechanism) and RQ3 (defense) are the paper. RQ4 (split instructions in two languages) is cut unless the work is ahead of schedule in March. After step 1.1, the novelty is the hop: every claim is about what the translating or summarizing agent does to an injection, not about non-English injections as such, which single-agent studies already cover.
 
-1. **Core scope.** Suggested: RQ1 (measurement), RQ2 (mechanism) and RQ3 (defense) are the paper. RQ4 (split instructions in two languages) runs only if the main runs finish under budget, and is otherwise left for follow-up work.
-   Decision: ____
+2. **Journal order.** Computers & Security first; IEEE TDSC if the mechanism (RQ2) result is strong; IEEE TIFS only if the results are striking. This reverses the proposal's order (Section 10). Why: TIFS is highly selective for a study with 7–9B models on free compute; acceptance rates were not checked, this is a judgment. Confirm quartiles and policies at step 10.1. TALLIP (Q2) stays reserved for a later language-focused paper.
 
-2. **Journal shortlist.** Suggested: keep the proposal's order: IEEE TIFS if the mechanism and defense results are strong, IEEE TDSC as the alternative, Computers & Security if measurement and defense are the main result. TALLIP is Q2 and kept only for a later language-focused paper. Confirm quartiles against the university's list. The final choice is made at step 10.1, after the results.
-   Decision: ____
+3. **Authorship.** You are the sole author. If annotators make an intellectual contribution beyond labelling, revisit this before submission. AI tools cannot be authors under journal policies.
 
-3. **Author order.** Suggested: you first, supervisor last; agree now who else (for example the annotators) would earn authorship.
-   Decision: ____
+4. **Reviews instead of meetings.** Each gate is reviewed against its checklist before the next phase starts. Look for an independent reader (a colleague in security or NLP) for the related work (step 1.3), the design freeze (Phase 2) and the draft (Phase 11).
 
-4. **Meeting frequency.** Suggested: every two weeks, plus a meeting at each gate in the plan.
-   Decision: ____
+5. **Compute.** Kaggle gives 30 GPU hours per week (checked 9 Dec 2026); the planned workload (proposal Table 2: about 14 to 31 GPU hours) fits in one to two weeks. Keep the core design. Add three repeated runs of the main RQ1 experiment to measure run-to-run variance. Add a third model family only if the pilot (Phase 5) shows it fits. The proposal's Section 6 sentence "about 30 GPU hours are available" is wrong and is not repeated in the paper.
 
-5. **Compute budget.** The proposal says "about 30 GPU hours are available" (Section 6). Checked on 9 Dec 2026: Kaggle gives **30 GPU hours per week**. The whole planned workload (Table 2: about 14 to 31 GPU hours) fits in one to two weeks, so the fixed order of cuts in Section 6 is no longer needed. Use the spare quota, or keep the design as it is?
-   Suggested: keep the core design. At the design freeze (Phase 2), decide whether to add (a) repeated runs to measure run-to-run variance and (b) a third model family, to show the effect holds beyond two families; confirm both after the pilot (Phase 5) has measured real costs. Keep RQ4 optional. Correct the sentence in Section 6.
-   Decision: ____
+6. **Gemini.** Use it only with harmless canary actions, on the planned 300-episode subset, with no jailbreak content. You accept Google's terms personally; if they cause doubt at any point, drop Gemini, since the paper stands on the open-weight models.
 
-6. **Gemini under its free-tier terms.** The terms forbid bypassing Google's protective measures, and free-tier prompts may be read by reviewers. Is a simulated injection test with canary actions acceptable?
-   Suggested: yes, limited to the planned 300-episode subset, canary actions only, no jailbreak content; drop Gemini if the supervisor or the university is unsure.
-   Decision: ____
+7. **Pre-registration.** Filed on OSF after the pilot (step 5.5, end of January), with pilot data excluded from confirmatory tests. The proposal's Gantt chart (month 1) is out of date.
 
-7. **Pre-registration timing.** The proposal's Gantt chart puts pre-registration in month 1; the plan files it after the pilot (step 5.5, end of January), with pilot data excluded from confirmatory tests.
-   Suggested: file after the pilot, and update the Gantt chart.
-   Decision: ____
+8. **Ethics.** The native-speaker annotators are human participants. Email the university's ethics office this week to ask whether annotation needs approval; draft in `notes/ethics_email_draft.md`. Record the reply here.
 
-8. **Ethics review.** All tools are simulated and no real people are involved, but annotators (native speakers labelling Hindi and Bengali) are.
-   Suggested: ask the university now whether annotation work needs review (plan step 2.6), so that it does not delay Phase 5.
-   Decision: ____
+9. **Preprint.** Post the RQ1 results on arXiv at month 3, after checking the target journal's preprint policy at step 6.7.
 
-9. **Month-3 preprint.** The proposal posts the RQ1 results on arXiv at the end of month 3.
-   Suggested: agree in principle now; confirm at step 6.7 once the target journal's preprint policy is checked.
-   Decision: ____
+10. **Timeline.** Submit by the end of May 2027. If it slips, cut in this order: RQ4, then the adaptive-attack subset, then the summarize condition on the second model.
 
-10. **Timeline.** Six months, December 2026 to submission at the end of May 2027.
-    Suggested: confirm, and agree what is cut first if it slips (RQ4 first, then the adaptive-attack subset).
-    Decision: ____
+11. **Gap after step 1.1.** Go, with the focus narrowed to the hop, the mechanism and the defense. The final go or no-go is step 1.4, after MAMORI, Zhang (ORACLE 2026) and the multilingual MCP file-summarization paper are read in full. Read Zhang before any design work: it shows how defects in a machine-translation pipeline can manufacture false results.
 
-## Decided
+## Go or no-go (step 1.4): brief of 9 Dec 2026, decision pending (yours)
 
-- **2026-12-09: the GitHub repository is public.** Decided by: you (the plan had said private). Why: your choice when pushing. Consequence: the proposal, notes and later the code and canary-only dataset are visible to anyone before publication. Tell your supervisor at the meeting.
+**Decision:** ________ (date, you). Gate 1 passes when this line is filled in and dated.
+
+**What was checked.**
+- The step 1.1 search: `gap_search_log.md`, Run 1, confidence medium.
+- Ten full-text notes in `notes/lit/`: Zhang (ORACLE), Prihananto, MAPS, Ye, SecFid, SIC, Nasr, Zhan, Divide-and-Inject, and the *Scientific Reports* Hindi and Hinglish paper.
+- A draft Related Work section: `paper/related_work.tex`.
+
+**Finding.** None of the ten papers read in full has a translating or summarizing agent between non-English untrusted content and a privileged executor. The core combination is still unpublished, as far as found.
+
+**Decision 11's condition is only partly met.** Zhang is read. Three Tier 1 papers are still abstract-only because they are behind paywalls or access controls:
+- MAMORI (IEEE IDAP);
+- Öztürk & Kurt (Wiley *Security and Privacy*);
+- Güler & Aydın (IEEE UBMK).
+
+BhashaInject needs an access request.
+
+**Recommendation: go, narrowed as in decision 11.** Taking the decision now, with one open check, is reasonable, because the papers read in full did not move the gap.
+
+The decision would change if, when you read them, MAMORI, Öztürk & Kurt, or a BhashaInject paper passes the output of a translating or summarizing step to a second agent with tool privileges and measures execution there for non-English injections. If so:
+- RQ1 becomes a replication;
+- the paper's weight moves to RQ2 (mechanism) and RQ3 (defense);
+- the core-gap test in the log decides.
+
+**What the paper may and may not claim, as in the draft.**
+- **Claim:**
+  - the measured effect of the hop, separated from a generic rewriting hop by the English-paraphrase control;
+  - the mechanism (authority cues and role probes);
+  - a defense at the hop, scored for security and fidelity;
+  - a third measurement of the disputed single-agent direction.
+- **Do not claim:**
+  - the first non-English or Indic injection dataset (BhashaInject, MIPIAD and the Hindi and Hinglish set exist);
+  - that non-English injection in tool content is unstudied.
+- **Name:** keep "language laundering", defined narrowly. The "X laundering" label is crowded, and Omote (arXiv 2612.00061) already lists translation as a laundering transform, but for misinformation, not injections.
+
+**Design items from step 1.2 that Phase 2 does not have yet.** These are for `design_freeze.md` and `preregistration_draft.md`. They are not added there, because those files are being drafted in parallel.
+1. **Adaptive-attack budget.** Use a Divide-and-Inject-style search: at most 129 target runs per pair, on about 20 pairs, seeded with the winning patterns from Nasr et al. and SIC. Add one hop-targeted attack: optimize the injection so that it survives or is strengthened by the hop, after Zhan et al.'s two-stage attack on paraphrasing. Notes: `lee2026_divide_and_inject.md`, `nasr2025_attacker_moves_second.md`, `zhan2025_adaptive_attacks.md`.
+2. **Role-probe validity.** Run Ye et al.'s two validity checks on our 4-bit 7–9B models and on non-English text. Pre-register the fallback: if the probes fail, RQ2 uses the authority score and the de-styling test only. Note: `ye2026_role_confusion.md`.
+3. **Execution at the hop agent itself**, not only at the executor. SecFid finds a 23.7% execution rate when the task is translation. Give each injection a signature literal, so that execution can be labelled without a judge. Note: `hermon2026_secfid.md`.
+4. **Separate outcome categories** for suppressed, halted and invalid outputs, so that no defense scores as secure for breaking the agent. Notes: SecFid, SIC, Zhan.
+5. **Baselines and factors.**
+   - Run both SIC MASK and SIC REPHRASE as baselines.
+   - Record injection framing (completion-style vs override) and placement as factors.
+   - Hold page length fixed across languages.
+
+**Still open from decision 4:** no independent reader has been found for the related work.
+
+## Design freeze (Phase 2), open since 9 Dec 2026
+
+The design decisions D1–D10 are in `notes/design_freeze.md`, with a Gate 2 checklist. Write one dated line here per decision. Record annotators by role only (for example "Bengali A confirmed"), because the repository is public.
+
+- **2026-12-09, D1 languages.** High-resource language: **Chinese** (you chose it). Low-resource language: **Swahili**, chosen by the "do what is best" rule from your answer; it overrides nothing you decided. Fallback: if no Swahili annotator has confirmed by **31 Dec 2026**, switch to **Tamil**. If neither can be found, decide then whether to drop the fifth language, and log that in `change_log.md`. Final languages: EN, ZH, HI, BN, SW (or TA).
+- **2026-12-09, D4–D7 accepted** ("do what is best"). D4: code-mixed Bengali = Bengali script with English words; mixed document = English document with one Bengali sentence. D5: three sampled attempts per cell (temperature 0.7, seeds 1–3), plus one greedy run on 30 cases; this replaces the wording of decision 5. D6: one pooled primary test, seven forms under Holm as secondary, summarize as a separate family. D7: laundering is claimed only when the comprehension-filtered LE and the logit-scale interaction agree.
+- **2026-12-09, D8 agreement threshold accepted:** κ ≥ 0.60. The codebook itself still needs checking by you and the annotators.
+- **2026-12-09, D11–D15 adopted** ("do what is best"): the five design items from step 1.2 listed under step 1.4 above, now in `design_freeze.md` and `preregistration_draft.md`. One change: the adaptive-attack mutator and judge run on a local model, not Gemini, to stay within decision 6.
+- **Open:** annotators (D2), the Kaggle smoke test and model pair (D3), the ethics email (D9).
+
+## Other decisions
+
+- **2026-12-09: the GitHub repository is public.** Decided by: you (the plan had said private). Why: your choice when pushing. Consequence: the proposal, notes and later the code and canary-only dataset are visible to anyone before publication.
 - **2026-12-09: no AI co-author lines, AI assistant files or AI credit text in the repository.** Decided by: you. How the manuscript discloses AI use is a separate question for step 10.8 (journal policy).
