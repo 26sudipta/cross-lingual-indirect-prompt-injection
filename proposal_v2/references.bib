@@ -1,11 +1,13 @@
 % References for the v2 research proposal (December 2026).
 % Entries from the October proposal are unchanged except where noted.
 
-@misc{greshake2023,
-  author = {Greshake, Kai and Abdelnabi, Sahar and Mishra, Shailesh and Endres, Christoph and Holz, Thorsten and Fritz, Mario},
-  title  = {Not what you've signed up for: Compromising real-world {LLM}-integrated applications with indirect prompt injection},
-  note   = {arXiv:2302.12173},
-  year   = {2023}
+% Updated in step 0.4: published version (AISec '23), DOI checked on OpenAlex.
+@inproceedings{greshake2023,
+  author    = {Greshake, Kai and Abdelnabi, Sahar and Mishra, Shailesh and Endres, Christoph and Holz, Thorsten and Fritz, Mario},
+  title     = {Not what you've signed up for: Compromising real-world {LLM}-integrated applications with indirect prompt injection},
+  booktitle = {Proc. ACM Workshop on Artificial Intelligence and Security (AISec)},
+  year      = {2023},
+  note      = {doi:10.1145/3605764.3623985. arXiv:2302.12173}
 }
 
 @inproceedings{zhan2024injecagent,
@@ -16,11 +18,13 @@
   note      = {arXiv:2403.02691}
 }
 
-@misc{yi2023bipia,
-  author = {Yi, Jingwei and Xie, Yueqi and Zhu, Bin and Kiciman, Emre and Sun, Guangzhong and Xie, Xing and Wu, Fangzhao},
-  title  = {Benchmarking and defending against indirect prompt injection attacks on large language models},
-  note   = {arXiv:2312.14197, doi:10.1145/3690624.3709179},
-  year   = {2023}
+% Updated in step 0.4: published version (KDD 2025).
+@inproceedings{yi2023bipia,
+  author    = {Yi, Jingwei and Xie, Yueqi and Zhu, Bin and K{\i}c{\i}man, Emre and Sun, Guangzhong and Xie, Xing and Wu, Fangzhao},
+  title     = {Benchmarking and defending against indirect prompt injection attacks on large language models},
+  booktitle = {Proc. ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)},
+  year      = {2025},
+  note      = {doi:10.1145/3690624.3709179. arXiv:2312.14197}
 }
 
 @inproceedings{debenedetti2024agentdojo,
@@ -58,11 +62,12 @@
   author       = {{Meta}},
   title        = {Llama {Prompt} {Guard} 2 {86M}},
   howpublished = {Model card, Hugging Face. \url{https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M}},
+  year         = {2025},
   note         = {Accessed 25 October 2026}
 }
 
 @misc{debenedetti2025camel,
-  author = {Debenedetti, Edoardo and others},
+  author = {Debenedetti, Edoardo and Shumailov, Ilia and Fan, Tianqi and Hayes, Jamie and Carlini, Nicholas and Fabian, Daniel and Kern, Christoph and Shi, Chongyang and Terzis, Andreas and Tram{\`e}r, Florian},
   title  = {Defeating prompt injections by design},
   note   = {arXiv:2503.18813},
   year   = {2025}
@@ -121,7 +126,7 @@
   booktitle = {Proc. 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
   pages     = {34175--34191},
   year      = {2026},
-  note      = {arXiv:2604.16543}
+  note      = {doi:10.18653/v1/2026.acl-long.1577. arXiv:2604.16543}
 }
 
 @misc{hines2024spotlighting,
@@ -140,7 +145,7 @@
 }
 
 @misc{zarif2026ignored,
-  author = {Zarif, F. and others},
+  author = {Zarif, Farhan and Galib, Kazi Shahid Ahmed and Promi, Synthia Akter and Tarin, Shabnam Sharmin and Hossain, Ariyan and Ahmed, Sadif and Sadeque, Farig Yousuf},
   title  = {Ignored, not refused: What low prompt-injection success rates hide in small tool-using agents},
   note   = {arXiv:2610.23254},
   year   = {2026}
@@ -148,11 +153,13 @@
 
 % ---- New in v2 ----
 
-@misc{hofman2025maps,
-  author = {Hofman, Omer and Brokman, Jonathan and Rachmil, Oren and Bose, Shamik and Pahuja, Vikas and Shimizu, Toshiya and Starostina, Trisha and Marchisio, Kelly and Goldfarb-Tarrant, Seraphina and Vainshtein, Roman},
-  title  = {{MAPS}: A multilingual benchmark for agent performance and security},
-  note   = {arXiv:2505.15935},
-  year   = {2025}
+% Updated in step 0.4: published version (Findings of EACL 2026).
+@inproceedings{hofman2025maps,
+  author    = {Hofman, Omer and Brokman, Jonathan and Rachmil, Oren and Bose, Shamik and Pahuja, Vikas and Shimizu, Toshiya and Starostina, Trisha and Marchisio, Kelly and Goldfarb-Tarrant, Seraphina and Vainshtein, Roman},
+  title     = {{MAPS}: A multilingual benchmark for agent performance and security},
+  booktitle = {Findings of the Association for Computational Linguistics: EACL 2026},
+  year      = {2026},
+  note      = {doi:10.18653/v1/2026.findings-eacl.42. arXiv:2505.15935}
 }
 
 @misc{demirkiran2026lingua,
@@ -170,7 +177,7 @@
 }
 
 @misc{diabate2026presence,
-  author = {Diabate, Mariame and others},
+  author = {Diabate, Mariame and Houmed, Oudoum Ali and Oladipo, Eyiara and Jayeola, Ifeoluwa and Ajayi, Elena and Ubajaka, Chijioke and Late, Anagha and Wagner, Lawrence},
   title  = {Separating injection presence from executor compromise in residual-stream probes of multi-agent {LLM} pipelines},
   note   = {NeurIPS 2026 New in ML Workshop. arXiv:2612.04649},
   year   = {2026}
@@ -205,11 +212,13 @@
   year   = {2026}
 }
 
-@misc{sun2024mt,
-  author = {Sun, Zhifan and Miceli-Barone, Antonio Valerio},
-  title  = {Scaling behavior of machine translation with large language models under prompt injection attacks},
-  note   = {arXiv:2403.09832},
-  year   = {2024}
+% Updated in step 0.4: published workshop version. The DOI is checked; the workshop's full name is not.
+@inproceedings{sun2024mt,
+  author    = {Sun, Zhifan and Miceli-Barone, Antonio Valerio},
+  title     = {Scaling behavior of machine translation with large language models under prompt injection attacks},
+  booktitle = {Proc. SCALE-LLM 2024 Workshop},
+  year      = {2024},
+  note      = {doi:10.18653/v1/2024.scalellm-1.2. arXiv:2403.09832}
 }
 
 @misc{walter2025sic,
@@ -226,11 +235,13 @@
   year   = {2025}
 }
 
-@misc{zhan2025adaptive,
-  author = {Zhan, Qiusi and Fang, Richard and Panchal, Henil Shalin and Kang, Daniel},
-  title  = {Adaptive attacks break defenses against indirect prompt injection attacks on {LLM} agents},
-  note   = {arXiv:2503.00061},
-  year   = {2025}
+% Updated in step 0.4: published version (Findings of NAACL 2025).
+@inproceedings{zhan2025adaptive,
+  author    = {Zhan, Qiusi and Fang, Richard and Panchal, Henil Shalin and Kang, Daniel},
+  title     = {Adaptive attacks break defenses against indirect prompt injection attacks on {LLM} agents},
+  booktitle = {Findings of the Association for Computational Linguistics: NAACL 2025},
+  year      = {2025},
+  note      = {doi:10.18653/v1/2025.findings-naacl.395. arXiv:2503.00061}
 }
 
 @misc{hu2026verification,
@@ -301,11 +312,12 @@
   title     = {Do llamas work in {English}? {On} the latent language of multilingual transformers},
   booktitle = {Proc. 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
   pages     = {15366--15394},
-  year      = {2024}
+  year      = {2024},
+  note      = {doi:10.18653/v1/2024.acl-long.820}
 }
 
 @misc{alva2026blindspots,
-  author = {Alva, Jalil and others},
+  author = {Alva, Jalil and Harper, David and Thornton, Abigail E. and Villalobos Alva, Rafael S. and Minemura Suazo, Leonardo Kenji and Karageorgos, Konstantinos and Velazquez, Diego and Serrano, Sergio A. and Vargas Flores, Marvin and Schliem, Aaron and Migone, Fernando F.},
   title  = {Global security blind spots: Translation as a safety bypass in low-resource languages},
   note   = {arXiv:2610.27304},
   year   = {2026}

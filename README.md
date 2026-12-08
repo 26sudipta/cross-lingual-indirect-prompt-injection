@@ -13,7 +13,7 @@ The step-by-step plan is in [Paper_Plan_0_to_100.md](Paper_Plan_0_to_100.md), an
 | `runs/` | One JSONL file and one config file per run (Phases 5–8) | No, too large. Back up to Kaggle Datasets or Zenodo |
 | `analysis/` | Statistics, figures and tables computed from `runs/` (Phases 6–9) | Yes |
 | `paper/` | The manuscript, its figures and its bibliography (Phase 10 onward) | Yes |
-| `notes/` | `decisions.md`, `change_log.md`, and one note per paper in `lit/` | Yes |
+| `notes/` | `decisions.md`, `change_log.md`, `accounts.md`, `reference_check.md`, and one note per paper in `lit/` | Yes |
 | `proposal_v2/` | Proposal v2 LaTeX source and PDF | Yes |
 
 ## Rules

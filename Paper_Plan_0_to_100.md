@@ -35,8 +35,9 @@
 ## Phase 0. Setup and scope (0 → 4%)
 
 - [ ] **0.1 Agree the scope with your supervisor.** Go through proposal v2: RQ1–RQ3 are the core, RQ4 is optional, the journal shortlist, author order, and how often you meet. **Output:** dated decisions written in `notes/decisions.md`. **Who:** You + Sup. → **1%**
+  - *8 Dec 2026: the agenda, with a suggested answer for each of 10 items, is in `notes/decisions.md`. Waiting for the meeting.*
 - [ ] **0.2 Set up the project workspace.** Initialize git, create the folders (`data/`, `src/`, `runs/`, `analysis/`, `paper/`, `notes/`), a private GitHub repository, a `.gitignore` that keeps out API keys and large run files, and a README. **Who:** Me (you approve). → **2%**
-  - *8 Dec 2026: the folders, `.gitignore`, README, `notes/decisions.md`, `notes/change_log.md` and `git init` are done. Still to do: the first commit and the private GitHub repository (`gh` is not installed).*
+  - *8 Dec 2026: the folders, `.gitignore`, README, `notes/decisions.md`, `notes/change_log.md`, `git init` and the first commit (the original proposal v2 as sent) are done. The remote `origin` is set to `git@github.com:26sudipta/cross-lingual-indirect-prompt-injection.git`. Still to do (you): create that repository on https://github.com/new as **private** and empty (no README or licence), then run `git push -u origin main`.*
 - [ ] **0.3 Check accounts and access.**
   - Kaggle: open your quota page. My information (not checked for 2026) is that Kaggle gives about 30 GPU hours **per week**, not 30 in total. If that is still true, the compute limit in the proposal is much looser than assumed.
   - Gemini: get an API key and confirm the terms allow testing your own agents.
@@ -44,7 +45,9 @@
   - Keep keys in Kaggle Secrets or environment variables, never in code.
 
   **Who:** You. → **3%**
+  - *8 Dec 2026: the terms are checked and the checklist with links is in `notes/accounts.md`. Waiting on you to create the keys and request access.*
 - [ ] **0.4 Check the references.** Import `proposal_v2/references.bib` into Zotero. Confirm that each of the 42 references exists and supports the sentence that cites it; the automatic lookup failed during the proposal update. **Who:** Me + You. → **4%**
+  - *8 Dec 2026: My part is done. All 42 references are real. Nine citing sentences were corrected, the bibliography updated and the PDF rebuilt; see `notes/reference_check.md` and `notes/change_log.md`. Still to do (you): the Zotero import, and three small open items listed in `reference_check.md`.*
 
 **Gate 0:** your supervisor agrees the scope, and every account works.
 
