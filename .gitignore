@@ -35,6 +35,11 @@ venv/
 *.fdb_latexmk
 *.synctex.gz
 
+# AI assistant files are never committed
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
 # Editor and OS
 .vscode/
 .DS_Store
