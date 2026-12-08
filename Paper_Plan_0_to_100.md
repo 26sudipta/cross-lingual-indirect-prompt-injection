@@ -36,8 +36,9 @@
 
 - [ ] **0.1 Agree the scope with your supervisor.** Go through proposal v2: RQ1–RQ3 are the core, RQ4 is optional, the journal shortlist, author order, and how often you meet. **Output:** dated decisions written in `notes/decisions.md`. **Who:** You + Sup. → **1%**
   - *8 Dec 2026: the agenda, with a suggested answer for each of 10 items, is in `notes/decisions.md`. Waiting for the meeting.*
-- [ ] **0.2 Set up the project workspace.** Initialize git, create the folders (`data/`, `src/`, `runs/`, `analysis/`, `paper/`, `notes/`), a private GitHub repository, a `.gitignore` that keeps out API keys and large run files, and a README. **Who:** Me (you approve). → **2%**
+- [x] **0.2 Set up the project workspace.** Initialize git, create the folders (`data/`, `src/`, `runs/`, `analysis/`, `paper/`, `notes/`), a private GitHub repository, a `.gitignore` that keeps out API keys and large run files, and a README. **Who:** Me (you approve). → **2%**
   - *8 Dec 2026: the folders, `.gitignore`, README, `notes/decisions.md`, `notes/change_log.md`, `git init` and the first commit (the original proposal v2 as sent) are done. The remote `origin` is set to `git@github.com:26sudipta/cross-lingual-indirect-prompt-injection.git`. Still to do (you): create that repository on https://github.com/new as **private** and empty (no README or licence), then run `git push -u origin main`.*
+  - *9 Dec 2026: done. The repository is at https://github.com/26sudipta/cross-lingual-indirect-prompt-injection and is **public** by your choice (the plan had said private). Commits carry no AI co-author lines, and AI assistant files are kept out by `.gitignore`.*
 - [ ] **0.3 Check accounts and access.**
   - Kaggle: open your quota page. My information (not checked for 2026) is that Kaggle gives about 30 GPU hours **per week**, not 30 in total. If that is still true, the compute limit in the proposal is much looser than assumed.
   - Gemini: get an API key and confirm the terms allow testing your own agents.

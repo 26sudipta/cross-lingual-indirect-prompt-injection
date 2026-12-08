@@ -48,4 +48,5 @@ Bring the rebuilt proposal (`Research_Proposal_Cross-Lingual_Prompt_Injection_v2
 
 ## Decided
 
-(none yet)
+- **2026-12-09: the GitHub repository is public.** Decided by: you (the plan had said private). Why: your choice when pushing. Consequence: the proposal, notes and later the code and canary-only dataset are visible to anyone before publication. Tell your supervisor at the meeting.
+- **2026-12-09: no AI co-author lines, AI assistant files or AI credit text in the repository.** Decided by: you. How the manuscript discloses AI use is a separate question for step 10.8 (journal policy).
