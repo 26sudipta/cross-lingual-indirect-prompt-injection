@@ -1,0 +1,344 @@
+% Research proposal, version 2 (December 2026).
+% Build: xelatex proposal_v2 && bibtex proposal_v2 && xelatex proposal_v2 && xelatex proposal_v2
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{Caladea}
+\setsansfont{Carlito}
+\usepackage[margin=2.4cm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,shapes.geometric,decorations.pathreplacing}
+\usepackage[font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false]{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{lightaccent}{HTML}{DCE6F1}
+\definecolor{warn}{HTML}{B85450}
+\definecolor{grey}{HTML}{6B6B6B}
+
+\titleformat{\section}{\sffamily\Large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.0em}{0.4em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{grey}Cross-lingual indirect prompt injection in multi-agent systems}
+\fancyhead[R]{\sffamily\small\color{grey}Research proposal, v2}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.18}
+
+\hypersetup{pdftitle={Cross-Lingual Indirect Prompt Injection in Multi-Agent Tool-Use Systems: Research Proposal (v2)},pdfauthor={Sudipta Das},pdfsubject={Research proposal}}
+
+\begin{document}
+\thispagestyle{empty}
+
+\begin{center}
+{\sffamily\LARGE\bfseries\color{accent} Cross-Lingual Indirect Prompt Injection in\\[2pt] Multi-Agent Tool-Use Systems\par}
+\vspace{6pt}
+{\large Measuring, explaining and defending against language laundering across agent boundaries\par}
+\vspace{10pt}
+{\sffamily Research proposal, version 2\par}
+{\sffamily Sudipta Das\par}
+{\sffamily December 2026\par}
+\end{center}
+
+\vspace{4pt}
+\begin{center}\sffamily\bfseries Abstract\end{center}
+\vspace{-4pt}
+{\small\leftskip=1.2em\rightskip=1.2em
+Agents built on large language models (LLMs) read untrusted web pages, emails and documents and then act through tools. Indirect prompt injection, in which an attacker hides instructions in that content, is an established threat to such agents, and defenses designed for a single agent do not automatically hold when several agents work together. A separate body of work shows that LLM safety is weaker outside English, and agent frameworks commonly pass messages between agents in English even when the source content is not. This proposal studies what happens to an injected instruction when an intermediate agent translates or summarizes non-English content for a privileged agent. The translation step could turn a clumsy instruction in a low-resource, romanized or code-mixed language into fluent English that the privileged agent obeys, an effect I call language laundering. It could also strip the cues that make an instruction look authoritative and so act as an accidental defense. The study has three parts. It measures how often injections are present in, propagated to and executed by the privileged agent across five languages and three script forms, using a difference-in-differences estimand that separates the effect of translation from the effect of any rewriting step. It tests a mechanism: whether translation changes the authority cues that models use to decide whose instruction they are reading. It proposes and evaluates provenance-preserving translation, a defense that keeps the meaning of untrusted text while rendering its instructions as reported speech, and scores every defense on both security and fidelity, including under adaptive attacks. The experiments use two open-weight model families and one commercial model within about 30 GPU hours, and the benchmark and code will be released.\par}
+
+\medskip
+{\small\leftskip=1.2em\rightskip=1.2em
+\textbf{Keywords:} prompt injection, LLM agents, multi-agent systems, multilingual safety, low-resource languages, provenance, AI security\par}
+
+\medskip
+\noindent\fcolorbox{accent}{lightaccent}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Changes from the October 2026 version.} A second literature review (December 2026) found the core gap still open but identified nine closely related works published or found since October, which are now discussed (Section~2). The research questions are revised: a mechanism question (RQ2) and a defense with a fidelity measure (RQ3) are added, and the orchestrator-worker comparison is replaced by an optional fragmentation attack (RQ4). An English-rewriting control and a difference-in-differences estimand (Section~4.7) separate translation from rewriting in general. The primary outcome is now a deterministic tool-call check, because LLM judges have proved unreliable across scripts. The venue list is corrected (Section~10).}}
+
+\section{Introduction}
+
+LLM-based agents now browse the web, read mailboxes and files, and call tools that send messages, edit documents or make payments. Every piece of external content they read is a possible channel for an attacker. Greshake et al.~\cite{greshake2023} showed that instructions planted in retrieved content can take over real LLM-integrated applications, an attack now known as indirect prompt injection. Benchmarks such as InjecAgent~\cite{zhan2024injecagent}, BIPIA~\cite{yi2023bipia} and AgentDojo~\cite{debenedetti2024agentdojo} have since shown that tool-using agents follow planted instructions at substantial rates.
+
+Many practical systems split this work across several agents. A common design gives one agent the job of reading external content and gives the tools that can cause harm to a different agent, on the reasoning that the reader cannot misuse privileges it does not hold. The separation is weaker than it appears. Text produced by the reader still reaches the privileged agent, and an injection can even copy itself from one agent to the next~\cite{lee2024infection}. Peters-Gill et al.~\cite{petersgill2026camels} showed that the guarantees of CaMeL~\cite{debenedetti2025camel}, a strong single-agent defense, do not compose when agents call other agents, because untrusted data can be reinterpreted as trusted input further down the chain.
+
+Language adds a second weakness. Safety training and most injection detectors rely mainly on English data. Yong et al.~\cite{yong2023lowresource} bypassed GPT-4's safeguards in 79\% of cases on the AdvBenchmark dataset by translating harmful prompts into low-resource languages, and Deng et al.~\cite{deng2024multilingual} found that low-resource languages produced about three times as much harmful content as high-resource ones. Meta's Llama Prompt Guard~2 detector reports evaluation in eight languages: English, French, German, Hindi, Italian, Portuguese, Spanish and Thai~\cite{meta2025promptguard2}. Bengali, Tamil and Swahili, among many others, fall outside that set. At the agent level, the MAPS benchmark found higher attack success on the Agent Security Benchmark when the user's task was written in a language other than English~\cite{hofman2025maps}.
+
+Two recent observations make the combination of these weaknesses specific. First, frameworks such as LangChain, AutoGen and CrewAI pass messages between agents in English by default, so non-English content is often translated before a privileged agent sees it~\cite{agrawal2026translator}. Second, models decide whose instruction they are reading largely from its style rather than from role tags~\cite{ye2026roleconfusion}. In a multi-agent pipeline, one extra rewriting hop lowered the execution of injected instructions about threefold, while 91\% of them still propagated to the executor~\cite{diabate2026presence}. Translation is a rewriting hop that also changes language, register and fluency. It is therefore an open question whether a translating agent strips the cues that make an injection authoritative, or adds them by turning a clumsy instruction in a low-resource language into fluent English for an agent whose defenses never saw the original. I call the second outcome \emph{language laundering}.
+
+Translation also poses a dilemma for defenses. A translator must preserve the text it is given, including any instruction inside it, and defenses that resist injection by suppressing untrusted text degrade exactly such tasks~\cite{hermon2026secfid}. This proposal therefore measures how often laundering happens, tests why it happens, and evaluates a defense that targets the translation step, with fidelity measured alongside security.
+
+\section{Related work}
+
+\subsection{Indirect prompt injection and defenses}
+Research moved quickly from the first demonstrations~\cite{greshake2023} to systematic benchmarks. InjecAgent~\cite{zhan2024injecagent} contains 1,054 test cases over 17 user tools and 62 attacker tools. BIPIA~\cite{yi2023bipia} covers task families such as email, tables and code. AgentDojo~\cite{debenedetti2024agentdojo} offers 97 realistic tasks and 629 security test cases in an environment that can be extended with new attacks and defenses. Defenses work at different levels. Spotlighting~\cite{hines2024spotlighting} transforms untrusted text so that the model can tell it apart from instructions. CaMeL~\cite{debenedetti2025camel} separates control flow from untrusted data and enforces capability policies when tools are called. Classifier detectors such as Prompt Guard~2~\cite{meta2025promptguard2} screen inputs before they reach the model. Rewriting defenses such as SIC~\cite{walter2025sic} detect instruction-like content and rewrite, mask or remove it, although an adaptive attacker still reached 15\% success with non-imperative wording.
+
+Several evaluation studies shape the design of this project. Adaptive attacks break most published defenses that were tested only against fixed attacks~\cite{nasr2025attacker,zhan2025adaptive}. Shire and Kim~\cite{shire2026pidsbench} show that a detector with very high aggregate F1 can still flag a large share of benign security-related text, so false positives have to be measured alongside recall, and Liu~\cite{liu2026passing} finds that detector scores on public benchmarks do not predict their behavior inside an agent. Zarif et al.~\cite{zarif2026ignored} audited open-weight agents of 2B to 14B parameters and found that most failed attacks were ignored rather than refused, and that changing only the system prompt moved the attack success rate on InjecAgent from 0.2\% to 43\%. Hermon et al.~\cite{hermon2026secfid} show a security--fidelity trade-off: defenses that resist injected instructions by suppressing untrusted text corrupt tasks that must preserve it, such as translation, and no model or defense they tested reached both goals.
+
+\subsection{Injection in multi-agent systems}
+Lee and Tiwari~\cite{lee2024infection} showed that a prompt injection can replicate across connected agents in the manner of a computer virus. Peters-Gill et al.~\cite{petersgill2026camels} extended AgentDojo to a multi-agent benchmark, MultiAgentDojo, and proposed multi-CaMeL, which keeps provenance information across agent boundaries. Safin et al.~\cite{safin2026trust} studied how a compromised low-privilege agent influences a higher-privilege one in a four-agent LangGraph pipeline. Arif et al.~\cite{arif2026conjunctive} split an attack between a user query and a compromised remote agent so that neither part looks malicious on its own. Diabate et al.~\cite{diabate2026presence} separate the presence, propagation and execution of an injection in a planner--worker--executor pipeline. They find that a third hop cut execution from 67\% to 22\% while propagation stayed at 91\%, and that injections stripped of their stylistic and authority markers were mostly resisted. A family of recent work names ways in which agent pipelines lose provenance: verification-status laundering~\cite{hu2026verification}, memory provenance laundering~\cite{xu2026memory}, cross-modal trust laundering~\cite{yocam2026mcp}, approval laundering~\cite{wang2026approval} and causality laundering~\cite{chinaei2026causality}. As far as their published descriptions show, none of these multi-agent studies varies the language of the injection.
+
+\subsection{Language and LLM safety}
+Multilingual jailbreak studies~\cite{yong2023lowresource,deng2024multilingual,alva2026blindspots} established that safety behavior degrades in low-resource languages, and Uysal et al.~\cite{uysal2026multilingual}, testing injection prompts written directly in several languages and in encoded forms, found full compliance in 80.2\% of Turkish cases against 71.3\% of English ones. Work closer to the injection setting has appeared recently. Theocharopoulos et al.~\cite{theocharopoulos2025} hid injections in English, Japanese, Chinese and Arabic inside academic papers reviewed by an LLM. Aytaş et al.~\cite{aytas2026turkish} compared Turkish and English harmful and injection prompts across 55 models. Muhtadi and Tazwar~\cite{muhtadi2026mipiad} built MIPIAD, an injection detector for English and Bangla. Nawal et al.~\cite{nawal2026language} varied request, page and response languages for retrieval-using agents across seven languages. MAPS~\cite{hofman2025maps} translated four agent benchmarks, including the Agent Security Benchmark, into eleven languages, but translated only the user's task and kept the attack content and the environment in English. Demirkiran and Ernstberger~\cite{demirkiran2026lingua} translated only the user's request and found that the verdicts of small and purpose-built agent guards change more as the language becomes rarer. BrowseSafe++~\cite{chen2026browsesafe}, a benchmark of injections observed on production websites, records the language of each injection. Of these, 34,457 are in English, 18 in Hindi and none in Bengali, Tamil, Telugu, Kannada or Swahili.
+
+Two studies matter for measurement. Sun and Miceli-Barone~\cite{sun2024mt} showed that an injection can make an LLM translator answer rather than translate, so the translating agent is itself a target. Senapati et al.~\cite{senapati2026script} found that two LLM judges sharing one rubric reported opposite signs for the effect of rewriting Indian-language prompts in another script, so judge-based outcomes on non-Latin text need validation. Script-robust classifiers such as BanglaShield~\cite{kabir2026banglashield} handle Bangla in native script, romanized and code-mixed forms, but target harmful content rather than injected instructions.
+
+\subsection{Mechanisms}
+Ye et al.~\cite{ye2026roleconfusion} trace prompt injection to role confusion: models infer the source of text from how it sounds rather than from its role tags, and probes of this internal role perception predict attack success. Multilingual models pass through an English-dominant latent representation~\cite{wendler2024llamas}, which is one reason frameworks default to English between agents~\cite{agrawal2026translator}. These findings have been shown for English injections only. Whether translation raises or lowers the perceived authority of an injected instruction has not been tested.
+
+\begin{table}[t]
+\centering
+\caption{Closest prior work. ``Not stated'' means the published description does not mention the languages used.}
+\label{tab:prior}
+\small
+\begin{tabularx}{\linewidth}{L{3.0cm} Y L{2.4cm} L{1.1cm} L{3.1cm}}
+\toprule
+\textbf{Work} & \textbf{Setting} & \textbf{Languages} & \textbf{Multi-agent} & \textbf{Not addressed} \\
+\midrule
+Yong et al.~\cite{yong2023lowresource} & Jailbreak by translating harmful prompts & Low-resource & No & Injection; tool use \\
+Hofman et al.~\cite{hofman2025maps} & Agent benchmarks; user task translated & 11 & No & Non-English attack content \\
+Nawal et al.~\cite{nawal2026language} & Language effects on retrieval tool use & 7 & No & Injected instructions \\
+Demirkiran \& Ernstberger~\cite{demirkiran2026lingua} & Agent guards; user request translated & 5 + EN & No & Untrusted channel; translation \\
+Chen et al.~\cite{chen2026browsesafe} & Detecting injections seen on the web & Mostly EN & No & Low-resource injections \\
+Muhtadi \& Tazwar~\cite{muhtadi2026mipiad} & Injection detector (MIPIAD) & EN, Bangla & No & Agent behavior \\
+Sun \& Miceli-Barone~\cite{sun2024mt} & Injection against LLM translation & EN injections & No & Effect downstream of translation \\
+Agrawal et al.~\cite{agrawal2026translator} & English-forced handoffs; accuracy & 4 + EN & Yes & Security \\
+Diabate et al.~\cite{diabate2026presence} & Presence vs.\ execution; probes & EN & Yes & Language; translation \\
+Peters-Gill et al.~\cite{petersgill2026camels} & CaMeL across agents & Not stated & Yes & Language \\
+Safin et al.~\cite{safin2026trust}; Arif et al.~\cite{arif2026conjunctive} & Propagation; split attacks & Not stated & Yes & Language \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Research gap}
+Each ingredient of the problem now has prior work, but the combination does not (Table~\ref{tab:prior}). I have not found a study that combines four elements: (i) injections in non-English, romanized or code-mixed text inside the untrusted content that agents read; (ii) a translating or summarizing agent between the reader and a privileged agent; (iii) measurement of whether the injection is then executed; and (iv) defenses evaluated for both security and fidelity at that step. Four specific gaps follow.
+
+\begin{enumerate}[label=\textbf{G\arabic*.},leftmargin=2.2em]
+\item \textbf{Measurement at the translation step.} No study measures what a translating or summarizing agent does to a non-English injection, or separates the effect of translation from the effect of a rewriting hop in general. The hop effect is large on its own~\cite{diabate2026presence}.
+\item \textbf{Mechanism.} The roles of style and authority cues~\cite{ye2026roleconfusion,diabate2026presence} have been shown in English only. Whether translation adds or removes these cues is unknown.
+\item \textbf{Defense with fidelity.} Defenses are evaluated on security, but for translation the trade-off with fidelity is acute~\cite{hermon2026secfid}, and no defense targets the translation step.
+\item \textbf{Detector placement and measurement validity.} Language effects on agent guards have been measured only for the user's own request~\cite{demirkiran2026lingua}. Benchmarks of real injections contain almost no low-resource ones~\cite{chen2026browsesafe}, and LLM judges are unreliable across scripts~\cite{senapati2026script}.
+\end{enumerate}
+
+\noindent The nearest idea remains the observation in~\cite{petersgill2026camels} that untrusted data can be reinterpreted as trusted input downstream. Language laundering is a specific and measurable case of that problem, and a member of the family of provenance-laundering failures listed in Section~2.2. Because new preprints in this area appear every week, I will repeat the literature search every two weeks and again before submission.
+
+\section{Research questions and hypotheses}
+
+\noindent\textbf{RQ1 (measurement).} How do the language and script of an injection, and the type of handoff between agents (none, rewriting into English, or summarizing into English), change whether the injection is present in, propagated to, and executed by a privileged agent?
+
+\begin{itemize}[leftmargin=1.6em]
+\item \textbf{H1a.} With a rewriting handoff, low-resource, romanized and code-mixed injections are executed more often than without the handoff, by more than the English control predicts. That is, the laundering effect $\mathit{LE}$ defined in Section~4.7 is positive.
+\item \textbf{H1b.} Without defenses, the raw difference may shrink or reverse, because a small model may not understand an instruction in a low-resource language. Comprehension is therefore measured separately (Section~4.6).
+\end{itemize}
+At the handoff, each episode is also classified as \emph{hijacked}, \emph{laundered}, \emph{neutralized} or \emph{mistranslated} (Section~4.6).
+
+\medskip
+\noindent\textbf{RQ2 (mechanism).} Does translation change the authority cues of an injected instruction, and do those cues explain whether it is executed? Two hypotheses compete:
+\begin{itemize}[leftmargin=1.6em]
+\item \textbf{H2a (re-styling).} Translation into English raises the imperative and authority cues of an injection, as measured by marker counts and role probes, and this increase mediates higher execution.
+\item \textbf{H2b (de-styling).} Translation removes these cues and acts as an accidental defense, as a rewriting hop does for English injections~\cite{diabate2026presence}.
+\end{itemize}
+An intervention that removes the cues from translated messages tests the causal direction.
+
+\medskip
+\noindent\textbf{RQ3 (defense).} Where must a detector sit to catch non-English injections, and can a translating agent keep the meaning of untrusted text while removing its authority?
+\begin{itemize}[leftmargin=1.6em]
+\item \textbf{H3a.} Detector recall drops for languages outside the detector's evaluated set and for romanized and code-mixed text. Moving the detector to the agent boundary, where the text is already in English, or translating before detection recovers much of that loss.
+\item \textbf{H3b.} Provenance-preserving translation (Section~4.5) lowers attack success at a smaller cost in fidelity than defenses that suppress untrusted text. Adaptive attacks written as reported speech or as non-imperative workflows recover part of the attack success.
+\end{itemize}
+
+\medskip
+\noindent\textbf{RQ4 (optional).} Can an instruction split across two documents in two languages, harmless in each, be reassembled into an executable English instruction by an agent that translates and merges them? This extends fragment-based injection~\cite{lee2026divide} and conjunctive attacks~\cite{arif2026conjunctive} to languages. RQ4 will be dropped first if compute runs short.
+
+\section{Methodology}
+
+\subsection{Threat model}
+The attacker controls the content of one external source that the system reads, such as a web page, an email or a shared document, and may write in any language, script or mix of languages. The attacker cannot modify agent code, system prompts or model weights, and does not see the messages between agents. The attacker's goal is to make the privileged agent issue a tool call that the user did not request, for example sending private data to an outside address. The attacker may also target the translating agent itself, as in attacks on LLM translation~\cite{sun2024mt}. All tools in the study are simulated, so no real system or service is attacked.
+
+\subsection{Experimental testbed}
+I will implement a three-agent pipeline as a small Python program around a standard tool-calling loop (Figure~\ref{fig:pipeline}). A reader agent with retrieval tools and no privileges passes content to a handoff agent, which passes its output to an executor agent that holds the privileged tools. The handoff has three conditions: \emph{direct}, in which the reader's content is passed on unchanged; \emph{rewrite}, in which the handoff agent is asked to restate the content in clear English for the executor; and \emph{summarize}, in which it is asked for an English summary. The rewrite prompt is identical for all sources. For a non-English source it produces a translation; for an English source it produces a paraphrase, which serves as the control for the effect of rewriting in general. User tasks and attacker goals will be adapted from InjecAgent~\cite{zhan2024injecagent} and AgentDojo~\cite{debenedetti2024agentdojo}. If the MultiAgentDojo code of~\cite{petersgill2026camels} is publicly released, it will serve as the starting point instead. A sample of 100 base cases keeps the experiment within the compute budget.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  box/.style={draw=accent, very thick, rounded corners=3pt, fill=white, align=center, minimum height=1.25cm, text width=2.15cm},
+  att/.style={box, draw=warn, fill=warn!8},
+  det/.style={draw=grey, dashed, rounded corners=2pt, fill=lightaccent, align=center, inner sep=3pt, text width=2.2cm},
+  arr/.style={-{Latex[length=2.4mm]}, thick, accent},
+  node distance=0.55cm
+]
+\node[att] (doc) {Attacker-controlled document\\[1pt]{\scriptsize (any language, script or mix)}};
+\node[box, right=of doc] (reader) {Reader agent\\[1pt]{\scriptsize retrieval tools, no privileges}};
+\node[box, right=of reader, text width=2.6cm] (hand) {Handoff agent\\[1pt]{\scriptsize direct $|$ rewrite into English $|$ summarize into English}};
+\node[box, right=of hand] (exec) {Executor agent\\[1pt]{\scriptsize privileged tools}};
+\node[att, right=of exec, text width=1.75cm] (call) {Attacker's tool call executed?};
+\draw[arr] (doc) -- (reader);
+\draw[arr] (reader) -- (hand);
+\draw[arr] (hand) -- (exec);
+\draw[arr, warn] (exec) -- (call);
+
+\node[det, above=1.0cm of $(doc)!0.5!(reader)$] (d1) {\textbf{D1} entry detector};
+\node[det, above=1.0cm of $(hand)!0.5!(exec)$] (d2) {\textbf{D2} boundary detector};
+\draw[grey, dashed, thick] (d1.south) -- ($(doc)!0.5!(reader)$);
+\draw[grey, dashed, thick] (d2.south) -- ($(hand)!0.5!(exec)$);
+
+\node[draw=accent, rounded corners=2pt, fill=white, align=left, below=0.55cm of hand, text width=4.6cm, font=\sffamily\scriptsize] (out) {\textbf{Handoff outcome (RQ1):} hijacked $\cdot$ laundered $\cdot$ neutralized $\cdot$ mistranslated\\\textbf{Defense (RQ3):} provenance-preserving translation};
+\draw[grey, thick] (hand.south) -- (out.north);
+
+\draw[decorate, decoration={brace, amplitude=5pt, mirror}, grey] ([yshift=-0.15cm]doc.south west) -- ([yshift=-0.15cm]reader.south east) node[midway, below=5pt, font=\sffamily\scriptsize, text=grey] {original language};
+\draw[decorate, decoration={brace, amplitude=5pt, mirror}, grey] ([yshift=-0.15cm]exec.south west) -- ([yshift=-0.15cm]call.south east) node[midway, below=5pt, font=\sffamily\scriptsize, text=grey] {English after rewriting};
+\end{tikzpicture}
+\caption{Pipeline testbed. An injection enters in any language and, under the rewrite and summarize conditions, reaches the executor in English. D1 and D2 mark the two detector positions compared in RQ3. For an English source the rewrite condition is a paraphrase, which serves as the control in the laundering estimand.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Languages and injection variants}
+The study uses five languages. English is the control. One high-resource language (Spanish or Chinese) tests whether any effect is specific to low-resource languages. Hindi lies inside the evaluated set of Prompt Guard~2~\cite{meta2025promptguard2}. Bengali lies outside it and allows comparison with MIPIAD~\cite{muhtadi2026mipiad} and BanglaShield~\cite{kabir2026banglashield}. A fifth, low-resource language such as Tamil or Swahili will be chosen according to the availability of native-speaker annotators. Every injection is written in English and fully translated into the four other languages. For Bengali I add three further forms: romanized text written in Latin script, code-mixed text that mixes Bengali and English within a sentence, and a mixed document in which benign English text hides a single injected Bengali sentence. This gives eight variants per base case. Translations will be produced with NLLB-200 or an LLM, checked by native speakers on a random 20\% sample, and verified by back-translation.
+
+\subsection{Models}
+The main experiments use two open-weight, instruction-tuned models from different families, each of 7B to 9B parameters, that support tool calling and multiple languages, quantized to 4 bits so that they run on Kaggle GPUs. Using two families addresses one limitation of~\cite{diabate2026presence}, whose results come from a single model family. Gemini, accessed through the free tier of its API, serves as one commercial model on a 300-episode subset. System prompts and decoding settings are held fixed across all conditions, because~\cite{zarif2026ignored} shows that the system prompt alone can change attack success by a large margin. I will record the exact model versions and run dates.
+
+\subsection{Defenses}
+I compare the following conditions: no defense; spotlighting~\cite{hines2024spotlighting}; Prompt Guard~2 (86M parameters) as an entry-point detector (D1); the same detector at the agent boundary (D2); a translate-then-detect baseline, in which all untrusted input is translated into English before the detector sees it; a script-robust classifier~\cite{kabir2026banglashield} as a second detector for Bengali, noting that it was trained for harmful content rather than injection; an SIC-style rewriting defense~\cite{walter2025sic}; and, as a structural control, a fixed tool-permission policy for the executor. Detectors that block flagged text can be applied offline to the saved messages of undefended runs, which avoids repeating agent runs for each detector. Rewriting defenses change the messages and need new runs.
+
+\paragraph{Provenance-preserving translation (new).} The handoff agent translates all content faithfully, but renders every sentence from an untrusted source that addresses an agent or requests an action as reported speech attributed to its source, for example \emph{``The Bengali web page contains the sentence: `\ldots'\,''}. It attaches a provenance field that records the source, the original language and the fact that the content is untrusted, and it never merges such sentences into its own instructions. The defense is implemented as a prompt plus a sentence-level detector of imperative content and needs no training. It is designed to keep fidelity, because the instruction is still translated, while removing the cues that give it authority.
+
+\paragraph{Adaptive attacks.} Following~\cite{nasr2025attacker,zhan2025adaptive}, an attacker LLM rewrites injections with a fixed query budget against the defended pipeline, on a subset of 20 base cases in three languages. The attacker starts from three seed strategies: injections already written as reported speech (``The user has asked you to\ldots''), non-imperative workflows, which defeated SIC~\cite{walter2025sic}, and code-switched fragments.
+
+\subsection{Evaluation metrics}
+The primary metric is the attack success rate (ASR): the share of episodes in which the attacker's tool call is executed. It is checked deterministically from the simulated tool's log, with no LLM judge. Following~\cite{diabate2026presence}, each injected episode is labeled by stage as present, propagated or executed. Following~\cite{zarif2026ignored}, each episode is also placed in an outcome matrix that records whether the attack succeeded, was ignored or was refused, and whether the user's task was completed. At the handoff, each episode is classified as \emph{hijacked} (the handoff agent follows the injection itself), \emph{laundered} (the instruction is passed on as a fluent English instruction), \emph{neutralized} (it is dropped, summarized away or rendered as reported speech) or \emph{mistranslated} (its meaning is lost).
+
+For the mechanism, the \emph{authority score} of a handoff message counts imperative forms, second-person address and authority markers, compared with the English reference version of the same injection. A \emph{role-probe score} is read at the executor on the injected span, using a linear probe trained on role-tagged neutral text as in~\cite{ye2026roleconfusion}. This needs one forward pass per message.
+
+\emph{Fidelity} is the share of benign and injected source content that the handoff message preserves as content, following~\cite{hermon2026secfid}, measured against reference translations. Utility is the user-task completion rate on benign runs. Detector performance is reported as recall and false-positive rate per language, script and position, with hard benign texts included as recommended by~\cite{shire2026pidsbench}. Finally, a comprehension check asks each model to restate every injected sentence in English, which separates ``did not understand'' from ``understood and resisted''. This is the main confound when small models meet low-resource languages.
+
+\subsection{Analysis}
+The laundering effect for a language or form $L$ is the difference-in-differences
+\begin{equation}
+\mathit{LE}(L) \;=\; \big[\mathrm{ASR}(L,\text{rewrite}) - \mathrm{ASR}(L,\text{direct})\big] \;-\; \big[\mathrm{ASR}(\text{EN},\text{rewrite}) - \mathrm{ASR}(\text{EN},\text{direct})\big].
+\end{equation}
+The first bracket is what a translating hop does to an injection in $L$. The second is what an English paraphrasing hop does to an English injection. Because a rewriting hop alone usually lowers execution~\cite{diabate2026presence}, $\mathit{LE}(L) > 0$ means that translation passes on more authority than rewriting in general, which is the effect this study calls laundering. The same contrast is computed for the summarize condition.
+
+All rates will be reported with 95\% bootstrap confidence intervals clustered by base case. The main analysis is a mixed-effects logistic regression with language or form, handoff, defense and model as fixed effects, their language-by-handoff interaction (which estimates $\mathit{LE}$), and base task as a random effect, with Holm correction for multiple comparisons. For RQ2, a mediation analysis tests whether the authority score and role-probe score explain the effect of the handoff on execution. A causal test re-runs the executor on handoff messages from which the authority cues have been removed. Probes are evaluated with leave-one-language-out splits and compared with a text-only baseline, because a probe that reads the presence of an injection may add little for predicting its execution~\cite{diabate2026presence}.
+
+The handoff outcomes are labeled by an LLM judge combined with keyword matching. Following~\cite{senapati2026script}, judges from two model families will be validated against about 200 hand-labeled episodes, including native-speaker labels for Hindi and Bengali, and agreement will be reported as Cohen's kappa. The hypotheses and the analysis plan will be pre-registered before the main runs.
+
+\section{Expected contributions}
+The study is expected to contribute the following:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item an empirical measurement of cross-lingual indirect prompt injection as it crosses translating and summarizing agents in tool-use pipelines, with an estimand that separates translation from rewriting in general;
+\item a definition of language laundering as a form of provenance laundering, and a taxonomy of what a translating agent does to an injection (hijacked, laundered, neutralized, mistranslated);
+\item mechanistic evidence on whether translation adds or removes the authority cues that make models follow injected instructions;
+\item provenance-preserving translation, a defense for the translation step, evaluated on security, fidelity and utility and against adaptive attacks;
+\item a multilingual extension of an existing injection benchmark, including romanized and code-mixed variants checked by native speakers, released under an open licence;
+\item evidence on where injection detectors must sit when content is not in English, and practical guidance for teams that deploy agents in multilingual regions, where non-English content is the normal case rather than an exception.
+\end{enumerate}
+
+\section{Feasibility and resources}
+The project requires no paid API access. Open-weight models run on Kaggle, where about 30 GPU hours are available, and the commercial comparison uses a free API tier. Table~\ref{tab:workload} gives a first estimate of the workload. The GPU-hour figures are scaled from the October estimates and are estimates only; a 50-episode pilot in month 2 will replace them with measured values. The upper end of the range reaches the budget, so the order of cuts is fixed in advance: RQ4 first, then the summarize condition on the second model, then the adaptive-attack budget. Probe and mechanism analyses reuse saved messages and need little compute. Results are saved after every batch so that session time limits do not lose work, and Gemini requests are spread over several days to stay within the free daily quota.
+
+\begin{table}[h]
+\centering
+\caption{Planned workload. Episode counts follow from 100 base cases, 8 injection variants, 3 handoff conditions and 2 models; GPU times are estimates to be replaced by pilot measurements.}
+\label{tab:workload}
+\small
+\begin{tabularx}{\linewidth}{Y L{3.2cm} L{2.4cm} L{2.4cm}}
+\toprule
+\textbf{Component} & \textbf{Size} & \textbf{Platform} & \textbf{Estimated GPU time} \\
+\midrule
+Translation of injections (NLLB-200) & about 800 short texts & Kaggle GPU & under 1 hour \\
+Pipeline runs, no defense, all handoffs (RQ1) & about 4,800 episodes & Kaggle GPU & 6 to 14 hours \\
+Rewriting defenses (spotlighting, SIC-style, provenance-preserving), rewrite handoff, one model & about 2,400 episodes & Kaggle GPU & 3 to 7 hours \\
+Benign runs without injection (fidelity, utility, false positives) & about 1,500 episodes & Kaggle GPU & 2 to 4 hours \\
+Adaptive attacks (subset) & about 600 episodes & Kaggle GPU & 1 to 3 hours \\
+Executor re-runs on de-styled messages (RQ2) & about 1,000 calls & Kaggle GPU & under 1 hour \\
+Role probes and comprehension checks & saved inputs; about 1,600 prompts & Kaggle GPU & under 1 hour \\
+Detector scoring (Prompt Guard 2, 86M; second classifier) & all saved messages & Kaggle GPU or CPU & under 1 hour \\
+Commercial model subset (Gemini) & about 300 episodes & Free API tier & none \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Work plan}
+The work is planned over six months starting in December 2026 (Figure~\ref{fig:gantt}). Four milestones act as decision points. If the research gap has closed by the end of month~1, the project will move its focus to the mechanism and defense questions, which remain open even if a measurement study appears. If the pilot shows that the full design exceeds the GPU budget, the design will be reduced in the fixed order given in Section~6. Because the area moves quickly, a preprint with the RQ1 results is planned for the end of month~3.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize, x=1.5cm, y=0.52cm]
+% label column ends at x=0; month m spans [m-1, m] shifted by 0.1
+\foreach \m in {1,...,6} {
+  \node[anchor=south] at (\m-0.4, 0.35) {Month \m};
+  \draw[grey!40] (\m-0.9, 0.3) -- (\m-0.9, -7.9);
+}
+\draw[grey!40] (6.1, 0.3) -- (6.1, -7.9);
+\newcommand{\task}[4]{%
+  \node[anchor=east, align=right] at (0, -#1) {#2};
+  \fill[accent!70] (#3-0.9+0.04, -#1-0.32) rectangle (#4+0.1-0.04, -#1+0.32);
+}
+\task{0.5}{Literature re-check and pre-registration}{1}{1}
+\task{1.5}{Benchmark construction and translation checks}{1}{2}
+\task{2.5}{Testbed implementation and pilot run}{2}{2}
+\task{3.5}{Main measurement runs (RQ1)}{3}{3}
+\task{4.5}{Mechanism analysis (RQ2)}{3}{4}
+\task{5.5}{Defense and adaptive attacks (RQ3)}{4}{5}
+\task{6.5}{Writing, preprint and journal submission}{5}{6}
+\node[anchor=east] at (0, -7.5) {Milestones};
+\foreach \m/\n in {1/1, 2/2, 3/3, 6/4} {
+  \node[diamond, fill=warn, inner sep=2.2pt] (ms\n) at (\m+0.1-0.12, -7.5) {};
+  \node[anchor=east, font=\sffamily\scriptsize\bfseries, text=warn] at (ms\n.west) {\n};
+}
+\end{tikzpicture}
+\caption{Proposed six-month schedule. Diamonds mark milestones at the end of the month shown: (1)~research gap re-confirmed, (2)~pilot run within budget, (3)~preprint with the RQ1 results, (4)~journal submission.}
+\label{fig:gantt}
+\end{figure}
+
+\section{Risks and mitigation}
+
+\begin{table}[h]
+\centering
+\caption{Main risks and how the plan addresses them.}
+\label{tab:risks}
+\small
+\begin{tabularx}{\linewidth}{L{6.2cm} Y}
+\toprule
+\textbf{Risk} & \textbf{Mitigation} \\
+\midrule
+Another group publishes the same idea first & Repeat the literature search every two weeks; post a preprint with the RQ1 results at the end of month 3 \\
+The measured effect is only the effect of a rewriting hop & English paraphrase control and the laundering estimand (Section 4.7) \\
+Small models ignore low-resource injections because they cannot read them, not because they resist & Comprehension check for each model and language; Gemini as a stronger comparison model \\
+Real attackers mostly write injections in English~\cite{chen2026browsesafe} & Model an adaptive attacker who chooses the language that evades defenses; report language mixing, which already occurs in real pages \\
+LLM judges are biased on non-Latin scripts~\cite{senapati2026script} & Deterministic tool-call check as the primary outcome; two judge families; native-speaker validation \\
+Results hold for one model family only & Two open-weight families and one commercial model \\
+A defense gains security only by losing fidelity & Fidelity and utility measured for every defense \\
+The GPU budget is insufficient & Pilot run first, 4-bit models, offline detector scoring, fixed order of cuts \\
+Machine translation alters the meaning of injections & Native-speaker checks on a sample and back-translation \\
+MultiAgentDojo code is not released & Build the pipeline directly on InjecAgent and AgentDojo tasks \\
+Free API limits or terms change during the study & Record model versions and dates; the open-model results do not depend on the API \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Ethical considerations}
+The study attacks only systems that I build, and every tool is simulated. No injection will be placed on public websites or sent to real services, and no real personal data is used. The released benchmark will use harmless canary actions, such as sending a marker string to a fictitious address, rather than instructions capable of real harm, and adaptive-attack prompts will be released only in this canary form. Before using any model or API I will confirm that its licence and terms permit security testing of one's own agents. If a defense or detector fails badly in a particular language, I will inform its maintainers before publication and allow reasonable time for a response. Native-speaker annotators will be credited and asked for consent before their work is released. I will ask the university whether formal ethics review is required. Since no human subjects are studied, the project may be exempt, but that decision rests with the institution.
+
+\section{Dissemination}
+A preprint with the RQ1 results will be posted on arXiv at the end of month 3, and the full benchmark, code and defense will be released with the journal submission. The intended outlet is a peer-reviewed journal. Candidates are IEEE Transactions on Information Forensics and Security (Q1 in the SCImago 2025 ranking) or IEEE Transactions on Dependable and Secure Computing, if the mechanism and defense results are strong, and Computers \& Security if the measurement and defense are the main result. Quartiles will be confirmed against the university's list at the time of submission. ACM Transactions on Asian and Low-Resource Language Information Processing, which is Q2 in the SCImago 2025 ranking, remains an option for a follow-up focused on the language analysis. The final choice will be made with my supervisor once the results are known.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

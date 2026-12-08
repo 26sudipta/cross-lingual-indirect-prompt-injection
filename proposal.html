@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Research Proposal: Cross-Lingual Injection</title>
+</head>
+<body>
+    <h1>Research Proposal: Cross-Lingual Indirect Prompt Injection in Multi-Agent Tool-Use Systems</h1>
+
+    <h2>1. Introduction</h2>
+    <p>This proposal investigates the susceptibility of multi-agent tool-use systems to cross-lingual indirect prompt injection. As agents use heterogeneous tools, they often encounter multilingual data, creating opportunities for "language laundering" to bypass safety mechanisms.</p>
+
+    <h2>2. Research Gaps</h2>
+    <ul>
+        <li><strong>Multilingual Evaluation:</strong> Most safety benchmarks focus on English; low-resource languages (e.g., Bengali, Tamil) lack coverage.</li>
+        <li><strong>Agent-Boundary Safety:</strong> Detectors at entry points fail when downstream agents perform translation or summarization, effectively laundering malicious prompts.</li>
+        <li><strong>Tooling Vulnerabilities:</strong> Lack of cross-lingual impact assessment on agent-tool interaction flow.</li>
+    </ul>
+
+    <h2>3. Research Novelty</h2>
+    <p>This work introduces "Linguistic Laundering" analysis across agent boundaries. We evaluate whether intermediate agent processing (translation, summarization) acts as a vector for evasion, even when the entry-point security is sound.</p>
+
+    <h2>4. Methodology</h2>
+    <p>We propose a multi-agent framework to test injection vulnerabilities using code-switched, romanized, and low-resource language variants. We will compare proprietary and open-weight models.</p>
+
+    <h2>5. References</h2>
+    <p><em>(Placeholder references for structure)</em></p>
+</body>
+</html>

@@ -1,0 +1,39 @@
+# Secrets: keys live in Kaggle Secrets or environment variables, never here
+.env
+.env.*
+*.key
+kaggle.json
+credentials.json
+
+# Run outputs are too large for git; back them up to Kaggle Datasets or Zenodo
+runs/
+
+# Model weights and caches
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.ckpt
+hf_cache/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Editor and OS
+.vscode/
+.DS_Store
