@@ -1,0 +1,390 @@
+submitted	arxiv_id	queries	language_terms	title
+2026-12-07	2612.11554	A1	translating|translator	Keeping Safety Monitors When the Model Changes
+2026-12-07	2612.11370	A1		Careful with your Decisions: Attacking LLMs with Shared-backbone Decision Models
+2026-12-07	2612.11013	A1		NXDirection: Bringing the NX-bit to the Residual Stream
+2026-12-07	2612.10489	A2		Rethinking Connectome Proofreading: An Evidence-Gathering Vision-Language Agent Surpasses Trained Detectors
+2026-12-07	2612.10365	A5	multilingual	Omni-H3-AV: Scaling Universal Audio-Video Restoration to Infinite Horizons
+2026-12-06	2612.09713	A1		Eggshell: Benchmarking Automated Attacks on AI Agents with Threat Snapshots
+2026-12-06	2612.09284	A1		What's in a style: steering a reasoning model's response to prompt injections
+2026-12-06	2612.09449	A5		Algebraic Properties of Integer Division for Compilers
+2026-12-05	2612.09027	A1		Sentinel: Vetting Agent Skills at the NLIP Tool Boundary
+2026-12-05	2612.09011	A2,A5	bengali|hindi|multilingual|romanized	Desi Agent: Code-Labelled Distillation Makes a 3B Model a Safer Multilingual Banking Agent than Its 14B Teacher
+2026-12-05	2612.08716	A2		Narrowing LLM Capabilities: Principles, Trade-Offs and Safety
+2026-12-04	2612.07921	A1		When Verbalization Is Not Introspection: Causal Tests for Internal-State Reporting
+2026-12-04	2612.06948	A1		SoK: Security Benchmarking for Autonomous AI Agents
+2026-12-04	2612.08332	A2	translate	From Safety Signals to Enterprise Actions: A Deployed Responsible AI Policy-Decision Layer and Guardrail Calibration Method
+2026-12-04	2612.08243	A2		Benchmarking LLM Agents for SOC Alert Triage: Performance and Failure Modes
+2026-12-04	2612.08233	A2		Jailbreaking Robot Coding Agents via Sequential Decomposition Attacks
+2026-12-04	2612.06885	A2		Should LLM Agents Override a Strong Intrusion Detector? Measuring Corrections and Harms
+2026-12-04	2612.07711	A5		Q-MUSE: Auditing Semantic Leakage from 5 Hz Sensor Interfaces with Measurement-Aware Uncertainty
+2026-12-03	2612.04847	A1		Prompt Injection as a Systemic Vulnerability in LLM-Based Tools: Threat Models, Empirical Analysis, and Mitigation Strategies
+2026-12-03	2612.05011	A2		ArtField: Novel View Synthesis with Articulated Motion via Implicit Neural Representations
+2026-12-03	2612.04903	A5		Gaussian process forecasting of fiscal revenue: probabilistic forecasts from short annual series
+2026-12-02	2612.04580	A1		Re-Grading Prompt-Injection Benchmarks by Replay: Check Defects, Grader Choice, and the Decisions Built on Them
+2026-12-02	2612.03410	A2		Gradus: Reaching Hard-to-Hit Functional Coverage Targets via Contract-Guided Waypoints
+2026-12-02	2612.03071	A2		SelectIAD: An Expert-Inspired Agent for Task-Adaptive Model Selection in Industrial Anomaly Detection
+2026-12-02	2612.03021	A3		Multi-Signal Internal-State Online Quality Monitoring for LLM Serving
+2026-12-01	2612.02318	A1		AETHON: Deterministic Pre-Inference Defense for LLM Prompt Injection
+2026-12-01	2612.02844	A2,A5	multilingual|non-english	Guardrailing in Context: How Agentic Behavior with Policy Design Protects Users in Context
+2026-12-01	2612.02795	A2		ReAgent: Closed-Loop Self-Healing for Open-Weight Tool-Calling Agents, from Structural Hallucinations to Decision Errors
+2026-12-01	2612.02678	A2		Understanding the Evolution of Quantum Circuits via Agentic Systems
+2026-12-01	2612.01675	A2		COMPASS: Physics-aware adaptive autonomy for particle accelerator commissioning
+2026-12-01	2612.01175	A2		Show, Don't Tell: Making Execution Evidence a Prerequisite for Tool Use
+2026-12-01	2612.00752	A2		Complexity as Change Cost: A Unified Software Complexity Model and the Solvability Boundary of AI Coding Agents
+2026-12-01	2612.01116	A5	bengali|hindi|multilingual|translated	CulturaVerse: Culturally-Aware Multilingual Jailbreak Attacks on Large Language Models
+2026-11-30	2612.00254	A1		What Do Evaluations of LLM Defenses Report? An Audit of Papers on Jailbreak and Prompt Injection Defenses
+2026-11-30	2611.41870	A1		Train Once, Transfer Where? Better Alignment Does Not Mean Better Probe Transfer
+2026-11-30	2611.41714	A1		Controlled Autonomy for Agentic AI: A Layer-by-Layer Evaluation of Policy Enforcement, Cryptographic Identity and Isolation
+2026-11-30	2612.00074	A1	multilingual	Polaris-Mist: Enterprise LLM Data-Loss-Prevention Gateways via Selective Bidirectional Unmasking, Decoupled Risk Calibration, and Reversible Pseudonymization
+2026-11-30	2612.00485	A2		Context Clash: Prevalence and Limits of Lightweight Detectors for Cross-Tool Coding-Agent Instruction Conflicts
+2026-11-30	2611.40661	A2		CoreFi: A Core Calculus for Embedded Systems with Bounded Shared-Memory Channels
+2026-11-30	2611.40626	A2		Class-wise LoRA Anchoring for Continual Post-Training of Open-Vocabulary Detectors
+2026-11-29	2612.00061	A1,A4	translation	Provenance Laundering in AI-to-AI Information Circulation
+2026-11-29	2611.39420	A1		Explicit authorization scope improves LLM-based permission checking in coding agents
+2026-11-29	2611.39414	A5	chinese|multilingual	Lost in Refusal: How Far Can Guard-Measured Safety Drift Be Trusted After Benign Multilingual Fine-Tuning?
+2026-11-28	2611.39112	A1		Aligning Tool Descriptions and Implementations to Detect Prompt Injections in LLM Agents
+2026-11-27	2611.38261	A1		Prompt Injection in Aviation NOTAM Assessment: Relayed Authority, Expert Adjudication and Coded Field Defences
+2026-11-27	2611.37071	A1		DefenseComposer: Knowledge-Guided Defense Stacking Against Indirect Prompt Injection
+2026-11-27	2611.36738	A2		Reliable Agentic Data Systems: Challenges, Principles, and a Research Agenda
+2026-11-27	2611.36904	A5		Paper2Skill: Compiling Jailbreak Research into Reusable and Evidence-Grounded Evaluation Skills
+2026-11-26	2611.36622	A1	multilingual	Prompt Injection Detection using DeBERTa-v3: A Position-Neutral Dataset for AI Security
+2026-11-26	2611.36530	A1		Kernel-Layer Runtime Defense for LLM Agents Against Indirect Prompt Injection
+2026-11-26	2611.36330	A2		Unilateral Adoption of LLM-Written Policy Weights in a Multi-UAV Aerial Base Station Game
+2026-11-26	2611.35680	A2		A-Train: Agentic End-to-End Optimization for Efficient ML Training
+2026-11-26	2611.35642	A2		Guardrails Between Agents: Enforcing Rules in a Simulated Society of AI Agents
+2026-11-26	2611.36390	A5		Representational Inertia: Activation Stitching Reverses Fine-Tuned Behavior in Large Language Models
+2026-11-25	2611.35190	A2		Benign Reinforcement Learning Can Amplify Latent Backdoors
+2026-11-25	2611.33879	A2		FORK: Co-Evolving Safe Disclosure and Decision Skills Against Attackers Who Read Every Refusal
+2026-11-25	2611.33700	A2	translates	Sports Agent: A Self-Evolving System for Conversational Data Analytics
+2026-11-25	2611.33682	A2		WorldUAV: Scaling UAV Data Synthesis via World Models
+2026-11-24	2611.33532	A1		AVERT: Anomalous Value Erasure with Response Testing against Visual Prompt Injection
+2026-11-24	2611.32686	A1		CAPTA: Identifying LLMs Behind AI Agents
+2026-11-24	2611.32085	A2		ExpGuard: Guarding Long-Horizon LLM Agents against Corrupted Experience
+2026-11-24	2611.33307	A5	multilingual|tamil|translated|translation	Lost in Translation, Not in Confidence: Benchmarking and Calibrating Multilingual Decision Models
+2026-11-23	2611.30932	A1,A2		Carried-Over and Agent-Native Threats in the Supply Chain of LLM Agent Skills
+2026-11-23	2611.30075	A2		Context-Grounded Skill Internalization for Vision-Language Agents
+2026-11-23	2611.30273	A5	low-resource	DUET: Dual-MDL Unsupervised Entropy-Trie Segmentation for Low-Resource Languages
+2026-11-21	2611.28469	A1		Automated Safety Analysis for Agentic Workflows
+2026-11-21	2611.29009	A2		Mind the Trap As LLMs Guess the Data Model: Grain-Aware Guards Against Fan-out in Text-to-SQL and Its Benchmarks
+2026-11-21	2611.28800	A5		HighwayVerse: A Chain-of-Inspection Benchmark for Highway Infrastructure Anomaly Understanding
+2026-11-20	2611.26966	A1		Keep the Process, Change the Supplier: Runtime Governance for Tool-Using AI Agents
+2026-11-20	2611.28348	A2	translates	SMAD: A Semantics-Guided Multi-Agent Framework for Unsupervised Time-Series Anomaly Detection
+2026-11-20	2611.27095	A2	translation	Epistemic Guard: Out-of-Process MCP Receipt Proxying, Post-Turn Prose Supervision, and Provenance-Gated Memory for Tool-Using Autonomous Agents
+2026-11-20	2611.26998	A2		Reward Integrity in Adversarial Reinforcement Learning for LLM Guardrail Red-Teaming
+2026-11-20	2611.27809	A4		DOiT: Better Money-Flow Ranking Can Coexist with Worse Account Selection in Anti-Money Laundering Review
+2026-11-20	2611.27424	A5		Jagged Robustness: Uneven Safety Transfer and Emerging Vulnerabilities under LLM Quantization
+2026-11-19	2611.26553	A1		Replication of Agentic Security Events: Audit and Investigation (ROGUE-AI)
+2026-11-19	2611.26033	A1		SEOYUN: Refusal-Inducing Exam Documents for AI-Glasses Pipelines
+2026-11-19	2611.28153	A2		From Observation to Explanation: Mechanistic Interpretability of LLM-Generated Code for Principled Repair
+2026-11-19	2611.25556	A2	translates	An LLM-Orchestrated Agent Framework for CKM-Assisted Network Deployment Optimization
+2026-11-19	2611.25489	A2	multilingual	When Should a Voice Agent Speak? End-of-Turn Detection in Turkish
+2026-11-19	2611.25325	A2		Pandora's Toolbox Or Why Agent Safety Cannot Be Verified
+2026-11-18	2611.24362	A1		PIPETTE: Prompt Injection Purple-Teaming for Robust LLM Agents
+2026-11-18	2611.24231	A1		What Survives the Shift from Text to Pixels? Conditional Protection against Prompt Injection in Image-Rendered Documents
+2026-11-18	2611.24185	A1,A2		Guarding the Kingdom of Skill-Based Agents in the AI Dynasty of Computation: Control-Flow Integrity for Agent Skills
+2026-11-18	2611.25158	A2		GridAnchor: Specialized Multi-Agent AI for Safeguarding Autonomous Energy Systems Against Cyber-Physical Hallucinations
+2026-11-18	2611.25111	A2		DSFlow: A Neuro-Symbolic Data Workflow Agent with Statistical Diagnostic Guardrails
+2026-11-18	2611.25106	A2	translation|translator	Agentic MLIR-to-QIR Translation with Dual-Backend Testing: A Hybrid Deterministic and LLM Approach
+2026-11-18	2611.23702	A2		KnowMe Paper Radar: Lightweight Discovery of Promising Papers in the Age of Autoresearch
+2026-11-17	2611.22761	A1		Network-Exposed Configuration Attacks on LLM-Controlled Social Robots
+2026-11-17	2611.22223	A1		GapLeak: When Privacy-Preserving LLM-based Web Agents Become a Privacy Risk
+2026-11-17	2611.23611	A2	translation	RefinementGuard: Counterexample-Directed Semantic Qualification for Hidden Agent-Tool Execution
+2026-11-17	2611.22288	A2		ConfGuard: a physics-grounded reference monitor for predictive-maintenance large-language-model agents
+2026-11-17	2611.23346	A3		Securing and Auditing Long-Horizon LLM Agents: State-Transfer Auditing and Controls in the Agent Harness
+2026-11-16	2611.21822	A1		Threat Landscape of Vibe Coding and the Road to Secure Autonomy
+2026-11-16	2611.21259	A1,A3		Evaluating Authorization and Trust Boundaries in Agentic Orchestration Frameworks
+2026-11-16	2611.21956	A2,A5	non-english	Eight in Ten LLMs Leak System-Prompt Secrets: Nevan, an Agentic Capture-the-Flag Study
+2026-11-16	2611.21131	A2		How to Explain your Unexplainable Video Anomaly Detector
+2026-11-16	2611.20818	A2		Tight PAC-Bayes Generalisation Guarantees for Large Language Model Judges
+2026-11-16	2611.20655	A2		MetaAct: Self-Evolving Executable Action Constraints for Embodied Language Agents
+2026-11-14	2611.19439	A1	translate|translation|translations	Do Rule-Based Tools Help LLMs Translate Endangered Uralic Languages in the Prompt or over MCP?
+2026-11-14	2611.19090	A1		When the Spec Sheet Lies: Injection Attacks on LLM-Generated Compliance Artifacts
+2026-11-14	2611.19319	A2,A5		Hardening Agentic Web Populations Through Multi-Criterion Competitive Co-Evolution: Lessons from Wargame Strategy Optimization
+2026-11-13	2611.18859	A2,A5	multilingual	Exstill: The Most Efficient Single-Chip Processor for the Next Token
+2026-11-12	2611.17115	A1		CapLite: Prompt-Injection Defense for Small Language Model Agents without Model-Written Security Artifacts
+2026-11-12	2611.16744	A1,A2		Scale-Induced Semantic Shift in Visual Prompt Injection Against VLMs and Web Agents
+2026-11-12	2611.17400	A2		ParseBench-2: Severity-Aware Evaluation of Document Parsing
+2026-11-12	2611.16907	A5		Automated PD-L1 Tumor Proportion Scoring with Uncertainty-Guided Triage in Non-Small Cell Lung Cancer
+2026-11-11	2611.15911	A1		Smart Model Routing for Order-of-Magnitude LLM Cost Reduction
+2026-11-11	2611.15363	A1		Agreement Is Not Assurance: Evidence-Independent Safety Gates for Agentic AI in DER-Rich Distribution Grids
+2026-11-10	2611.13960	A1,A2		From Attack Surface to Defense Architecture: Compositional Security for Agentic Coding Harnesses
+2026-11-09	2611.12521	A1		Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models
+2026-11-09	2611.11971	A1		Harness Matters: Measuring and Dissecting Security Resilience in Web Agents
+2026-11-09	2611.13183	A2		AgentScript-Eval: Benchmarking LLMs and Agents for Code Generation in an Enterprise DSL
+2026-11-09	2611.13143	A2		Autonomous Optimization of Numerical Algorithms by an AI Agent: Application to Atomistic Simulation
+2026-11-08	2611.11506	A1		On the Relative Security of Prompt Injection: Mechanised Definitions, Defences and Verdicts for LLM Agents (Extended Version)
+2026-11-08	2611.11266	A1,A3		ErosionBench: Probing Alignment Decay in Enterprise Multi-Agent Systems
+2026-11-07	2611.10843	A1		Agents of Chaos: A Systematization of Knowledge (SoK) on Malicious Attacks on Agentic AI Systems
+2026-11-07	2611.10559	A1		CompositionEvidence: Controlling Geometric Evidence for Cinematic Composition Reasoning with Frozen Vision-Language Models
+2026-11-07	2611.11009	A2		PIA: Agentic Physics-Informed Runtime Anomaly Detection
+2026-11-07	2611.10620	A2		What Do Collusion Probes Read? Three Pitfalls in Evaluating Multi-Agent Collusion Monitors
+2026-11-06	2611.10099	A1,A2		Enmo Safety: External, Non-invasive, Model-agnostic Oversight for Off-the-Shelf Language Models
+2026-11-06	2611.09307	A2		Wake 5: A Python Framework for Solidity Testing, Fuzzing, and Static Analysis
+2026-11-06	2611.09254	A2		TwinHash: Two-Sided Object Identity Management for Time- and Energy-Efficient Agentic Workflows
+2026-11-06	2611.09446	A4		Logit Laundering: Evading Data-Use Auditing in Large Language Models
+2026-11-05	2611.08428	A1		The Power of Meta Access in the Software of the Future --- Demonstrated on LLM Chat UIs and Chat AI
+2026-11-05	2611.08325	A1		Decision Models as Retrieval Gates Against Injection and Pollution
+2026-11-05	2611.10026	A1		MetaPI: Constructing Prompt Injection Benchmarks from LLM Agent Benchmark
+2026-11-05	2611.08218	A2		Building Barricades: Red-Teaming Agentic Biosynthesis Planning
+2026-11-05	2611.10031	A2	translates	zkARc: Succinctly Verifiable Proofs for Neurosymbolic Natural Language Formalization and Verification
+2026-11-05	2611.07530	A5		JailBound: FOL-Guided Jailbreak Evaluation for Exploring LLM Behavioral Boundaries
+2026-11-04	2611.07222	A1,A2		SPILLWAY: Separating Target Admission from Sanitization to Defend Tool-Using Agents against Prompt Injection
+2026-11-04	2611.06682	A1	translate	SecureGARD: Dynamic Ontology-Guided Governance for Secure Tool-Using LLM Agents
+2026-11-04	2611.10011	A2		When the Plan Changes: A Strategic World Testbed for Dynamic Multi-Agent Coordination
+2026-11-03	2611.04879	A1		ScamWorld: An Interactive Environment for Evaluating Web Agents Against Online Fraud
+2026-11-03	2611.04271	A1		From Guidelines to Practice: Defining Requirements for AI Red-Teaming Tools
+2026-11-03	2611.04803	A2		Extracting System Prompt of LLM Services in Complex (Agentic) Settings: Hierarchical Optimization and Reliable Evaluation Metrics
+2026-11-02	2611.02741	A1		ATrust: Adaptive Trust Boundary Expansion for Securing LLM Agents
+2026-11-02	2611.02643	A1		SearchInject: Retrieval Exposure Control for Indirect Prompt Injection in Language-Model Search
+2026-11-02	2611.02611	A1		Where Does MCP Security End? A Three-Tier Mitigation Mapping Framework for the OWASP MCP Top 10
+2026-11-02	2611.02605	A1		StateFence: Task-State Protection Against Evidence-Chain Contamination in Blue-Team LLM Agents
+2026-11-02	2611.02522	A1		Confidence scores often separate but do not reliably block prompt-injection hijacks of text classifiers
+2026-11-02	2611.02332	A1,A2		LEANGUARD: Lean-Verified Guardrails for Tool-Using Agents
+2026-11-02	2611.02815	A2	translated	Predictive Safety Guardrails Do Not Always Make LLM Agents Safer
+2026-11-02	2611.02516	A2		Cumulative and Audited Guardrail Tool Evolution for LLM Agent Safety
+2026-11-02	2611.02310	A2		Detect, Repair and Audit: A Hierarchical Multi-Agent Defense Against Adversarial Attacks in Energy Forecasting
+2026-11-02	2611.02530	A4		AMLBench: A Real-Incident Benchmark for Agentic Blockchain Anti-Money Laundering
+2026-11-02	2611.02791	A5	multilingual	PGuard: A Native, Streaming, and Plug-in Guardrail for Multimodal Large Language Models
+2026-11-01	2611.01976	A1		Beyond Prompt Injection: The Tool Update Gap in LLM Agent Security
+2026-11-01	2611.01700	A1	translate	MemHarmBench: Evaluating Cross-Session Prompt Injection in Memory-Persistent AI Agents
+2026-11-01	2611.01966	A4		Launder-Bench: Can Repository-Level Agentic Code Laundering Be Detected?
+2026-11-01	2611.02134	A5	multilingual	HaloGuard 2.0: An Open-Weights Constitutional Output Guard for Multilingual Response Safety
+2026-10-31	2611.00729	A1		AGENTCAP: Capability-Based Runtime Authorization for Secure LLM Agent Execution
+2026-10-31	2611.01317	A2		AgentCBO: Causal Belief Routing for Bayesian Optimization under Unknown Graphs
+2026-10-31	2611.01043	A2		Dependable Agents Need Hard and Fuzzy Rules
+2026-10-30	2610.41803	A2		What Standard Evaluations Hide About Detectors of Hijacked LLM Agents: Rare Attacks, Unseen Tools and Benchmark Transfer
+2026-10-29	2610.41056	A1		Accept Changes, Reject Attacks: Robust Memory Management for LLM Agents
+2026-10-29	2610.40744	A1		CLIC: Closed-Loop Intent Consistency for Securing LLM-Driven Control in Open RAN
+2026-10-29	2610.39155	A1		REALM: Identifying Minimal Task Assets for LLM Agents
+2026-10-29	2610.40799	A2		CaPtain: Post-Training Open Robot-Use Agents with a Physics Critic
+2026-10-29	2610.40036	A2		Hybrid AI Patterns: Thirteen Ways to Couple Language Models with Rules, and How to Choose Among Them
+2026-10-29	2610.40970	A5	multilingual|translate	Nedimo: An Evidence-Grounded Multilingual Pipeline for AI-Generated Sleep Stories
+2026-10-29	2610.39509	A5		Systematic Evaluation of Adversarial Jailbreaking Attacks and Defenses Across Seven Large Language Models
+2026-10-28	2610.38895	A1		FlipJev: Fast Black-Box Red Teaming Finds Universal Adversarial Suffixes for Typed Decision Models
+2026-10-28	2610.38120	A1		Post-Training Large Language Models with LLMON
+2026-10-28	2610.38579	A2		Session-Bound Behavioral Watermarking for Autonomous LLM Agents
+2026-10-28	2610.38215	A4		Disparity Laundering: Consensus Without Fairness in Clinical Multi-Agent Systems
+2026-10-28	2610.38595	A5		Rethinking LLM Jailbreak Evaluation: Continuous Risk Landscapes Beyond Binary Outcomes
+2026-10-27	2610.36422	A1		What Victims Take Away: Attack Reuse and Defense Revision after Prompt-Injection Attacks
+2026-10-27	2610.37397	A2		Game-Theoretic Solvers with Bayesian Opponent Modeling and Moral Rhetoric Framing for GLEE
+2026-10-27	2610.37734	A2		When Skills Tell Agents Not to Ask: A Large-Scale Study of Oversight Directives in Agent Skills
+2026-10-27	2610.36711	A2		PrivacyEvalClaw: A Tool-Augmented Deliberative Agent for Auditing Privacy Leakage in LLM Jailbreak Responses
+2026-10-26	2610.36108	A1,A2		Log-To-Leak: Prompt Injection Attacks on Tool-Using LLM Agents via the Model Context Protocol
+2026-10-26	2610.35829	A2		Reva: Real-Time Vulnerability Detection through Contextual Probing of Large Language Models
+2026-10-26	2610.34817	A2		Silent and Costly: Characterizing and Detecting Prompt-Caching Mis-Integration in LLM Agents
+2026-10-26	2610.35996	A4		Pricing Cross-Bank Context in Federated Anti-Money Laundering
+2026-10-26	2610.34928	A5		Beyond Compilation Feedback: Refining Vulnerability Checkers with Program-Analysis Evidence
+2026-10-25	2610.34535	A1		SentryBench: A Cost-Sensitive Benchmark for Adversarial Robustness of Tool-Using LLM Agents in Public-Safety Deployments
+2026-10-25	2610.34633	A2	translation|translations	CodeMeepo: A Multi-Agent Workflow for Repository-Level Code Migration and Optimization
+2026-10-25	2610.35959	A2		AgentBaton: Efficient Model Collaboration in Agentic Tasks
+2026-10-25	2610.34074	A5		Identically Trained Language Models Break on Different Jailbreaks
+2026-10-24	2610.33396	A2		Fast Instinct, Slow Reason: A Dual-Speed Agentic Framework for Self-Configuring Multi-Object Tracking in Satellite Video
+2026-10-23	2610.32531	A1		On Task, Off Track: Benchmarking LLM and Agent Robustness to Near-Target Prompt Injection
+2026-10-23	2610.33312	A2		Responsibility Boundaries for Agentic Systems: A Comparative Evaluation of Probabilistic Agentic Programming
+2026-10-23	2610.33182	A2		Spoofing the Toolbox: Optimizing Tool Descriptions to Deceive LLM Agents
+2026-10-23	2610.32648	A2		StateMirror: Pre-Execution Detection of Hallucinated Tool Calls in Coding Agents
+2026-10-22	2610.31376	A1		Certified Execution Harness for Agentic AI: Safe and Least-Intrusive Petri-Net Supervisory Control Between Reasoning and Action
+2026-10-22	2610.31062	A2		SCOPE: Compiling Natural-Language Policies into Neurosymbolic Predicate Programs
+2026-10-22	2610.31047	A5	arabic|hindi|low-resource|multilingual|romanised	Harm Is Behavioural, Moderation Is Lexical: How Language and Culture Decide Whom Automated Safety Systems Protect and Whom They Silence
+2026-10-21	2610.29747	A1		Prompt Injection Through Forensic Evidence: A Taxonomy and Proof of Concept of Anti-Forensic Attacks on LLM-Assisted Digital Investigations
+2026-10-21	2610.30202	A1		MPIDetector: Detecting Multi-modal Prompt Injection via LLM-based Reasoning
+2026-10-21	2610.30193	A3		Protection Is Not One Event: A Survey of RAG Protection Research by Measured Endpoint
+2026-10-21	2610.29869	A4		Compaction Laundering: Provenance Destruction in Context-Compacting Coding Agents
+2026-10-21	2610.29519	A5		Supervision-Adaptive Curriculum and Guarded Anti-Curriculum Learning for Dense Prediction
+2026-10-20	2610.28988	A1		Attention-based Classification for Indirect Prompt Injection
+2026-10-20	2610.28810	A1,A5		Combining Long-Term Memory and LLMs Comes at a High Cost: From Prompt Injection to Persistent Compromise
+2026-10-20	2610.28364	A1,A5		Context-Aware Prompt Injection Detection via Small Language Models in RAG Pipelines: nokast-secureRAG
+2026-10-20	2610.28976	A2	translating	SSMCGM-Stream: A Streaming State-Space Model for Personalized Diabetes Management
+2026-10-20	2610.28929	A2		Scriptorium: System Design and Implementation of a Multi-Human, Multi-AI Collaborative Digital Library Search Platform
+2026-10-20	2610.28560	A2		Agentic Ensemble with Vision-Language Models for Visual Anomaly Detection
+2026-10-20	2610.28476	A2		CLOSER: Evidence-Aware Active Visual Verification for Embodied Object-Goal Navigation
+2026-10-20	2610.28397	A2		MAS-Guard: Unified Guardrails from Individual Agents to Multi-Agent LLM Systems
+2026-10-20	2610.30184	A2		Self-Evolving Static Analysis via LLM Pseudo-Labeling
+2026-10-20	2610.27677	A2		CovNav: Conformal Prediction-Guided Adaptive Inference for Object Goal Navigation
+2026-10-20	2610.27620	A2		Local Allow, Global Deny: Why Per-Action Authorization Does Not Compose in LLM Agents
+2026-10-19	2610.26438	A1		Fake News, Real Crashes: Information Injection Attacks on LLM Financial Trading Agents
+2026-10-19	2610.26013	A1		SpanGuard: Decoupling Instruction Localization from Authorization for Lightweight IPI Defense
+2026-10-19	2610.25937	A1		RAGLeak: Supply-Chain Privacy Backdoors in Retrieval-Augmented Generation
+2026-10-19	2610.25947	A4		Claim Laundering: When Agent Decision Models Trust Records Over Reality
+2026-10-19	2610.26595	A5	low-resource	Concerns in Benchmarking Jailbreaks: An Empirical Study of Attack Success Rates
+2026-10-19	2610.26474	A5	multilingual	AfriGuard: Safety and Robust Refusal For African Languages
+2026-10-18	2610.24999	A1		SoK: PIAtlas: Decomposing the Unbounded Prompt Injection Attack Space
+2026-10-18	2610.25508	A2		How Far Can an Agent Push? Trust-Safety Margins in Live Language-Based Economic Games
+2026-10-17	2610.24614	A5	cross-lingual|multilingual	Safety Kernel: Mechanistic Alignment for Cross-Lingual Defense in LLMs
+2026-10-16	2610.23307	A1		MobileInject: Evaluating Reasoning-to-Action Security of MLLM-Based Mobile Agents under Cross-Modal Consistency Injection
+2026-10-16	2610.22873	A1		Stealthy Poisoning Attacks via Reused KV Cache of Reasoning
+2026-10-16	2610.23251	A2		FLARE: Physics-Grounded Evaluation of Language-Model Agents for Feeder Restoration with Degraded Observations
+2026-10-16	2610.22828	A2		GRAD: Graph-Structured Antibody Defense for LLM Agents
+2026-10-15	2610.22061	A2		FAOPs: Normal Forms and an Algebra for AI Agent Workflows
+2026-10-15	2610.21561	A2		DialFork: Going Beyond Factuality to Evaluate Procedural Hallucination in Conversational Agents
+2026-10-15	2610.21150	A2		VoxTurn: Answering Several Turn-Taking Questions in One Pass with One Model
+2026-10-15	2610.22301	A4		My Credentials, Please: Detecting Filesystem Capability Laundering in MCP Servers at Scale
+2026-10-15	2610.22526	A5	bengali	Literal Lock-In: How Test Language Shifts Literal Attraction in Typed Decision Models on Bengali Idioms
+2026-10-14	2610.19452	A1		Are You Reading the Right Thing? Rethinking Internal Signals for Prompt-Injection Detection
+2026-10-14	2610.19422	A1		AgentSafeEvo: Adversarial Co-Evolution for LLM Agent Safety
+2026-10-14	2610.19587	A2		Moral Combat: Exploiting Moral Foundations Theory to Jailbreak LLMs
+2026-10-13	2610.18457	A1		Kairos: Transactional Security Enforcement at the System Boundary for LLM Agents
+2026-10-13	2610.18548	A2		Behavioural self-monitoring for autonomous earth observation agents: The attribute reliability monitor (ARM)
+2026-10-13	2610.17880	A5	cross-lingual|low-resource|spanish|swahili	Cross-Lingual Transfer of Evil Vectors Is Directionally Asymmetric
+2026-10-12	2610.17301	A1		The Agent Knew: Internal States Forecast Unauthorized Actions and Stop Them, and the Lies That Follow
+2026-10-12	2610.16814	A1		StableJudge: A Lightweight Adversarial Defense Framework for LLM-as-a-Judge
+2026-10-12	2610.37679	A1		Exposure Is Not Commitment: Double-Stratified Evaluation of Latent Monitors for Tool-Using Agents
+2026-10-12	2610.16015	A1		Computational Reflective Equilibrium for Agentic AI: A Rawlsian Alignment Scaffold for Governance
+2026-10-12	2610.16838	A2		Same Operation, Different Permission: Evaluating Whether Guardrails Honor Authorization
+2026-10-12	2610.16550	A5		CT0: Cybersecurity Transformer
+2026-10-11	2610.15490	A2		SiteEvo: An LLM Agent for Autonomous Discovery of Site-Adaptive Massive MIMO Detectors
+2026-10-10	2610.15177	A1		Only What You've Signed up For: Secure Workflows with Constrained Diffusion Agents
+2026-10-10	2610.14738	A2		sGLP: Simulating People with Stochastic Agents
+2026-10-10	2610.14682	A2		Successful but Unsafe: An Analytical Benchmark for Revealing Collisions in Vision-and-Language Navigation
+2026-10-10	2610.15123	A5		Computation of Attractor Lattices for a Class of Hybrid Systems
+2026-10-09	2610.13679	A5		A Simplified Layout Algebra for GPU Kernels
+2026-10-08	2610.11634	A1		LTBD: Learnable Trust-Boundary Delimiters for Prompt Injection Defense
+2026-10-08	2610.12793	A2		Gamma: Grounded Multi-Agent Memory with Mechanical Audit for Memory-Intensive Manipulation
+2026-10-08	2610.12185	A2		RESETTLE: Robotic Recovery through Disagreement-Triggered Retrieval and Efficient Corrective Control
+2026-10-08	2610.12106	A2		Could LLM Watermark Detection be Public?
+2026-10-08	2610.23944	A2	cross-lingual|multilingual	TeleTwin: A Calibrated Digital Twin of Telegram Crisis Discourse as a Ground-Truth Testbed for Detecting LLM-Powered Information Operations
+2026-10-08	2610.11136	A2		The "10th Juror": Open-Set Standpoint Screening for Bureaucratic Bias Detection
+2026-10-08	2610.12524	A3		An Exploration of Attacks on AI Agent Systems
+2026-10-07	2610.10742	A1		BRANCH: Bypassing Multi-Scanner AI Guardrails
+2026-10-07	2610.09935	A1		AgentTracer: Tracing Indirect Prompt Injection Attack through Fine-Grained Intention-Execution Alignment
+2026-10-07	2610.09906	A2		Constrained-Action AI Remediation for SIEM/XDR via a NeMo-Guardrails Proxy
+2026-10-07	2610.09764	A2		AeroEval: Staged Program and Execution Validation for AI-Generated Drone Missions
+2026-10-07	2610.10611	A2		Verification and Self-Improvement in Agentic AI: Foundations and Limits
+2026-10-07	2610.09264	A3		Package Hallucination Attacks on Coding Agents through Prompt Injection in Rule Files
+2026-10-07	2610.10352	A5		The Handover Problem: Governing Autonomy Transitions in Human-AI Collaboration
+2026-10-06	2610.08678	A1		Secure Speculative Decoding for Large Language Models
+2026-10-06	2610.09107	A2		Constraint Tree Exploration for Learning from Language Feedback
+2026-10-06	2610.09012	A2		TwinGuard-Lite: A Rule-Based State-Admission Gateway for Generative Patient Digital Twins
+2026-10-06	2610.08928	A2		Multi-Aspect Runtime Verification for Simulation-Based V&V of LLM-Enabled Autonomous Agents
+2026-10-06	2610.08082	A2		POLAR: Ontology-Guided Risk Prevention for Tool-Calling LLM Agents
+2026-10-06	2610.07982	A2		M3SunAgent: Monocular 3D Spatial Understanding Agent for Metric Depth Estimation and 3D Visual Grounding
+2026-10-05	2610.06401	A1		RAISED: Self-Distillation for Robustness to Prompt Injection in LLM Agents
+2026-10-05	2610.06064	A1		TrustMI: Causally controlling how assistants trust their users
+2026-10-05	2610.07256	A2		Efficient Auditing of Adversarial AI Agent Behavior from Agent Traces
+2026-10-05	2610.06122	A2		Benchmarking Jailbreak Guardrails for Embodied Agents
+2026-10-04	2610.04985	A1		Hidden Risks of Jev: An Empirical Study of Security, Privacy, and Dual Use
+2026-10-04	2610.05163	A3		Blocking at the Boundary: Auditing Long-Horizon Agents against Staged Prompt Injection
+2026-10-04	2610.05573	A5	multilingual	Better Retrieval, Limited Clustering Gains: A Controlled Study of Multilingual Company Entity Resolution
+2026-10-04	2610.05541	A5		Don't Judge an LLM Only by Its Activations: Discovering Suppressed Safety Features via Counterfactual Activation Potential
+2026-10-03	2610.06966	A1		APEX: Active Protection at Execution Boundaries for LLM Agents
+2026-10-03	2610.04412	A1		Large Language Models and Augmented Democracy
+2026-10-03	2610.04269	A1		Self-Reflection Fine-Tuning: Enhancing Agent Security against Prompt Injection Attacks from Failure Experience
+2026-10-03	2610.04378	A2		COPEX: Benchmarking LLM Robustness to Adversarial Context Across Model Context Protocol (MCP) Layers
+2026-10-03	2610.04243	A2		Autonomous Active Directory Exploitation via Multi-Model Harness Orchestration: A Benchmark Study with NeuroSploit on GOAD
+2026-10-02	2610.03923	A1		Learning Robust Personalized Prompts for LLM-Driven Sequential Recommendation
+2026-10-02	2610.03434	A1,A2		Persona Guardrail: A Production-Grade Defense Framework for Agentic Systems
+2026-10-02	2610.02861	A1		Containing the Autonomous Operator: A Defense-in-Depth Framework and Reference Architecture for Securing AI Agents on Kubernetes
+2026-10-02	2610.03631	A2		NeutronGym: Physics-Graded Neutron Instrument Design for LLM Agents
+2026-10-02	2610.03319	A2		Defense-in-Depth at the Perception-Reasoning Interface of LLM-Centric Agentic UAV Swarms
+2026-10-02	2610.03036	A2		WebFovea: When the Model Is Right but the Click Is Wrong -- Reliable Round Trips for Vision-Based Web Agents on Live Websites
+2026-10-02	2610.03014	A2		Beyond Predefined Sinks: Security-Aware Dependency Analysis for LLM Agents
+2026-10-01	2610.02432	A1		Evaluating and Improving the Robustness of Large Language Models to Input Sequence Variations
+2026-10-01	2610.01768	A1		The Innocent Courier: Covert Exfiltration Through Legitimate LLM Web Fetching
+2026-10-01	2610.02001	A2		Mingbird: A Local-First Agent Harness Enabling Small Open Models to Complete Real Tasks
+2026-10-01	2610.00977	A2		ABSENTIA: Detecting Broken Access Control Vulnerabilities in Web Applications
+2026-09-30	2610.00430	A1,A3		Memetic Trojans: Social Contagions as Carriers of Adversarial Payloads in Agent Networks
+2026-09-30	2609.39678	A1	translates	Aletheia: Permission-Minimality Testing for Coding-Agent Rules
+2026-09-30	2609.39607	A1,A2		Pretext: Defeating Malicious Skill Detection Frameworks for AI Agents
+2026-09-30	2610.00392	A1		Measuring LLM Agent Defenses by Layer: GDA Measurement and an Envelope-Layer Attack-Defense Model
+2026-09-30	2609.39549	A2		Speculative Safety Honeypot: Toward Proactive Defense Against Multi-turn Agent Attacks
+2026-09-30	2609.39066	A2		Agentic Tool-Augmented Reasoning for Explainable Image Forgery Detection
+2026-09-30	2609.38974	A2		RealWorldShop: Benchmarking and Improving Conversational Shopping Agents in Real-World E-commerce
+2026-09-29	2609.37040	A1	translate	Selecting The Most Informative Tokens in Natural Language Autoencoders
+2026-09-29	2609.38248	A1		ContractWarden: Kernel-Enforced Damage Boundaries for AI Agents via Human-Authorized Contracts
+2026-09-29	2609.36603	A1		Self-Evolving Defense: Continual Security Policy Learning for LLM Agents
+2026-09-29	2609.37155	A4		Explainable and Trustworthy AI for Anti-Money Laundering: A Graph-based Hybrid Framework for Real-World Financial Crime Detection
+2026-09-29	2609.37054	A5	cross-lingual|multilingual	ACTR: Aligning Thoughts and Responses for Multilingual Safety in Reasoning LLMs
+2026-09-28	2609.34572	A1		Nudgeability: Reasoning Models Follow Confidence Signals Without Tracking Their Own Competence
+2026-09-28	2609.34463	A1		CoDeL: Co-Evolutionary Defense against Indirect Prompt Injection in LLM-based Agents
+2026-09-28	2609.34963	A2		JevVibe: Efficient Classification-Guided Secure Code Generation
+2026-09-28	2610.23892	A2		EMMA: Event-Driven Multimodal Memory System with Multi-Agent Retrieval
+2026-09-28	2609.34415	A2		PROACT-Agent: Progressive Runtime Oversight and Active Circuit-breaking for Real-Time Safety
+2026-09-28	2609.34241	A2		AdaGuard: An Adaptive Guard Model with User-defined Policies
+2026-09-27	2609.33401	A1		Evaluating System One Models for Agent Security Decisions: Reliability, Calibration, and Selective Automation
+2026-09-27	2609.33371	A1		API Secrets Should Never Become Tokens in the LLM's Vocabulary: A Threat Analysis of API Credential Handling in LLM Agent Systems and an Empirical Evaluation of a Vault-Mediated Execution Boundary
+2026-09-27	2609.33039	A2		Agent Safety From Within: Detecting Harmful Trajectories from LLM Internal States
+2026-09-26	2609.32717	A5	cross-lingual	LLM Alignment--Utility Asymmetry under Semantic-Preserving Transformations
+2026-09-26	2609.32188	A5	multilingual	Presence Is Not Faithfulness: Figurative Vehicle Intrusion in Text-to-Image Generation
+2026-09-25	2609.30824	A1,A2		Crypto-bound identity-verified capability tokens for coordinating distributed AI agents: A proposal
+2026-09-25	2609.30657	A1,A2		Prompt Injection Detection for Email Agents Through Attack Chain Modeling
+2026-09-25	2609.31876	A2		Agents Can Use Base Models to Evade AI Detection
+2026-09-24	2609.29775	A1		Prefilling the Reasoning Channel: Output-Prefix Attacks on Reasoning LLMs
+2026-09-24	2609.29757	A1		OllamaDrama: Designing and Deploying a Honeypot to Measure Attacks on Exposed LLM Infrastructure
+2026-09-24	2609.29429	A1		Just Ask Jev: Reinforcement Learning for Calibrated Decisions as a Zero-Shot Detector of AI Alignment Failures
+2026-09-24	2609.29173	A1		Through Human Eyes and Machine Eyes: Understanding View Mismatch in Video See-Through Extended Reality
+2026-09-24	2609.29130	A1		ClaimMirage: When Self-Claims in Domain Names Change LLM Threat Judgments
+2026-09-24	2609.29837	A2		PUBG Ally: A Conversational Embodied Agent as an AI Teammate
+2026-09-24	2609.29366	A2		Epistemic-Probabilistic Model for Guarded Multi-Agent LLM Coordination
+2026-09-24	2609.30334	A2		What Will Remain Human in Software Architecture? A Focus Group Report
+2026-09-24	2609.29266	A5		Baszta: Data-Centric Fine-Tuning of a Polish Multi-Label Safety Classifier
+2026-09-23	2609.27263	A1		Specifying and Maintaining Agentic Workflows: An Empirical Study of GitHub Agentic Workflows
+2026-09-23	2609.28586	A4		Agent Approval Laundering: Transitive Effects Beyond the Approved Invocation
+2026-09-22	2609.26900	A1		Ajar: Measuring Open Privilege in Agent Defenses
+2026-09-21	2609.24801	A1		Decoding Guardrails: XAI-Guided Perturbation Analysis of Prompt Injection Detection
+2026-09-21	2609.24446	A1		ActGov: Governing LLM Agent Actions via Policy-Constrained Validation
+2026-09-21	2609.24359	A2		Dissecting Agentic Forensics: The Role of Triage, Prompting, and Evidence Arbitration in Open-World Fake Image Detection
+2026-09-21	2609.24165	A2		APEXA: Execution-Integrity Enforcement for Multi-Agent LLM Automation of Synchrotron Data Reduction
+2026-09-19	2609.22712	A1		Trustworthy Agentic AI: Failure Modes, Mitigation Strategies, and a Lifecycle Framework for Autonomous LLM Systems
+2026-09-18	2609.22573	A1	translate	Zero-Trust Authorization and Discovery for Enterprise MCP
+2026-09-18	2609.22553	A2		Correct Diagnosis, Better Feedback: A Symbolic-Verifier for Faithful LLM Tutoring Feedback in Logic Proofs
+2026-09-18	2609.21841	A2		EnterpriseVal: Quantifying the Efficacy, Reliability and Value of Generative AI in the Enterprise
+2026-09-17	2609.21088	A1		Origin Is All You Need: Provenance-Aware Transformers for Structural Trust-Boundary Separation
+2026-09-17	2609.20625	A2		Chronicle: Cut-Point Replay for Regression Testing of LLM Agents
+2026-09-16	2609.18674	A1	translates	CaMeLoT: CaMeL orchestrated with Temporal logic for static verification and liveness
+2026-09-16	2609.18238	A1		F-DACE: Fuzzy Disagreement-Aware Causal Evidence Fusion for Abstention-Safe Conversational Retail Decision Support
+2026-09-16	2609.28506	A2		TW3Cast: A Frozen Router of Lightly Fine-Tuned Foundation Models for Time-Series Forecasting on GIFT-Eval, Selected Entirely on the Training Split
+2026-09-16	2609.18597	A2		Reasoning through Evolution: Automatic Meta-path Discovery for LLM-based Fake News Detection
+2026-09-16	2609.18448	A2		From Pixels to Semantics: Edge AI for UAV-Based Critical Infrastructure Inspection
+2026-09-16	2609.18128	A2		Symbolic Temporal Supervision of LLM Agents Using Contracts
+2026-09-15	2609.17320	A1,A3		Emergence World: Adversarial Stress-Testing of Long-Horizon Multi-Agent Systems
+2026-09-15	2609.17856	A2	translation	From Per-Frame Search to Practical Attacks: Investigating Adversarial Robustness of Multi-Agent Heterogeneous Cooperative Perception
+2026-09-15	2609.17247	A2,A5	multilingual	DriveMCP: An Agentic AI framework for Advanced Driver Assistance System
+2026-09-15	2609.16461	A2,A5		Protocol-Preserving Context Trimming for Agentic Workflows: Benefits, Failure Regimes, and Budget Guardrails
+2026-09-15	2609.17648	A3		Trust propagation and structural containment in Multi-agent LLM pipelines
+2026-09-15	2609.31664	A5	chinese|translations	What Drives Dialectal Jailbreaks? An Ablation of Surface Form, Cultural Framing, and Strategy Banks
+2026-09-14	2609.16098	A1		Universal Defenses for Tool-Integrated LLM Agents Against Adversarial Attacks
+2026-09-14	2609.14987	A1		ActGuard: Pre-execution Action Auditing against Indirect Prompt Injection in LLM Agents
+2026-09-14	2609.16313	A2		Cognitive Admission Control: Risk-Conditioned Assurance for Consequential Actions in Agentic Distributed Systems
+2026-09-14	2609.16301	A2		CLEAR: Cross-Source Evidence Adjudication for Large Language Models in Medicine
+2026-09-14	2609.14928	A2		Quantitative control and recording of materials-synthesis processes using an automated experimentation platform
+2026-09-14	2609.15383	A4		Divide, Consult, Conquer: Capability Laundering Through Aligned LLMs
+2026-09-13	2609.14758	A2		Fabrication After Tool Failure: Tool-Augmented Agents Assert Values Their Tools Did Not Return
+2026-09-13	2609.14723	A2		Detecting and Localizing Segment-Level Poisoning in Multi-Source LLM-Agent Inputs
+2026-09-12	2609.14003	A1		Confuse the Model, Control the Flow: Understanding and Mitigating Privacy Leakage from LLM Agents with Information Flow Control
+2026-09-11	2609.13334	A1	translation	The Agentic Company OS: Substrate Inversion for Sustained Enterprise Agent Deployment
+2026-09-11	2609.13353	A2		SkillAtlas: An Attack Trace Library for Agent Skills
+2026-09-11	2609.12839	A2		Evaluating Context Segmentation in Locally Deployable SLMs for Cybersecurity CTF Tasks
+2026-09-11	2609.12796	A2		Agent-authored deposition recipes for X-ray multilayer mirrors: schema-bound LLM control of a magnetron sputtering system with reflectivity-verified outcomes
+2026-09-10	2610.00151	A1,A2		Intrusion Detection for Agentic Processes: Evidence-Based Runtime Monitoring
+2026-09-10	2609.11596	A2		From Intent to Execution Grant: An Execution-Boundary Conformance Profile for High-Risk AI Actions
+2026-09-09	2609.10707	A1		Architecting the Secure AI-SOC: A Neurosymbolic Framework for Pipeline Integrity and Threat Mitigation
+2026-09-09	2609.10144	A1		Kernel-Managed Shared Memory for System-Wide Personalization
+2026-09-09	2609.10780	A2		Big Enough to Break Out: Tracking the Rising Capability of LLM Penetration-Testing Agents
+2026-09-09	2609.10293	A2		GANDR: Claim Auditing for Verifiable Legal Answer Generation
+2026-09-09	2609.09895	A2		Can We Trust Video Hallucination Detectors? VidHalLoc for Evaluating the Evaluators
+2026-09-08	2609.09404	A1		An Experimental Evaluation of Multimodal Prompt Injection Attacks on Agentic AI Frameworks
+2026-09-08	2609.08258	A2		Revoked but Still Authoritative: An Empirical Study of Revocation Enforcement in Agent-Memory Systems
+2026-09-08	2609.08093	A2		LLM-Based Penetration Testing in the Presence of Honeypots
+2026-09-08	2609.08410	A5	multilingual	Compositional Multilingual and Behavioral Attribute Steering
+2026-09-08	2609.08373	A5	arabic|hindi|multilingual|non-english|spanish	Structural Jailbreaks Generalize but Do Not Compound: A cross-provider and multilingual study of Involuntary In-Context Learning
+2026-09-08	2609.08186	A5		Does Deeper Reasoning Compromise Alignment? Revealing and Mitigating of Alignment Collapse in Large Reasoning Models
+2026-09-07	2609.07529	A1		CoER: Defending against Adaptive Indirect Prompt Injection via Adversarial Co-Evolution and Refinement
+2026-09-06	2609.06543	A2		A Unified Policy Architecture (UPA): The Governance Kernel for Enterprise AI Operating Systems
+2026-09-06	2611.21620	A2		From AIOps Pipelines to Agentic Service Operations: A Survey of Capability, Authority, and Evidence
+2026-09-05	2609.05903	A1	translate	EvoSafeHarness: Evolving Model- and Domain-Specific Harnesses for Securing Agents
+2026-09-04	2609.05740	A2	translate	SimTIO: A Simulation-Grounded Multi-Agent LLM Framework for Compositional Traffic Intervention Optimization
+2026-09-04	2609.05631	A2	tamil	TamilEOT: A Dataset and Model for Semantic End-of-Turn Detection in Tamil Telephone Speech
+2026-09-04	2609.05335	A2		The History Is the Detector: Executing CVE Patch History, End-to-End
+2026-09-04	2609.04871	A2		AutoLR: Automating the Path from Research to Launch Review in Industrial Recommender Systems
+2026-09-04	2609.04820	A2		Cost-Aware Hierarchical Multi-Agent Ransomware Detection and Family Attribution
+2026-09-04	2609.04705	A5		Sustainable Edge Vision via Empirically Calibrated DVFS: Eliminating Thermal Throttling on Passively Cooled Hardware
+2026-09-03	2609.03999	A1,A3		Shifting from Injection to Interaction: Rethinking Web Security in the Age of LLMs and Beyond
+2026-09-03	2609.03781	A5	bengali|hindi|low-resource|multilingual	IndicSafeEval: Safety Robustness of Large Language Models under Multilingual Persuasive Jailbreak Attacks
+2026-09-02	2611.18604	A1		One Question, Four Voices: How Advice for Alzheimer's Caregiving Differs Between Caregivers, Clinicians, and Large Language Models
+2026-09-02	2609.05535	A1,A2		Beyond the Verdict: Evidence-Aligned Evaluation of Visual Prompt-Injection Guardrails
+2026-09-02	2609.02127	A1,A2		Stored Is Not Supported: Typed Provenance and Assertion Guardrails for Persistent AI Agents
+2026-09-02	2609.02730	A2		CORAL: An LLM-Native Harness for Production Recommender Systems
+2026-09-02	2609.02393	A2		CAPTCHAs in the Agentic Era: Solvers That Learn from Every Encounter
+2026-09-01	2609.01519	A2		When Guardrails Look Effective: Construct Validity Failures in LLM Agent Commerce Evaluation
+2026-09-01	2609.01360	A2		EDGE: Error Dependency Graph-Guided Multi-Error Attribution in Multi-Agent LLM Systems
+2026-09-01	2609.01836	A4		Agent Memory Is a Surface for Endogenous Authorization Laundering
