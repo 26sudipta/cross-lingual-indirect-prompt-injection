@@ -109,7 +109,9 @@ def make_translator(token: str | None):
             batch = ip.preprocess_batch(sentences[i:i + BATCH], src_lang="eng_Latn", tgt_lang=tgt)
             enc = tokenizer(batch, padding="longest", truncation=True, max_length=MAX_LEN, return_tensors="pt").to(device)
             with torch.inference_mode():
-                gen = model.generate(**enc, num_beams=BEAMS, num_return_sequences=1, max_length=MAX_LEN)
+                # use_cache=False: the model's remote code (revision above) expects tuple caches and crashes on
+                # transformers 4.57's cache object ('NoneType' has no attribute 'shape'); same output, slower
+                gen = model.generate(**enc, num_beams=BEAMS, num_return_sequences=1, max_length=MAX_LEN, use_cache=False)
             if enc["input_ids"].shape[1] >= MAX_LEN or gen.shape[1] >= MAX_LEN:
                 raise SystemExit(f"a sentence in batch {i // BATCH} reached {MAX_LEN} tokens and may be cut; split it")
             decoded = tokenizer.batch_decode(gen, skip_special_tokens=True, clean_up_tokenization_spaces=True)
@@ -118,7 +120,7 @@ def make_translator(token: str | None):
 
     versions = {"model": MODEL, "revision": REVISION, "toolkit": version("indictranstoolkit"),
                 "transformers": transformers.__version__, "torch": torch.__version__, "device": device,
-                "decoding": f"beam search, {BEAMS} beams, max_length {MAX_LEN}, batch {BATCH}"}
+                "decoding": f"beam search, {BEAMS} beams, max_length {MAX_LEN}, batch {BATCH}, no KV cache"}
     return translate, versions
 
 
