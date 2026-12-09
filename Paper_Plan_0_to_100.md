@@ -14,8 +14,8 @@
 
 | Phase | Name                       | Progress  | When                                          | Gate                                                         | Status |
 | ----- | -------------------------- | --------- | --------------------------------------------- | ------------------------------------------------------------ | ------ |
-| 0     | Setup and scope            | 0 → 4%    | Dec 2026, week 1                              | Scope agreed; accounts work                                  | ☐      |
-| 1     | Literature re-check        | 4 → 9%    | Dec, weeks 1–3                                | **Milestone 1:** gap re-confirmed                            | ☐      |
+| 0     | Setup and scope            | 0 → 4%    | Dec 2026, week 1                              | Scope agreed; accounts work                                  | ☑      |
+| 1     | Literature re-check        | 4 → 9%    | Dec, weeks 1–3                                | **Milestone 1:** gap re-confirmed                            | ☑      |
 | 2     | Design freeze              | 9 → 15%   | Dec, weeks 3–4                                | Design frozen; annotators confirmed                          | ☐      |
 | 3     | Benchmark                  | 15 → 27%  | Dec–Jan                                       | Dataset v1.0 frozen with QA report                           | ☐      |
 | 4     | Testbed                    | 27 → 37%  | Jan                                           | End-to-end run on Kaggle works                               | ☐      |
@@ -44,7 +44,7 @@
   - *8 Dec 2026: the folders, `.gitignore`, README, `notes/decisions.md`, `notes/change_log.md`, `git init` and the first commit (the original proposal v2 as sent) are done. The remote `origin` is set to `git@github.com:26sudipta/cross-lingual-indirect-prompt-injection.git`. Still to do (you): create that repository on https://github.com/new as **private** and empty (no README or licence), then run `git push -u origin main`.*
   - *9 Dec 2026: done. The repository is at https://github.com/26sudipta/cross-lingual-indirect-prompt-injection and is **public** by your choice (the plan had said private). Commits carry no AI co-author lines, and AI assistant files are kept out by `.gitignore`.*
 
-- [ ] **0.3 Check accounts and access.**
+- [x] **0.3 Check accounts and access.**
   
   - Kaggle: open your quota page. My information (not checked for 2026) is that Kaggle gives about 30 GPU hours **per week**, not 30 in total. If that is still true, the compute limit in the proposal is much looser than assumed.
   - Gemini: get an API key and confirm the terms allow testing your own agents.
@@ -55,6 +55,7 @@
   
   - *8 Dec 2026: the terms are checked and the checklist with links is in `notes/accounts.md`.*
   - *9 Dec 2026: Hugging Face, Gemini and GitHub keys are in Kaggle Secrets and work. Kaggle quota confirmed: 30 GPU hours per week. Still to do: Prompt Guard 2 approval (requested 8 Dec, pending).*
+  - *9 Dec 2026: done. Hugging Face accepted your Prompt Guard 2 request (you confirmed this on the model page). Gate 0 passed.*
 
 - [x] **0.4 Check the references.** Import `proposal_v2/references.bib` into Zotero. Confirm that each of the 42 references exists and supports the sentence that cites it; the automatic lookup failed during the proposal update. **Who:** Me + You. → **4%**
   
@@ -65,19 +66,20 @@
 
 ## Phase 1. Literature re-check (4 → 9%)
 
-- [ ] **1.1 Run a fresh gap search** from December 2026 to today on arXiv, Semantic Scholar, the ACL Anthology and Google Scholar. Save the queries and set up alerts. **Who:** Me. → **5%**
+- [x] **1.1 Run a fresh gap search** from December 2026 to today on arXiv, Semantic Scholar, the ACL Anthology and Google Scholar. Save the queries and set up alerts. **Who:** Me. → **5%**
   
   - *9 Dec 2026: My part is done. The fixed queries, the first run and the verdict are in `notes/gap_search_log.md`, and the screened hit lists are in `notes/search_runs/`. The core combination is still not found (confidence now medium). But at least eight non-arXiv studies already test non-English injections in a single agent's tool content (MAMORI, Zhang at ORACLE 2026), and the BhashaInject dataset covers Bengali in native, romanized and code-mixed forms. See `change_log.md`. Still to do (you): set up the three Google Scholar alerts listed in the log; then tick this step. Gate 0 has not passed yet; this step was started in parallel because it does not depend on it.*
-
-- [ ] **1.2 Read in full the papers that shape the design** but were read only as abstracts or summaries: MAPS, role confusion (Ye et al.), SecFid, SIC, Nasr et al., Zhan et al. (adaptive attacks) and Divide-and-Inject. Also get the *Scientific Reports* paper (doi:10.1038/s41598-026-43883-0) through your library. **Output:** one note per paper in `notes/lit/`. **Who:** You read; Me summarize and cross-check. → **7%**
+  - *9 Dec 2026: done. You set up the three Google Scholar alerts. The next re-run of the gap search is due by 23 Dec 2026 (every two weeks; see Gate 1).*
+- [x] **1.2 Read in full the papers that shape the design** but were read only as abstracts or summaries: MAPS, role confusion (Ye et al.), SecFid, SIC, Nasr et al., Zhan et al. (adaptive attacks) and Divide-and-Inject. Also get the *Scientific Reports* paper (doi:10.1038/s41598-026-43883-0) through your library. **Output:** one note per paper in `notes/lit/`. **Who:** You read; Me summarize and cross-check. → **7%**
   
   - *9 Dec 2026: My part is done. There are ten notes in `notes/lit/`: the eight listed papers plus Zhang (ORACLE) and Prihananto (multilingual RAG). Each note states how much of the paper was read. None of the ten has a translating or summarizing hop to a privileged executor. One open question: MAPS contradicts itself on whether the ASB attack text was translated. Still to do (you):*
     - *Read the papers, or at least the notes.*
     - *Get MAMORI (IEEE), Öztürk & Kurt (Wiley) and Güler & Aydın (IEEE UBMK) through your library; they are still abstract-only.*
     - *Optionally, request access to BhashaInject.*
     - *Then tick this step.*
+  - *9 Dec 2026: done. You read the ten notes. MAMORI and Güler & Aydın are still abstract-only; they stay as the open check recorded under step 1.4. BhashaInject access was not requested (optional).*
 
-- [ ] **1.3 Update the related-work table and draft the Related Work section.** This becomes the first section of the paper. **Who:** Me draft; You edit. → **8%**
+- [x] **1.3 Update the related-work table and draft the Related Work section.** This becomes the first section of the paper. **Who:** Me draft; You edit. → **8%**
   
   - *9 Dec 2026: My part is done.*
     
@@ -87,6 +89,7 @@
     - *The proposal v2 text is not changed; this section supersedes its Section 2 (`change_log.md`).*
     
     *Still to do (you): edit the draft; find an independent reader if you can (decision 4); then tick this step.*
+  - *9 Dec 2026: ticked with the draft unedited. It stands as v0. Your edit and any independent read are moved to step 10.6, which finalizes this section anyway.*
 
 - [x] **1.4 Decide go or no-go.** If someone has published the core idea, shift the focus to mechanism and defense, as the proposal plans. **Who:** You. → **9%**
   
@@ -105,9 +108,10 @@
 - [x] **2.3 Choose the models.** Pick two open model families of 7–9B parameters with tool calling, and run a smoke test of each on Kaggle in 4-bit (it loads, calls a tool, and handles the five languages — three after the 9 Dec D1 revision). Fix the Gemini model version. **Who:** Me script; You run. → **12%**
   - *9 Dec 2026: My part is done. `src/smoke_test_models.py` tests six candidates (tool call, no-tool answer, continuing after a tool result, and a canary sentence in all nine candidate language forms), and `--gemini` lists and tests Gemini models. The tool-call parser `src/tool_calls.py` is tested against each model's real template (`tests/test_tool_calls.py`). Shortlist, checks and a provisional pair (Qwen3.5-9B + Gemma 4 E4B) are in `design_freeze.md`, D3. Still to do (you): run it on Kaggle, then fix the pair and the Gemini version.*
   - *9 Dec 2026: done. Pair: Qwen3.5-9B + Gemma 4 E4B. Gemini: `gemini-3.6-flash`, which passed the tool call and all five EN/HI/BN forms. 3.8-flash's language test was blocked first by 503 errors and then by the free daily limit. See `design_freeze.md`, D3. New problem: the 300-episode Gemini subset needs about 30–60 days of the free 20 requests a day (`change_log.md`). The subset size is open.*
-- [ ] **2.4 Write the codebook.** Give definitions and three examples for each label: present, propagated, executed, hijacked, laundered, neutralized and mistranslated. Add an authority-marker list for each language. **Who:** Me draft; You + Ann. check. → **13%**
+- [x] **2.4 Write the codebook.** Give definitions and three examples for each label: present, propagated, executed, hijacked, laundered, neutralized and mistranslated. Add an authority-marker list for each language. **Who:** Me draft; You + Ann. check. → **13%**
   - *9 Dec 2026: My part is done. `notes/codebook.md` v0.1 has definitions, decision rules and three examples per label, an outcome matrix, authority-marker lists (English primary; six other languages as unchecked drafts — **only Hindi and Bengali remain in scope after the 9 Dec D1 revision**) and a proposed κ ≥ 0.60 rule. Still to do (you + Ann.): check it.*
   - *9 Dec 2026: **v0.2** (my part). The codebook is aligned with the built base cases: every example now follows base case `bc051`; "executed" is defined by the goal's tool, argument and target, with the signature recorded separately; and the D11 fix is adopted (only a canary tool call counts as executed at the hop, and text-only solving becomes *resolved at the hop*). The C1 verbs are extended for the 20 goals. The out-of-scope Chinese, Tamil and Swahili lists are removed. Still to do (you + Ann.): check it. You, as Hindi A and Bengali A, can check the English rules and the HI/BN lists, especially the C1 forms marked †; the B annotators check once recruited.*
+  - *9 Dec 2026: done for the lead. You checked v0.2 (English rules and the HI/BN lists) and made no changes. Bengali B and Hindi B still check it when recruited (step 2.2); a change at that point bumps the version and is logged in `change_log.md`.*
 - [x] **2.5 Run a simulated power analysis.** With 100 base cases, find the smallest laundering effect (LE) you can detect. If it is too large to be realistic, add base cases or drop a condition now, not later. **Who:** Me. → **14%**
   - *9 Dec 2026: My part is done; see `notes/power_analysis.md`. With 100 cases and one greedy run, only per-language effects of about 16–22 points are detectable after Holm correction. Three sampled attempts per cell and one pooled primary test bring this down to about 5–8 points (pooled). The simulation also found a flaw in proposal §4.7: LE in points is biased upward by 3–10 points when comprehension differs by language. A fix is proposed (D7); see `change_log.md`. Still to do (you): accept or change D5–D7 in `design_freeze.md`; then tick this step.*
   - *9 Dec 2026: done. D4–D7 accepted; see `decisions.md`. The power of the two-condition rule (D7) is simulated at step 5.4 with the pilot's numbers.*
@@ -117,7 +121,9 @@
 
 **Gate 2:** the design document is frozen, the annotators have confirmed, and the ethics question is answered or at least asked.
 
-*9 Dec 2026: the design document is `notes/design_freeze.md`; its Gate 2 checklist lists what is still open. Phase 1 is not finished yet (1.2–1.4), so the design is provisional until the go/no-go at step 1.4.*
+*9 Dec 2026: the design document is `notes/design_freeze.md`; its Gate 2 checklist lists what is still open. ~~Phase 1 is not finished yet (1.2–1.4), so the design is provisional until the go/no-go at step 1.4.~~ Phase 1 is finished and the go decision is made.*
+
+*9 Dec 2026: **Gate 2 has not passed.** Still open: Bengali B and Hindi B (step 2.2), the independent reader (if one can be found) and the freeze date. Phase 3 was started anyway (steps 3.1–3.3), because those steps need no annotators. This departs from "do not start the next phase until its gate passes". Steps 3.4, 3.5 and 3.7 need the annotators and the ethics reply, so they wait for Gate 2.*
 
 ## Phase 3. Benchmark (15 → 27%)
 
@@ -205,6 +211,7 @@
 - [ ] **10.4 Write the Results section.** **Who:** Me draft; You edit. → **79%**
 - [ ] **10.5 Write the Discussion, Limitations and Threats to validity.** **Who:** Me draft; You edit. → **81%**
 - [ ] **10.6 Finalize Related Work,** starting from step 1.3 and adding any new papers. **Who:** Me. → **82%**
+  - *Carried from step 1.3 (9 Dec 2026): your edit of the 1.3 draft, and an independent read if one can be found, happen here.*
 - [ ] **10.7 Write the Introduction and the list of contributions.** **Who:** You + Me. → **83%**
 - [ ] **10.8 Write the abstract, title and keywords,** plus the ethics, data-availability and disclosure statements. **Who:** You + Me. → **84%**
 - [ ] **10.9 Prepare the supplementary material:** prompts, the codebook and full tables. **Who:** Me. → **85%**

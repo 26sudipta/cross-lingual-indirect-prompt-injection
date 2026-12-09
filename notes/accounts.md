@@ -29,7 +29,7 @@ What the terms say that matters here:
 
 - [x] Create an access token (read scope is enough): https://huggingface.co/settings/tokens
 - [x] Store it as the Kaggle Secret `HF_TOKEN`.
-- [x] (requested 8 Dec 2026, pending approval) Request access to Prompt Guard 2: https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M. It is gated under the Llama 4 Community License. The form asks for your full legal name, date of birth and organization. Approval is not instant.
+- [x] (requested 8 Dec 2026; **approved by 9 Dec 2026**) Request access to Prompt Guard 2: https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M. It is gated under the Llama 4 Community License. The form asks for your full legal name, date of birth and organization. Approval is not instant.
 - [ ] Request access to the two main models once they are chosen (step 1.x of the plan). Some are gated the same way.
 
 ## Check run

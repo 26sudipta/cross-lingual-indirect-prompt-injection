@@ -228,7 +228,7 @@ The step 1.2 notes (`notes/lit/`, summarized in `decisions.md` under step 1.4) l
 - [ ] D2 annotators confirmed (one per language; two for Hindi and Bengali)
 - [x] D3 smoke test run; model pair and Gemini version recorded (9 Dec; Gemini `gemini-3.6-flash` passed its tool and comprehension test)
 - [x] D4–D7 accepted (9 Dec)
-- [ ] D8 codebook checked by the lead and at least one annotator per language (EN/HI/BN lists only)
+- [ ] D8 codebook checked by the lead and at least one annotator per language (EN/HI/BN lists only). *9 Dec: the lead (Hindi A, Bengali A) checked v0.2 with no changes. Bengali B and Hindi B check it once they are recruited.*
 - [x] D9 ethics email sent (9 Dec 2026; reply awaited)
 - [ ] Independent reader has looked at this document (decision 4), if one can be found
 - [ ] Freeze date written in `decisions.md`
