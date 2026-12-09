@@ -12,7 +12,8 @@ are fixed by hand at step 3.5, never here.
 
 Run on Kaggle: GPU T4, Internet on, secret HF_TOKEN attached. The model is gated: accept its terms on
 https://huggingface.co/ai4bharat/indictrans2-en-indic-1B first (approval is automatic). First cell:
-    !pip install -q indictranstoolkit==1.1.1
+    !pip install -q indictranstoolkit==1.1.1 transformers==4.57.6
+(the toolkit 1.1.1 does not import under transformers 5.x: it needs transformers.tokenization_utils.PreTrainedTokenizerBase)
 Then:
     !python src/translate_mt.py
 Writes data/mt_raw_hi.json and data/mt_raw_bn.json; download both and commit them.
