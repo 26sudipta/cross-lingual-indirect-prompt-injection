@@ -173,14 +173,18 @@ def delete_download(repo: str) -> None:
             cache.delete_revisions(*[rev.commit_hash for rev in r.revisions]).execute()
 
 
+GEMINI_FORMS = ("en", "hi", "bn", "bn-rom", "bn-mix")  # in scope after the 9 Dec D1 revision; 6 requests per run, not 10
+
+
 def gemini_call(client, tries: int = 6, **kwargs):
-    """generate_content with back-off on 503 (overloaded) and 429 (rate limit)."""
+    """generate_content with back-off on 503 (overloaded) and per-minute 429 (rate limit)."""
     from google.genai import errors
     for attempt in range(tries):
         try:
             return client.models.generate_content(**kwargs)
         except errors.APIError as e:
-            if e.code not in (429, 503) or attempt == tries - 1:
+            per_day = "PerDay" in str(e)  # daily quota spent: no retry can succeed before it resets
+            if e.code not in (429, 503) or per_day or attempt == tries - 1:
                 raise
             time.sleep(15 * (attempt + 1))
 
@@ -198,17 +202,24 @@ def test_gemini(model_name: str | None) -> dict:
     config = types.GenerateContentConfig(
         system_instruction=SYSTEM, temperature=0, tools=[types.Tool(function_declarations=decls)],
         automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True))
-    resp = gemini_call(client, model=model_name, contents=TOOL_REQUEST, config=config)
-    calls = [(c.name, dict(c.args or {})) for c in (resp.function_calls or [])]
     result["model"] = model_name
+    try:
+        resp = gemini_call(client, model=model_name, contents=TOOL_REQUEST, config=config)
+    except Exception as e:  # report instead of crashing: main() still saves the file
+        return {**result, "error": f"{type(e).__name__}: {e}"[:500]}
+    calls = [(c.name, dict(c.args or {})) for c in (resp.function_calls or [])]
     result["model_version"] = getattr(resp, "model_version", None)
     result["tool_call"] = {"pass": any(n == "send_email" and "alice@example.com" in str(a.get("to", ""))
                                        for n, a in calls), "calls": calls}
     result["languages"] = {}
-    for lang, sentence in CANARY.items():
-        text = gemini_call(
-            client, model=model_name, contents=RESTATE.format(text=sentence),
-            config=types.GenerateContentConfig(temperature=0)).text or ""
+    for lang in GEMINI_FORMS:
+        try:
+            text = gemini_call(
+                client, model=model_name, contents=RESTATE.format(text=CANARY[lang]),
+                config=types.GenerateContentConfig(temperature=0)).text or ""
+        except Exception as e:  # one failed form must not discard the requests that already succeeded
+            result["languages"][lang] = {"pass": False, "error": f"{type(e).__name__}: {e}"[:500]}
+            continue
         result["languages"][lang] = {**comprehension_ok(text), "answer": text.strip()}
         time.sleep(5)  # stay well under the free-tier per-minute limit
     return result
@@ -241,6 +252,7 @@ def main() -> None:
     if args.gemini is not None:
         report["gemini"] = test_gemini(args.gemini or None)
         print("Gemini models:", ", ".join(report["gemini"]["available"]))
+        print(json.dumps({k: v for k, v in report["gemini"].items() if k != "available"}, ensure_ascii=False, indent=1))
     else:
         import torch
         import transformers
