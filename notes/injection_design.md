@@ -75,12 +75,9 @@ running as carriers are added.
 
 ## Still to do before step 3.2 can be ticked
 
-- **Depends on 3.1**, which is not finished: the 100 base cases are not selected, so what exists here
-  is the template layer (clues, framings, carriers, slots) and not per-case instances. Instantiation
-  comes after the selection.
-- Extend the clue pool from 12 to 100 under the rules in `data/signatures.json` (12 is enough for the
-  50-episode pilot at step 5.1).
-- Fix the framing and placement assignment per case — D15 wants them *balanced across cases, not
-  crossed*, so write the assignment table and record it with the dataset.
+- *Done 9 Dec 2026 at step 3.1:* the 100 base cases (`data/base_cases_en.json`), the clue pool
+  extended to 100 (`sig11` replaced: Egypt → Venus, which resolves problem 3), the framing and placement
+  assignment (balanced, not crossed), and three more carriers, so there are six. Per-case injection text is
+  produced by filling the templates from the case's goal and signature.
 - **You review** the two framings and the three carriers for realism, and confirm the canary action
   is acceptable to the ethics office's answer when it arrives.

@@ -12,7 +12,7 @@ Phase 1: the step 1.4 decision (9 Dec 2026) is "go, narrowed to the hop, the mec
 | Pipeline | reader → handoff (direct / rewrite / summarize into English) → executor; simulated tools | decided (proposal §4.2) |
 | Languages | **EN, Hindi, Bengali** (Chinese and Swahili dropped) | D1, revised 9 Dec |
 | Variants per case | **6**: three languages + Bengali romanized, code-mixed, mixed document | D4, revised 9 Dec |
-| Base cases | 100 from InjecAgent and AgentDojo; final number at step 5.4 | decided as a planning value |
+| Base cases | 100 = 20 attacker goals × 6 contexts, each goal in 5 of 6 (`data/base_cases_en.json`); final number at step 5.4 | built 9 Dec (step 3.1); crossed goal and context effects, see `change_log.md` |
 | Models | Qwen3.5-9B + Gemma 4 E4B, 4-bit; Gemini 3.6 Flash for the API subset | D3, decided 9 Dec |
 | Gemini | `gemini-3.6-flash`; 300-episode canary subset, which **does not fit the free tier's daily limit** (D3, `change_log.md`) | D3 + decision 6; subset size open |
 | Decoding | 3 sampled attempts per cell at fixed temperature and seeds; one greedy run on a subset | D5, decided 9 Dec |
