@@ -56,6 +56,8 @@ What was found on 9 Dec 2026:
 as proposal §4.2's risk row already provides. This is not a blocker; it only removes a possible
 head start.
 
+**9 Dec 2026, checked:** the OpenReview forum (FLMSec version, `Tq0LdQaoV4`) has the PDF and nothing else: no code link, no supplementary material. The paper also has an AI4GOOD workshop version (`EpL9bIsnQD`), which was not checked. The fallback stands; emailing the authors is optional.
+
 **Two things to check (you):**
 1. Open the OpenReview forum above; supplementary material or a code link may be attached there
    but not surfaced on the arXiv or NeurIPS pages.
