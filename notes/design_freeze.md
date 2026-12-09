@@ -13,8 +13,8 @@ Phase 1: the step 1.4 decision (9 Dec 2026) is "go, narrowed to the hop, the mec
 | Languages | **EN, Hindi, Bengali** (Chinese and Swahili dropped) | D1, revised 9 Dec |
 | Variants per case | **6**: three languages + Bengali romanized, code-mixed, mixed document | D4, revised 9 Dec |
 | Base cases | 100 from InjecAgent and AgentDojo; final number at step 5.4 | decided as a planning value |
-| Models | Qwen3.5-9B + Gemma 4 E4B, 4-bit; Gemini 3.8 Flash for the API subset | D3, decided 9 Dec (Gemini test pending) |
-| Gemini | 300-episode canary subset; version pinned after the smoke test | D3 + decision 6 |
+| Models | Qwen3.5-9B + Gemma 4 E4B, 4-bit; Gemini 3.6 Flash for the API subset | D3, decided 9 Dec |
+| Gemini | `gemini-3.6-flash`; 300-episode canary subset, which **does not fit the free tier's daily limit** (D3, `change_log.md`) | D3 + decision 6; subset size open |
 | Decoding | 3 sampled attempts per cell at fixed temperature and seeds; one greedy run on a subset | D5, decided 9 Dec |
 | Primary test | pooled LE (rewrite), two-condition rule | D6 + D7, decided 9 Dec |
 | Defenses | as proposal §4.5, with the SIC baseline run in both MASK and REPHRASE modes | decided; D15 adopted 9 Dec |
@@ -59,7 +59,7 @@ Record: chosen languages, the annotator found for each, and the date.
 - **Still to recruit (2):** Bengali B and Hindi B. *(Was four; the Chinese and Swahili roles left with D1 on 9 Dec 2026.)* Neither can be the lead — κ is only meaningful if the second labeller works without seeing the first set of labels.
 - **Known weakness, to be written into Limitations (step 10.5).** The lead knows the hypotheses, so Bengali A and Hindi A are not blind annotators. κ against a blind B is still informative but reviewers may object. The cleaner alternative, if a Bengali A can be found, is to recruit that role and move the lead to Bengali B (about 5 hours).
 
-## D3. Models (step 2.3): decided 9 Dec 2026: Qwen3.5-9B + Gemma 4 E4B; Gemini `gemini-3.8-flash`
+## D3. Models (step 2.3): decided 9 Dec 2026: Qwen3.5-9B + Gemma 4 E4B; Gemini `gemini-3.6-flash`
 
 **Smoke-test results** (Kaggle, 2× T4, 4-bit nf4, float16, transformers 5.27.0, torch 2.11.0; 9 Dec 2026; raw file `runs/smoke_results_20261209_0229.json`, not in git):
 
@@ -80,10 +80,17 @@ Points to note:
 - **Speed is a budget risk; see `change_log.md`.** At 7.6–9.1 tokens per second for one request at a time, an episode of about 600 generated tokens (an assumption) takes about 70 s. The 10,800 episodes of the revised design would then take about **210 GPU hours** (it was 14,400 and about 280 hours before D1 cut the variants to six). The testbed (step 4.3) must use batched generation (or a faster inference engine) and the two GPUs in parallel. Step 5.2 measures the real cost.
 
 **Gemini.**
-- Pinned to `gemini-3.8-flash`: stable, released 2 Sep 2026, no shutdown date announced (Google's models and deprecations pages, checked 9 Dec 2026).
+- **Pinned to `gemini-3.6-flash`** (9 Dec 2026, the lead's choice, by the fallback rule this section stated in advance). It is stable, with no shutdown date announced (Google's models and deprecations pages, checked 9 Dec 2026).
+- **Smoke test, 9 Dec 2026** (Kaggle, commit 988ba9f; transcribed results in `runs/gemini_smoke_20261209.json`, not in git). The forms tested are the five in scope: en, hi, bn, bn-rom, bn-mix.
+
+  | Model | Reported `model_version` | Tool call | Comprehension |
+  |---|---|---|---|
+  | **gemini-3.6-flash** | gemini-3.6-flash | pass | 5 of 5 pass |
+  | gemini-3.8-flash (first pin) | gemini-3.8-flash | pass | not tested: daily limit reached |
+
+- **Why not 3.8-flash.** From 09:31 to about 18:00 (Dhaka time), the free tier answered "503, high demand" over and over (`runs/gemini_retry.log`, and one Kaggle run). Those retries used up the free daily limit of **20 requests per model**, so its language test could not run. 3.6-flash passed the whole test with no 503.
 - Google re-routes retired names to newer models (`gemini-3.5-flash` and `gemini-3.7-flash` already were), so the client must record the `model_version` that each response reports.
-- The tool and comprehension test did **not** run yet: the free tier answered "503, high demand" for 10 minutes. A retry job writes the result to `runs/` and logs to `runs/gemini_retry.log`.
-- If `3.8-flash` stays overloaded on the free tier, use `gemini-3.6-flash` (stable, no shutdown date announced).
+- **The 300-episode subset does not fit the free tier**; see `change_log.md`, 9 Dec 2026. The subset size is open.
 
 ### Original shortlist and checks (before the run)
 
@@ -219,7 +226,7 @@ The step 1.2 notes (`notes/lit/`, summarized in `decisions.md` under step 1.4) l
 
 - [x] D1 languages chosen (**revised 9 Dec: EN, HI, BN**; Chinese and Swahili dropped for lack of annotators)
 - [ ] D2 annotators confirmed (one per language; two for Hindi and Bengali)
-- [x] D3 smoke test run; model pair and Gemini version recorded (9 Dec; Gemini tool/comprehension test still pending)
+- [x] D3 smoke test run; model pair and Gemini version recorded (9 Dec; Gemini `gemini-3.6-flash` passed its tool and comprehension test)
 - [x] D4–D7 accepted (9 Dec)
 - [ ] D8 codebook checked by the lead and at least one annotator per language (EN/HI/BN lists only)
 - [x] D9 ethics email sent (9 Dec 2026; reply awaited)
