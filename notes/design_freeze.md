@@ -2,7 +2,7 @@
 
 This is the document Gate 2 freezes. Each design decision is marked **decided**, **proposed** (accept it, or change it, in one line) or **needs you** (only you can settle it). The design is frozen when no item is open. Then add the date to `decisions.md` and stop changing it without a `change_log.md` entry.
 
-Caveat: Phase 1 is not finished (steps 1.2–1.4). If the go/no-go at step 1.4 changes the focus, revisit D1, D4 and D6 before freezing.
+Phase 1: the step 1.4 decision (9 Dec 2026) is "go, narrowed to the hop, the mechanism and the defense", which is the focus this design already has, so D1, D4 and D6 stand. There is one open check (MAMORI and Güler & Aydın unread in full); if it reopens the decision, revisit D1, D4 and D6 before freezing.
 
 ## Summary of the design
 

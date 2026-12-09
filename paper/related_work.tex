@@ -39,7 +39,7 @@ BanglaShield handles Bangla in native, romanized and code-mixed forms but target
 
 \subsection{Translation and summarization as a step that injections pass through}
 A translator can itself be hijacked: an injection in the source text can make an LLM translator answer instead of translate~\cite{sun2024mt}, and translation is among the tasks in which injected spans are most often executed~\cite{hermon2026secfid}. Two studies place a summarizing step in the path of a non-English injection. Güler and Ayd{\i}n poisoned Turkish product reviews with English, Spanish and Turkish payloads before an LLM summarized and judged them. A reasoning-based guardrail lowered attack success by 23 points on average but raised it from 5.5\% to 55.3\% on the smallest model~\cite{guler2026judge}. % [A] Guler
-Öztürk and Kurt benchmark injections in a local file-summarization workflow built on the Model Context Protocol, with eight local models, 18 attack vectors and 4,320 runs, and report the utility cost of detector gates~\cite{ozturk2026mcp}. % [A] Ozturk: languages not stated in the abstract; check before describing the language design
+Öztürk and Kurt benchmark injections in a local, read-only file-summarization workflow built on the Model Context Protocol, with eight local models, 18 attack vectors and 4,320 runs~\cite{ozturk2026mcp}. Attack success fell from 52.6\% without a guardrail to 15.7\% with a DeBERTa detector and 7.9\% with a zero-shot XLM-RoBERTa detector, but the detectors flagged 33--41\% of benign documents and cut benign task success from 98.8\% to 66--75\%. The authors state that their results do not cover autonomous tool use or side-effecting tools. % [A] Ozturk: numbers from the full abstract on the publisher page (read 9 Dec 2026); the injection languages are not named there
 In both, the summary is the end product. Neither passes it to a second agent that holds privileges. Agrawal et al.\ study pipelines that force English between agents and measure task accuracy, not security~\cite{agrawal2026translator}. Diabate et al.\ measure a rewriting hop, but only for English injections~\cite{diabate2026presence}.
 
 \subsection{Mechanisms and authority cues}
@@ -61,7 +61,7 @@ Zhang~\cite{zhang2026travel} & 5 + English, machine-translated & Tool output & N
 Hofman et al.~\cite{hofman2025maps} & 11 + English & User task & Optional pre-translation of the task & Execution (ASB) & No \\
 Prihananto et al.~\cite{prihananto2026rag} & Indonesian, English & Retrieval corpus & Retrieval and reranking & Canary in output, by stage & No \\
 Güler \& Ayd{\i}n$^\dagger$~\cite{guler2026judge} & English, Spanish, Turkish & Reviews & Summarizer and judge; no executor & Judge verdict & No \\
-Öztürk \& Kurt$^\dagger$~\cite{ozturk2026mcp} & Not stated in abstract & Files via MCP & Summarizer; no second agent stated & Attack success; utility & Utility only \\
+Öztürk \& Kurt$^\dagger$~\cite{ozturk2026mcp} & Not named in abstract & Files via MCP & Read-only summarizer; no side-effecting tools & Attack success; detector false positives & Utility only \\
 Yogesh$^\dagger$~\cite{yogesh2026bhashainject} & 6 Indian languages $\times$ 3 script forms & Web pages & English translation views (dataset) & Not stated & -- \\
 Sun \& Miceli-Barone~\cite{sun2024mt} & Source language of 5 pairs & Text to translate & The translator is the target & Translator output & No \\
 Hermon et al.~\cite{hermon2026secfid} & English source & Data in prompt & Translation or editing is the task & Execution, processing, suppression & Yes \\

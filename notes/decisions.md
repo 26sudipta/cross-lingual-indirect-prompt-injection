@@ -30,9 +30,11 @@ All eleven were decided by you on 9 Dec 2026, accepting the suggested answer for
 
 11. **Gap after step 1.1.** Go, with the focus narrowed to the hop, the mechanism and the defense. The final go or no-go is step 1.4, after MAMORI, Zhang (ORACLE 2026) and the multilingual MCP file-summarization paper are read in full. Read Zhang before any design work: it shows how defects in a machine-translation pipeline can manufacture false results.
 
-## Go or no-go (step 1.4): brief of 9 Dec 2026, decision pending (yours)
+## Go or no-go (step 1.4): brief of 9 Dec 2026
 
-**Decision:** ________ (date, you). Gate 1 passes when this line is filled in and dated.
+**Decision, 9 Dec 2026: go, narrowed to the hop, the mechanism and the defense.** This was adopted from the recommendation below under your "do what is best" (you asked for the supervisor's call). It was not argued out by you. **Gate 1 passed on 9 Dec 2026, with one open check:** read MAMORI and Güler & Aydın in full when library access allows. If either has a translating or summarizing step that hands off to a privileged executor for non-English injections, reopen this decision under the rule below.
+
+*Update, 9 Dec 2026:* the full abstract of Öztürk & Kurt (Wiley) is on the publisher page. Their workflow is read-only, and the authors exclude autonomous tool use and side-effecting tools. There is no privileged executor, so it does not close the gap. The full text is still unread.
 
 **What was checked.**
 - The step 1.1 search: `gap_search_log.md`, Run 1, confidence medium.
