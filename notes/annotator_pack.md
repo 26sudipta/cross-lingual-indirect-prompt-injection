@@ -20,6 +20,7 @@ Everything you need to recruit the native-speaker annotators. **Revised 9 Dec 20
 - About 4 minutes to label one episode.
 - One hour of training per person.
 - Of the 200 hand-labelled episodes, about 40 are Bengali, 25 Hindi, and the rest English (labelled by the lead). **9 Dec 2026:** with Chinese and Swahili gone, their share redistributes across EN, HI and BN; fix the split at step 6.5.
+- **10 Dec 2026, later: step 3.4 changed to verifying LLM drafts** (`decisions.md`): about 7 h for 236 rows instead of 26 h (a guess; time the first ten rows). The line below is superseded for 3.4; its 3.5 estimates stand.
 - **10 Dec 2026: Bengali A's estimate is too low.** The variant sheet (step 3.4) now has 236 texts, because the benign set (step 3.6) is added, and the recommendation is to write both variants from the Bengali rather than edit tool drafts: about 26 h for the variants alone (assumed; `notes/benchmark_qc.md`), plus about 7 h for the step 3.5 check of 52 Bengali texts. Hindi A's step 3.5 check is about 7 h (52 texts at 8 minutes). The table above is not yet updated; fix it once the first ten rows are timed.
 
 **Bengali A is the heavy role**, and as of 9 Dec 2026 the lead has taken it, along with Hindi A (about 34 hours in total, on top of the English labelling). The agreement measurement therefore needs **Bengali B and Hindi B to be people other than the lead**, labelling without seeing the lead's labels.

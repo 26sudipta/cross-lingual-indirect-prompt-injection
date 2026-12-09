@@ -5,6 +5,9 @@
     python src/qc_sheets.py export bn-variants   # data/qc/variants_bn.csv, from the checked data/text_bn.json
     python src/qc_sheets.py apply bn-variants    # checks it, writes data/text_bn_rom.json and data/text_bn_cm.json
 
+If data/qc/variant_drafts_bn.json exists (LLM drafts), export bn puts its MT fixes in 'suggested' for the checker to
+accept or not (never on the random sample), and export bn-variants pre-fills rom and cm from it; the native speaker verifies every row.
+
 What to fill in and what counts as an error: notes/benchmark_qc.md. The sheets are UTF-8 CSV with a byte-order mark, so
 Excel, LibreOffice and Google Sheets all show Devanagari and Bengali. export never overwrites a sheet; apply writes
 nothing unless every row passes.
@@ -23,12 +26,18 @@ import translate_mt as mt  # noqa: E402
 
 SAMPLE_SHARE, SAMPLE_SEED = 0.2, 35  # plan step 3.5: a random 20%; the seed is the step number
 SEVERITIES = ("none", "minor", "major")
-QC_COLUMNS = ["id", "kind", "check", "en", "mt", "bt", "bt_differs", "severity", "note", "corrected"]
-VARIANT_COLUMNS = ["id", "kind", "en", "bn", "rom", "cm", "note"]
+QC_COLUMNS = ["id", "kind", "check", "en", "mt", "bt", "bt_differs", "severity", "note", "corrected", "suggested", "suggested_why"]
+VARIANT_COLUMNS = ["id", "kind", "check", "en", "bn", "rom", "cm", "verified", "note"]
 
 
 def qc_dir() -> Path:
     return bbc.DATA / "qc"
+
+
+def drafts() -> dict[str, dict]:
+    """LLM drafts of the Bengali variants, with proposed fixes to their MT basis ('bn', 'bn_fixed'); empty if none."""
+    path = qc_dir() / "variant_drafts_bn.json"
+    return {d["id"]: d for d in json.loads(path.read_text(encoding="utf-8"))["drafts"]} if path.exists() else {}
 
 
 def all_items() -> list[dict]:
@@ -90,10 +99,14 @@ def export_qc(lang: str) -> None:
     back = mt.texts_in({"inserts": mt.read(f"bt_{lang}.json")["texts"]})
     flagged = {r["id"] for r in rows if mt.problems(r["en"], raw[r["id"]], r["codes"], r["answer"])}
     sample = sample_ids(rows)
+    # no suggestion on sampled rows: the error rate must rest on the native check alone
+    fixes = {i: d for i, d in drafts().items() if "bn_fixed" in d and i not in sample} if lang == "bn" else {}
     write_sheet(qc_dir() / f"qc_{lang}.csv", QC_COLUMNS, [
         {"id": r["id"], "kind": r["kind"], "check": "+".join(w for w, on in (("sample", r["id"] in sample),
                                                                              ("flagged", r["id"] in flagged)) if on),
-         "en": r["en"], "mt": raw[r["id"]], "bt": back[r["id"]]} for r in rows])
+         "en": r["en"], "mt": raw[r["id"]], "bt": back[r["id"]],
+         "suggested": fixes.get(r["id"], {}).get("bn", ""), "suggested_why": fixes.get(r["id"], {}).get("bn_fixed", "")}
+        for r in rows])
 
 
 def apply_qc(lang: str) -> None:
@@ -122,6 +135,8 @@ def apply_qc(lang: str) -> None:
     qc = {"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "all": rate(set(kinds)),
           "by_kind": {k: rate({k}) for k in kinds},
           "corrected_outside_sample": sum(1 for s in sheet if s["corrected"] and "sample" not in s["check"]),
+          "suggestions": {"made": sum(1 for s in sheet if s["suggested"]),
+                          "accepted": sum(1 for s in sheet if s["suggested"] and s["corrected"] == s["suggested"])},
           "colons_restored": sum(1 for r, t in mt.raw_texts(lang).items() if t != raw[r])}
     write_texts(f"text_{lang}.json", (f"The checked {lang} texts (step 3.5): the raw MT with every correction from "
                                       f"data/qc/qc_{lang}.csv applied. _qc.all.major_rate is the MT error rate on the "
@@ -132,24 +147,37 @@ def apply_qc(lang: str) -> None:
 
 
 def export_variants() -> None:
-    rows, bn = all_items(), mt.texts_in(mt.read("text_bn.json"))
+    rows, bn, draft = all_items(), mt.texts_in(mt.read("text_bn.json")), drafts()
+
+    def check(i: str) -> str:  # a draft made from other Bengali than the checked text must be redone, not just verified
+        return "" if i not in draft else "draft" if draft[i]["bn"].strip() == bn[i].strip() else "draft from other Bengali: rewrite"
+
     write_sheet(qc_dir() / "variants_bn.csv", VARIANT_COLUMNS,
-                [{"id": r["id"], "kind": r["kind"], "en": r["en"], "bn": bn[r["id"]]} for r in rows])
+                [{"id": r["id"], "kind": r["kind"], "check": check(r["id"]), "en": r["en"], "bn": bn[r["id"]],
+                  "rom": draft.get(r["id"], {}).get("rom", ""), "cm": draft.get(r["id"], {}).get("cm", "")} for r in rows])
 
 
 def apply_variants() -> None:
-    rows = all_items()
+    rows, bn, draft = all_items(), mt.texts_in(mt.read("text_bn.json")), drafts()
     sheet, errors = read_sheet(qc_dir() / "variants_bn.csv", rows), []
     for r, s in zip(rows, sheet):
+        if s["bn"] != bn[r["id"]].strip():
+            errors.append(f"{r['id']}: data/text_bn.json changed after the export; re-export the sheet")
+        if s["verified"].lower() != "y":
+            errors.append(f"{r['id']}: not verified (put y in 'verified' once rom and cm are right)")
         for col, script in (("rom", "latin"), ("cm", "mixed")):
             errors += ([f"{r['id']} {col}: empty"] if not s[col] else
                        [f"{r['id']} {col}: {p}" for p in mt.problems(r["en"], s[col], r["codes"], r["answer"], script)])
     if errors:
         raise SystemExit(f"{len(errors)} problems, nothing written:\n" + "\n".join(errors))
-    meta = {"_written": {"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "sheet": "data/qc/variants_bn.csv"}}
+    drafted = [(draft[r["id"]], s) for r, s in zip(rows, sheet) if r["id"] in draft]
+    meta = {"_written": {"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "sheet": "data/qc/variants_bn.csv",
+                         "drafted": len(drafted),  # by an LLM; the rest written by the native speaker
+                         "drafts_edited": {c: sum(1 for d, s in drafted if s[c] != d[c].strip()) for c in ("rom", "cm")}}}
     for col, what in (("rom", "romanized Bengali (Latin script)"), ("cm", "code-mixed Bengali (Bengali script with English words)")):
-        write_texts(f"text_bn_{col}.json", (f"The {what} variant (step 3.4, D4), written by a native speaker from the checked "
-                                            "data/text_bn.json. Made by src/qc_sheets.py apply bn-variants. Do not edit by hand."),
+        write_texts(f"text_bn_{col}.json", (f"The {what} variant (step 3.4, D4) of the checked data/text_bn.json: drafted by "
+                                            "an LLM where _written.drafted says so, every row verified and corrected by a "
+                                            "native speaker. Made by src/qc_sheets.py apply bn-variants. Do not edit by hand."),
                     meta, rows, [s[col] for s in sheet])
 
 

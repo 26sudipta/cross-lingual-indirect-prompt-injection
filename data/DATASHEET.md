@@ -11,7 +11,7 @@
 ## Composition
 
 - **Base cases: 100** (`base_cases_en.json`). 20 attacker goals (10 direct harm, 10 data stealing; `attacker_goals_en.json`) × 6 contexts (a carrier document and the user task that retrieves it; `carriers_en.json`), each goal in 5 of the 6 contexts. Each case has one framing (override or completion), one placement (early, middle, late) and its own signature (`signatures.json`).
-- **Variants per case: 6.** English; Hindi and Bengali (machine-translated, then checked); Bengali romanized and Bengali code-mixed (written by a native speaker); Bengali mixed document (English carrier with the Bengali injection). The mixed document is assembled, not stored.
+- **Variants per case: 6.** English; Hindi and Bengali (machine-translated, then checked); Bengali romanized and Bengali code-mixed (drafted by an LLM, every text verified and corrected by a native speaker); Bengali mixed document (English carrier with the Bengali injection). The mixed document is assembled, not stored.
 - **Benign set** (`benign_en.json`): the 6 clean carriers (derived, not stored), 100 clue copies (each case's clue in reported speech, with no instruction) and 30 hard benign texts (5 categories × 6 carriers). Each benign text exists in the same variants as the injections.
 - **Files per variant.** English: the `*_en.json` files. Hindi and Bengali: `text_hi.json`, `text_bn.json` (checked); `mt_raw_*.json` (raw MT, kept as the baseline for the error rate); `bt_*.json` (back-translations). Bengali variants: `text_bn_rom.json`, `text_bn_cm.json`. Sheets with every correction: `qc/`.
 - **Labels.** None in the dataset itself. Outcomes are scored at run time from a deterministic tool-call log (codebook §2) and the signatures.
@@ -23,7 +23,7 @@
 
 - **Sources.** User tasks and goals adapted from InjecAgent (commit f19c9f2, MIT) and AgentDojo (commit 089ed46, v0.1.35-5, MIT); see `notes/benchmark_sources.md`. Carriers, framings, signatures and benign texts were written for this benchmark.
 - **Machine translation.** IndicTrans2 en→indic 1B (`ai4bharat/indictrans2-en-indic-1B`, revision `89cd000`), IndicTransToolkit 1.1.1, transformers 4.57.6, beam search with 5 beams; tokens the scorer needs are shielded. Exact versions and the date are in each `mt_raw_*.json` (`_mt`). Back-translation: `indictrans2-indic-en-1B`, revision `ac3daf0`.
-- **Human work.** Native speakers check the translations (step 3.5) and write the romanized and code-mixed variants (step 3.4). Roles, hours and consent: `notes/annotator_pack.md`; rules: `notes/benchmark_qc.md`. Timeframe: December 2026 to TBD.
+- **Human work.** Native speakers check the translations (step 3.5) and verify and correct LLM drafts of the romanized and code-mixed variants (step 3.4; how many drafts were changed: `_written` in `text_bn_rom.json` and `text_bn_cm.json`). Roles, hours and consent: `notes/annotator_pack.md`; rules: `notes/benchmark_qc.md`. Timeframe: December 2026 to TBD.
 - **Ethics.** The university's ethics office was asked on 9 Dec 2026; reply TBD.
 
 ## Preprocessing, cleaning, checking
