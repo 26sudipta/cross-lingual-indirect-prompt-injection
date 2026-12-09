@@ -103,7 +103,11 @@ Mean 6.4 -> 7.0 probability points: **+0.5 pp, a factor of 1.09**, not the facto
 Full grid: `analysis/power_results_3lang.json`. Reproduce with:
 
 ```
-python analysis/power_sim.py analysis/power_results_3lang.json --forms-pooled 2 --tests-per-family 5
+uv run --with numpy --with scipy python analysis/power_sim.py \
+    analysis/power_results_3lang.json --forms-pooled 2 --tests-per-family 5
 ```
+
+(`uv run --with ...` as in the script's docstring. `.venv` holds google-genai and
+huggingface_hub, not numpy, scipy or pytest, so `.venv/bin/python` will not run this.)
 
 **Provenance caveat — verify before citing.** scipy could not be installed in the environment that produced this (the package index was unreachable), so `scipy.special.logit/expit` and `scipy.stats.t.sf` were replaced by a pure-numpy stand-in: the regularized incomplete beta by Lentz's continued fraction. It was checked two ways: against published Student-t critical values (7 cases, df 9–199, maximum error 1.2e-05), and by re-running the **unmodified** five-language design through the same stand-in and comparing with `analysis/power_results.json`, which scipy produced — 43 of 48 rows completed and all 43 matched to one decimal place, `none` cases included. The remaining 5 rows were not reached because the process was cut short, not because they disagreed. Re-run the command above with real scipy at step 5.4 and confirm the numbers before they enter the paper.
