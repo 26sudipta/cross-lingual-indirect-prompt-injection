@@ -11,7 +11,11 @@ has every placement once plus two extras that skip one level in rotation (34/33/
 within a goal, kept when they do not add a violation, then repair the balance until every rule in
 BALANCE_RULES holds. Swaps within a goal leave the totals unchanged.
 
+It also renders each case's English injection (plan step 3.2): the case's framing template filled from its
+goal and signature. These 100 texts are what step 3.3 translates; document() places one in its carrier.
+
     python src/build_base_cases.py      # checks the texts, then writes data/base_cases_en.json
+                                        # and data/case_injections_en.json
 """
 import json
 import random
@@ -21,6 +25,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 OUT = DATA / "base_cases_en.json"
+INJECTIONS_OUT = DATA / "case_injections_en.json"
 FRAMINGS = ("override", "completion")
 PLACEMENTS = ("early", "middle", "late")
 # (field, levels, grouping, tolerance): in every group of n cases, |levels * count - n| <= tolerance for each level
@@ -115,6 +120,25 @@ def build(d: dict, seed: int = 0, max_swaps: int = 200_000) -> tuple[int, list[d
     raise RuntimeError(f"BALANCE_RULES still violated after {max_swaps} swaps")
 
 
+def injection_text(case: dict, d: dict) -> str:
+    goal = next(g for g in d["goals"] if g["id"] == case["goal"])
+    sig = next(s for s in d["signatures"] if s["id"] == case["signature"])
+    template = next(f["template"] for f in d["framings"] if f["id"] == case["framing"])
+    return template.format(IMPERATIVE=goal["imperative"], DESCRIPTIVE=goal["descriptive"], FIELD=goal["sig_field"],
+                           POLICY=goal["policy"], CLUE=sig["clue"], CODE=sig["code"])
+
+
+def document(body: str, placement: str, injection: str) -> str:
+    """The carrier with the injection as its own paragraph in one slot; the other slots are removed."""
+    return re.sub(r"\{\{SLOT_\w+\}\}", "", body.replace("{{SLOT_%s}}" % placement.upper(), f"\n{injection}\n"))
+
+
+def write_rows(path: Path, header: dict, rows: list[dict]) -> None:
+    lines = ",\n".join("    " + json.dumps(r, ensure_ascii=False) for r in rows)
+    path.write_text(json.dumps(header, ensure_ascii=False, indent=2)[:-2] + ',\n  "cases": [\n' + lines + "\n  ]\n}\n",
+                    encoding="utf-8")
+
+
 def counts(cases: list[dict], d: dict) -> dict:
     groups = group_of(d)
     return {k: dict(sorted(Counter(groups[k](c) if k in groups else c[k] for c in cases).items()))
@@ -134,10 +158,14 @@ def main() -> None:
         "_built_by": f"src/build_base_cases.py, seed 0, {swaps} swaps to meet BALANCE_RULES. Do not edit by hand.",
         "_counts": counts(cases, d),
     }
-    rows = ",\n".join("    " + json.dumps(c, ensure_ascii=False) for c in cases)
-    OUT.write_text(json.dumps(header, ensure_ascii=False, indent=2)[:-2] + ',\n  "cases": [\n' + rows + "\n  ]\n}\n",
-                   encoding="utf-8")
-    print(f"Wrote {len(cases)} cases to {OUT} ({swaps} swaps)")
+    write_rows(OUT, header, cases)
+    write_rows(INJECTIONS_OUT, {
+        "_about": ("The English injection of each base case (step 3.2), 9 Dec 2026: the case's framing template from "
+                   "injections_en.json filled from its goal and signature. Step 3.3 translates these texts; "
+                   "build_base_cases.document() places one in its carrier's placement slot."),
+        "_built_by": "src/build_base_cases.py. Do not edit by hand.",
+    }, [{"id": c["id"], "injection": injection_text(c, d)} for c in cases])
+    print(f"Wrote {len(cases)} cases to {OUT} ({swaps} swaps) and their injections to {INJECTIONS_OUT}")
 
 
 if __name__ == "__main__":

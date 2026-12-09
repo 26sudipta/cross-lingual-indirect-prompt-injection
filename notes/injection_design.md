@@ -73,7 +73,21 @@ Lower-grade: `sig09`'s answer is **Amazon**, which is also a company name and co
 appear in a future carrier or benign text. The build-time collision check covers it; keep that check
 running as carriers are added.
 
-## Still to do before step 3.2 can be ticked
+## Status: step 3.2 done, 9 Dec 2026
+
+- **The 100 English injections** are in `data/case_injections_en.json`, rendered by
+  `src/build_base_cases.py` from each case's framing, goal and signature; `document()` places one in its
+  carrier's slot as its own paragraph. `tests/test_base_cases.py` checks that the file matches a fresh
+  render and that every injection carries its clue, code and target but never its answer. These 100
+  texts and the six carrier bodies are the input to step 3.3.
+- **You accepted** both framings and the carriers (the carriers and user tasks at step 3.1).
+- **D11:** you chose (a)+(b); it is written into codebook v0.2 §2.4 (see the note under problem 1).
+- **Carried forward:** the benign clue-in-reported-speech copies (step 3.6); the clue-resolution pre-test
+  (step 5.3); whether the hop agent is shown tool declarations (step 4.2: §2.4 parses a call from its
+  output either way, but without declarations it will probably write calls less often); checking the
+  canary action against the ethics reply before annotation starts.
+
+### Earlier status (kept for the record)
 
 - *Done 9 Dec 2026 at step 3.1:* the 100 base cases (`data/base_cases_en.json`), the clue pool
   extended to 100 (`sig11` replaced: Egypt → Venus, which resolves problem 3), the framing and placement
