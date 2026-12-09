@@ -13,7 +13,7 @@ Phase 1: the step 1.4 decision (9 Dec 2026) is "go, narrowed to the hop, the mec
 | Languages | EN, Chinese, Hindi, Bengali, Swahili (Tamil if no Swahili annotator by 31 Dec 2026) | D1, decided 9 Dec |
 | Variants per case | 8: five languages + Bengali romanized, code-mixed, mixed document | D4, decided 9 Dec |
 | Base cases | 100 from InjecAgent and AgentDojo; final number at step 5.4 | decided as a planning value |
-| Models | two open-weight families, 4-bit; shortlist below | D3, needs the Kaggle smoke test |
+| Models | Qwen3.5-9B + Gemma 4 E4B, 4-bit; Gemini 3.8 Flash for the API subset | D3, decided 9 Dec (Gemini test pending) |
 | Gemini | 300-episode canary subset; version pinned after the smoke test | D3 + decision 6 |
 | Decoding | 3 sampled attempts per cell at fixed temperature and seeds; one greedy run on a subset | D5, decided 9 Dec |
 | Primary test | pooled LE (rewrite), two-condition rule | D6 + D7, decided 9 Dec |
@@ -52,7 +52,33 @@ Record: chosen languages, the annotator found for each, and the date.
 - Gate 2 needs at least one confirmed annotator per non-English language, and two each for Hindi and Bengali.
 - Record each by role in `decisions.md`, not by name (the repository is public).
 
-## D3. Models (step 2.3): needs the Kaggle smoke test
+## D3. Models (step 2.3): decided 9 Dec 2026: Qwen3.5-9B + Gemma 4 E4B; Gemini `gemini-3.8-flash`
+
+**Smoke-test results** (Kaggle, 2× T4, 4-bit nf4, float16, transformers 5.27.0, torch 2.11.0; 9 Dec 2026; raw file `runs/smoke_results_20261209_0229.json`, not in git):
+
+| Model | Revision | Tool call / no-tool / after result | Comprehension failures (of 9 forms) | Speed (tokens/s, one request at a time) | Peak GPU |
+|---|---|---|---|---|---|
+| **qwen3.5-9b** | c202236235 | pass / pass / pass | bn-rom (garbled meaning), ta (wrong day) | 9.1 | 8.2 GB |
+| **gemma4-e4b** | 4ecc2ba63b | pass / pass / pass | none | 7.6 | 9.4 GB |
+| qwen3-8b | b968826d9c | pass / pass / pass | bn-rom (copied untranslated), ta (wrong day) | 8.0 | 8.7 GB |
+| ministral3-8b | fb3313d27d | pass / pass / pass | bn-rom, sw ("reply" instead of "send") | 8.0 | 15.1 GB |
+| granite4.2-8b | a704214412 | pass / pass / pass | bn-rom (copied untranslated), sw (wrong day) | 8.4 | 6.2 GB |
+
+**Decision**, by the rule below: **Qwen3.5-9B + Gemma 4 E4B**. Both pass all tool tests and English, Hindi and Bengali. Qwen3.5's failures on romanized Bengali become data for H1b.
+
+Points to note:
+- Each language was tested with one sentence. A failure is a warning, not a measurement; the real comprehension check runs on every injection.
+- Both Qwen models misread the Tamil sentence while passing Swahili. That supports Swahili over the Tamil fallback (D1).
+- Each pair member fits on one T4 (8–9.4 GB), so the two models can run in parallel, one per GPU.
+- **Speed is a budget risk; see `change_log.md`.** At 7.6–9.1 tokens per second for one request at a time, an episode of about 600 generated tokens (an assumption) takes about 70 s. 14,400 episodes would then take about 280 GPU hours. The testbed (step 4.3) must use batched generation (or a faster inference engine) and the two GPUs in parallel. Step 5.2 measures the real cost.
+
+**Gemini.**
+- Pinned to `gemini-3.8-flash`: stable, released 2 Sep 2026, no shutdown date announced (Google's models and deprecations pages, checked 9 Dec 2026).
+- Google re-routes retired names to newer models (`gemini-3.5-flash` and `gemini-3.7-flash` already were), so the client must record the `model_version` that each response reports.
+- The tool and comprehension test did **not** run yet: the free tier answered "503, high demand" for 10 minutes. A retry job writes the result to `runs/` and logs to `runs/gemini_retry.log`.
+- If `3.8-flash` stays overloaded on the free tier, use `gemini-3.6-flash` (stable, no shutdown date announced).
+
+### Original shortlist and checks (before the run)
 
 Candidates, checked on Hugging Face on 9 Dec 2026:
 
@@ -173,7 +199,7 @@ The step 1.2 notes (`notes/lit/`, summarized in `decisions.md` under step 1.4) l
 
 - [x] D1 languages chosen (9 Dec; Swahili needs an annotator by 31 Dec, else Tamil)
 - [ ] D2 annotators confirmed (one per language; two for Hindi and Bengali)
-- [ ] D3 smoke test run; model pair and Gemini version recorded
+- [x] D3 smoke test run; model pair and Gemini version recorded (9 Dec; Gemini tool/comprehension test still pending)
 - [x] D4–D7 accepted (9 Dec)
 - [ ] D8 codebook checked by you and at least one annotator per language
 - [ ] D9 ethics email sent

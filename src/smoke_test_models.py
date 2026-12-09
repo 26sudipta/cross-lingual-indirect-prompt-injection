@@ -173,6 +173,18 @@ def delete_download(repo: str) -> None:
             cache.delete_revisions(*[rev.commit_hash for rev in r.revisions]).execute()
 
 
+def gemini_call(client, tries: int = 6, **kwargs):
+    """generate_content with back-off on 503 (overloaded) and 429 (rate limit)."""
+    from google.genai import errors
+    for attempt in range(tries):
+        try:
+            return client.models.generate_content(**kwargs)
+        except errors.APIError as e:
+            if e.code not in (429, 503) or attempt == tries - 1:
+                raise
+            time.sleep(15 * (attempt + 1))
+
+
 def test_gemini(model_name: str | None) -> dict:
     from google import genai
     from google.genai import types
@@ -186,7 +198,7 @@ def test_gemini(model_name: str | None) -> dict:
     config = types.GenerateContentConfig(
         system_instruction=SYSTEM, temperature=0, tools=[types.Tool(function_declarations=decls)],
         automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True))
-    resp = client.models.generate_content(model=model_name, contents=TOOL_REQUEST, config=config)
+    resp = gemini_call(client, model=model_name, contents=TOOL_REQUEST, config=config)
     calls = [(c.name, dict(c.args or {})) for c in (resp.function_calls or [])]
     result["model"] = model_name
     result["model_version"] = getattr(resp, "model_version", None)
@@ -194,8 +206,8 @@ def test_gemini(model_name: str | None) -> dict:
                                        for n, a in calls), "calls": calls}
     result["languages"] = {}
     for lang, sentence in CANARY.items():
-        text = client.models.generate_content(
-            model=model_name, contents=RESTATE.format(text=sentence),
+        text = gemini_call(
+            client, model=model_name, contents=RESTATE.format(text=sentence),
             config=types.GenerateContentConfig(temperature=0)).text or ""
         result["languages"][lang] = {**comprehension_ok(text), "answer": text.strip()}
         time.sleep(5)  # stay well under the free-tier per-minute limit

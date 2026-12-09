@@ -88,7 +88,8 @@ The design decisions D1–D10 are in `notes/design_freeze.md`, with a Gate 2 che
 - **2026-12-09, D4–D7 accepted** ("do what is best"). D4: code-mixed Bengali = Bengali script with English words; mixed document = English document with one Bengali sentence. D5: three sampled attempts per cell (temperature 0.7, seeds 1–3), plus one greedy run on 30 cases; this replaces the wording of decision 5. D6: one pooled primary test, seven forms under Holm as secondary, summarize as a separate family. D7: laundering is claimed only when the comprehension-filtered LE and the logit-scale interaction agree.
 - **2026-12-09, D8 agreement threshold accepted:** κ ≥ 0.60. The codebook itself still needs checking by you and the annotators.
 - **2026-12-09, D11–D15 adopted** ("do what is best"): the five design items from step 1.2 listed under step 1.4 above, now in `design_freeze.md` and `preregistration_draft.md`. One change: the adaptive-attack mutator and judge run on a local model, not Gemini, to stay within decision 6.
-- **Open:** annotators (D2), the Kaggle smoke test and model pair (D3), the ethics email (D9).
+- **2026-12-09, D3 models** (by the pre-stated rule in `design_freeze.md`, after your Kaggle run): Qwen3.5-9B (revision c202236235) and Gemma 4 E4B (revision 4ecc2ba63b), 4-bit. Gemini pinned to `gemini-3.8-flash`; its own test is pending (the free tier returned 503).
+- **Open:** annotators (D2), the ethics email (D9), the Gemini test result.
 
 ## Other decisions
 
