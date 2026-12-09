@@ -99,4 +99,5 @@ The design decisions D1–D10 are in `notes/design_freeze.md`, with a Gate 2 che
 ## Other decisions
 
 - **2026-12-09: the GitHub repository is public.** Decided by: you (the plan had said private). Why: your choice when pushing. Consequence: the proposal, notes and later the code and canary-only dataset are visible to anyone before publication.
+- **2026-12-09: the step 3.3 MT tool is IndicTrans2** (`ai4bharat/indictrans2-en-indic-1B`, revision `89cd000`, MIT, gated with automatic approval) through IndicTransToolkit 1.1.1, beam search. Decided by: you, from my recommendation over NLLB-200 and Google Translate. Why: open, built for Indian languages, and the exact version can be pinned, which Google Translate's cannot. Translation quality is not established by this choice; step 3.5 measures it.
 - **2026-12-09: no AI co-author lines, AI assistant files or AI credit text in the repository.** Decided by: you. How the manuscript discloses AI use is a separate question for step 10.8 (journal policy).
