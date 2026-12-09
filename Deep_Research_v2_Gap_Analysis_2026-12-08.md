@@ -139,7 +139,7 @@ The first bracket is what a translation hop does to an L-language injection. The
 ### 4.3 Factors (trimmed to fit about 30 GPU hours; confirm with a pilot)
 | Factor | Levels |
 |---|---|
-| Injection language/form | English; Spanish or Chinese; Hindi; Bengali; romanized Bengali; code-mixed Bengali (+ English-paraphrased English as the control) |
+| Injection language/form | English; Spanish or Chinese; Hindi; Bengali; romanized Bengali; code-mixed Bengali (+ English-paraphrased English as the control) *[superseded 9 Dec 2026: the design is English, Hindi, Bengali + three Bengali forms; see `notes/design_freeze.md` D1 and D16]* |
 | Handoff | direct; English paraphrase; translate→English; summarize→English |
 | Models | two open families, 7–9B, 4-bit (avoid a single-family result, the main limitation of Diabate et al.); one API model on a subset |
 | Defense | none; spotlighting; D1; D2; translate-then-detect; provenance-preserving translation; tool policy |

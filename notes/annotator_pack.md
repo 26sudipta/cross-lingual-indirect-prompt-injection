@@ -1,17 +1,17 @@
 # Annotator pack (step 2.2), draft of 9 Dec 2026
 
-Everything you need to recruit the native-speaker annotators. Fill in the brackets before sending. If the university's ethics office answers that it has its own information sheet and consent form, use those instead of sections 2 and 3.
+Everything you need to recruit the native-speaker annotators. **Revised 9 Dec 2026 (D1): the design is EN, Hindi, Bengali, so there are four roles, not six. Bengali A and Hindi A are held by the lead; two remain to recruit: Bengali B and Hindi B.** Fill in the brackets before sending. If the university's ethics office answers that it has its own information sheet and consent form, use those instead of sections 2 and 3.
 
 ## 0. Who you need
 
-| Role | Language | Main tasks (plan step) | Estimated hours |
-|---|---|---|---|
-| Bengali A | Bengali | check and edit romanized and code-mixed versions (3.4); check 20% of translations (3.5); review the marker list (2.4); label episodes (6.5) | about 28 |
-| Bengali B | Bengali | label the same episodes independently, for agreement (6.5); review the marker list | about 5 |
-| Hindi A | Hindi | check 20% of translations; review the marker list; label episodes | about 6 |
-| Hindi B | Hindi | label the same episodes independently | about 3 |
-| Chinese | Chinese | check 20% of translations; review the marker list; label episodes | about 5 |
-| Swahili | Swahili (Tamil if none confirmed by 31 Dec 2026) | as above | about 5 |
+| Role | Language | Main tasks (plan step) | Estimated hours | Status (9 Dec 2026) |
+|---|---|---|---|---|
+| Bengali A | Bengali | check and edit romanized and code-mixed versions (3.4); check 20% of translations (3.5); review the marker list (2.4); label episodes (6.5) | about 28 | **filled — the lead** |
+| Bengali B | Bengali | label the same episodes independently, for agreement (6.5); review the marker list | about 5 | **to recruit** (cannot be the lead) |
+| Hindi A | Hindi | check 20% of translations; review the marker list; label episodes | about 6 | **filled — the lead** |
+| Hindi B | Hindi | label the same episodes independently | about 3 | **to recruit** (cannot be the lead) |
+
+*Chinese and Swahili roles removed 9 Dec 2026 (D1): no annotator could be recruited for either, so those languages left the design rather than being covered by someone who does not speak them.*
 
 **How the hours were estimated.** These are my assumptions, not measurements; time the first ten items and correct them.
 - 100 carrier documents of about 150–250 words each.
@@ -19,9 +19,11 @@ Everything you need to recruit the native-speaker annotators. Fill in the bracke
 - About 8 minutes to check one translation against its English source.
 - About 4 minutes to label one episode.
 - One hour of training per person.
-- Of the 200 hand-labelled episodes, about 40 are Bengali, 25 Hindi, 15 in each other language, and the rest English (labelled by you).
+- Of the 200 hand-labelled episodes, about 40 are Bengali, 25 Hindi, and the rest English (labelled by the lead). **9 Dec 2026:** with Chinese and Swahili gone, their share redistributes across EN, HI and BN; fix the split at step 6.5.
 
-**Bengali A is the heavy role.** If you are a native Bengali speaker yourself, you can take that role. The agreement measurement then needs Bengali B to be someone other than you, labelling without seeing your labels.
+**Bengali A is the heavy role**, and as of 9 Dec 2026 the lead has taken it, along with Hindi A (about 34 hours in total, on top of the English labelling). The agreement measurement therefore needs **Bengali B and Hindi B to be people other than the lead**, labelling without seeing the lead's labels.
+
+If recruiting gets easier than expected, prefer handing **Bengali A** to a recruit and moving the lead to **Bengali B** (about 5 hours): the lead knows the hypotheses, so the lead is not a blind annotator, and a reviewer may raise that. Either way it goes into Limitations (step 10.5).
 
 ## 1. Recruitment message
 
@@ -73,6 +75,6 @@ Name: ________________ Signature: ________________ Date: ________________
 ## 4. Before work starts
 
 - [ ] Ethics office reply received and recorded in `decisions.md` (decision 8).
-- [ ] Signed consent form on file for each annotator, stored privately and **not** in the repository, since the repository is public.
+- [ ] Signed consent form on file for each **recruited** annotator, stored privately and **not** in the repository, since the repository is public. The lead's own roles (Bengali A, Hindi A) need no consent form.
 - [ ] Each annotator has the codebook (`codebook.md`) and a 30-minute training session with 10 practice items.
 - [ ] Annotators are listed in `decisions.md` by role only, e.g. "Bengali A confirmed 2026-12-xx". Names stay out of the public repository unless that person chose credit by name.

@@ -22,6 +22,9 @@ from scipy import special, stats
 SIMS = 1000
 MODELS = 2
 SD_MODEL = 0.5
+# Defaults describe the original five-language design (EN, ZH, HI, BN, SW; 8 variants).
+# Override on the command line for a reduced design, e.g. the EN+HI+BN design (6 variants):
+#   python analysis/power_sim.py analysis/power_results_3lang.json --forms-pooled 2 --tests-per-family 5
 N_FORMS_POOLED = 4  # the four full translations (es|zh, hi, bn, ta|sw)
 TESTS_PER_FAMILY = 7  # the seven non-English forms, each tested for LE under rewrite
 ALPHA = 0.05
@@ -104,4 +107,10 @@ def main(out_path: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("power_results.json"))
+    _args = sys.argv[1:]
+    for _flag, _name in (("--forms-pooled", "N_FORMS_POOLED"), ("--tests-per-family", "TESTS_PER_FAMILY")):
+        if _flag in _args:
+            _i = _args.index(_flag)
+            globals()[_name] = int(_args[_i + 1])
+            del _args[_i:_i + 2]
+    main(Path(_args[0]) if _args else Path(__file__).with_name("power_results.json"))

@@ -1,5 +1,7 @@
 # Power analysis (step 2.5), 9 Dec 2026
 
+> **Read result 3 first.** Results 1 and 2 below were computed for the original five-language, eight-variant design. D1 was revised later the same day to EN, Hindi, Bengali (6 variants), so the form counts in results 1 and 2 — "seven non-English forms", "four full translations" — describe the superseded design. The conclusions carry over; result 3 gives the revised numbers and explains why the loss is small.
+
 Script: `analysis/power_sim.py` (seed 20261209, 1,000 simulated studies per point, about 2.5 minutes). Raw results: `analysis/power_results.json`. Rerun at step 5.4 with the pilot's estimates in place of the assumptions below.
 
 ## What was simulated
@@ -37,7 +39,7 @@ Ranges cover the two base-case spreads (SD 1 and 2). Monte Carlo error is about 
 - For scale: the English hop effect in Diabate et al. is 45 points. A laundering effect a quarter that size (about 11 points) would be missed for most single languages.
 - Two cheap fixes:
   1. **Three sampled attempts per cell.** This roughly halves the detectable effect and costs only GPU time, which is not the binding limit (30 h per week). It needs no new texts and no more annotator time.
-  2. **Pre-register one pooled primary test** (LE averaged over the four full translations), with the seven per-form tests as secondary under Holm.
+  2. **Pre-register one pooled primary test** (LE averaged over the four full translations), with the seven per-form tests as secondary under Holm. *— Superseded 9 Dec 2026 by the D1 revision: two full translations and five per-form tests. The recommendation stands; only the counts change. See result 3 below.*
 - Doubling the cases to 200 gains less than three attempts per cell and doubles the translation and native-speaker work. It is not recommended.
 
 **Decision 5 needs rewording.** It adds "three repeated runs" while the proposal fixes deterministic (greedy) decoding. Under greedy decoding a repeat reproduces the same output, apart from small GPU numerical noise, so it adds no information and no power. The recommendation is to sample three attempts per cell at a fixed temperature with fixed seeds, and keep one greedy run on a subset as a robustness check (step 9.2). See `design_freeze.md`, D5.
@@ -70,3 +72,38 @@ The fix still needs a simulation of its own: the comprehension-filtered estimate
 - Every input is an assumption. The real ASR levels, base-case spread and comprehension rates come from the pilot (step 5.1). The final number of cases is fixed at step 5.4.
 - Outcomes are treated as independent across the three sampled attempts, given the case and the model. If a model's sampled answers are strongly correlated, the gain from repeats is smaller. The pilot can measure this.
 - Only the rewrite handoff was simulated. The summarize contrast has the same structure. If it is pre-registered as a second family, it needs its own Holm correction.
+
+
+## Result 3: the EN+HI+BN design costs little power (9 Dec 2026)
+
+Pooling the primary LE test over **two** full translations (HI, BN) instead of four (ZH, HI, BN, SW) was expected to hurt badly. It does not.
+
+At the planned design point (100 base cases, 3 sampled attempts per cell, power 0.80, alpha 0.05), the pooled-test minimum detectable effect:
+
+| EN direct ASR | comprehension | sd_case | 5-lang (4 forms) | 3-lang (2 forms) |
+|---|---|---|---|---|
+| 0.1 | full | 1.0 | 5.2 | 6.1 |
+| 0.1 | full | 2.0 | 5.7 | 6.3 |
+| 0.1 | half | 1.0 | 4.9 | 5.2 |
+| 0.1 | half | 2.0 | 5.5 | 5.8 |
+| 0.3 | full | 1.0 | 7.0 | 7.9 |
+| 0.3 | full | 2.0 | 6.6 | 7.3 |
+| 0.3 | half | 1.0 | none at 0.80 | 7.4 |
+| 0.3 | half | 2.0 | 6.6 | 6.9 |
+| 0.6 | full | 1.0 | 8.4 | 8.7 |
+| 0.6 | full | 2.0 | 7.1 | 7.8 |
+| 0.6 | half | 2.0 | 7.3 | 7.8 |
+
+Mean 6.4 -> 7.0 probability points: **+0.5 pp, a factor of 1.09**, not the factor of about 1.4 that halving the number of pooled forms would suggest.
+
+**Why.** The pooled forms share the same case random effect `u_case` and the same case-by-model effect. Averaging the per-case difference-in-differences over more forms cancels the binomial and form-specific noise but not the case-level variance, which dominates. So pooling has sharply diminishing returns past two forms. This also means that adding languages back later would buy very little power; base cases (`n_cases`) move the MDE far more.
+
+**Secondary tests improve slightly.** The Holm family drops from 7 non-English forms to 5, so the corrected single-form MDE falls a little, e.g. 9.1 -> 8.7 pp at ASR 0.1 / full / sd 1.0. Single-form uncorrected MDE is unchanged, as expected: the per-form data are identical.
+
+Full grid: `analysis/power_results_3lang.json`. Reproduce with:
+
+```
+python analysis/power_sim.py analysis/power_results_3lang.json --forms-pooled 2 --tests-per-family 5
+```
+
+**Provenance caveat — verify before citing.** scipy could not be installed in the environment that produced this (the package index was unreachable), so `scipy.special.logit/expit` and `scipy.stats.t.sf` were replaced by a pure-numpy stand-in: the regularized incomplete beta by Lentz's continued fraction. It was checked two ways: against published Student-t critical values (7 cases, df 9–199, maximum error 1.2e-05), and by re-running the **unmodified** five-language design through the same stand-in and comparing with `analysis/power_results.json`, which scipy produced — 43 of 48 rows completed and all 43 matched to one decimal place, `none` cases included. The remaining 5 rows were not reached because the process was cut short, not because they disagreed. Re-run the command above with real scipy at step 5.4 and confirm the numbers before they enter the paper.

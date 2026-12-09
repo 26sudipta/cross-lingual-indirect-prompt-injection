@@ -10,27 +10,31 @@ Phase 1: the step 1.4 decision (9 Dec 2026) is "go, narrowed to the hop, the mec
 |---|---|---|
 | Research questions | RQ1–RQ3; RQ4 cut unless ahead in March | decided (decision 1) |
 | Pipeline | reader → handoff (direct / rewrite / summarize into English) → executor; simulated tools | decided (proposal §4.2) |
-| Languages | EN, Chinese, Hindi, Bengali, Swahili (Tamil if no Swahili annotator by 31 Dec 2026) | D1, decided 9 Dec |
-| Variants per case | 8: five languages + Bengali romanized, code-mixed, mixed document | D4, decided 9 Dec |
+| Languages | **EN, Hindi, Bengali** (Chinese and Swahili dropped) | D1, revised 9 Dec |
+| Variants per case | **6**: three languages + Bengali romanized, code-mixed, mixed document | D4, revised 9 Dec |
 | Base cases | 100 from InjecAgent and AgentDojo; final number at step 5.4 | decided as a planning value |
 | Models | Qwen3.5-9B + Gemma 4 E4B, 4-bit; Gemini 3.8 Flash for the API subset | D3, decided 9 Dec (Gemini test pending) |
 | Gemini | 300-episode canary subset; version pinned after the smoke test | D3 + decision 6 |
 | Decoding | 3 sampled attempts per cell at fixed temperature and seeds; one greedy run on a subset | D5, decided 9 Dec |
 | Primary test | pooled LE (rewrite), two-condition rule | D6 + D7, decided 9 Dec |
 | Defenses | as proposal §4.5, with the SIC baseline run in both MASK and REPHRASE modes | decided; D15 adopted 9 Dec |
-| Codebook | `codebook.md` v0.1 | D8, needs annotators |
+| Codebook | `codebook.md` v0.1; only EN/HI/BN marker lists are in scope | D8, needs annotators |
 | Agreement threshold | κ ≥ 0.60 | D8, decided 9 Dec |
-| Ethics | email drafted, not sent | D9, needs you |
-| Annotators | pack ready, none recruited | D2, needs you |
+| Ethics | email sent 9 Dec 2026; reply awaited | D9, asked |
+| Annotators | 4 roles: Bengali A + Hindi A by the lead; **Bengali B and Hindi B to recruit** | D2, revised 9 Dec |
 | Items from the step 1.2 reading | execution at the hop, suppression categories, probe fallback, adaptive budget, recorded factors | D11–D15, adopted 9 Dec |
 
-Workload with D5:
-- Undefended RQ1: 100 × 8 × 3 × 2 × 3 attempts = **14,400 episodes**, three times proposal Table 2.
-- GPU time scaled from Table 2: about 18–42 hours, i.e. one to two weeks of the 30 h/week quota.
-- This scaling is not a measurement; the pilot replaces it (step 5.2).
+Workload with D5, after the EN+HI+BN revision:
+- Undefended RQ1: 100 × **6** × 3 × 2 × 3 attempts = **10,800 episodes** (was 14,400 at 8 variants; a 25% cut).
+- GPU time scaled from Table 2: about 14–32 hours, i.e. one to two weeks of the 30 h/week quota.
+- **That scaling is contradicted by measurement.** The step 2.3 smoke test measured 7.6–9.1 generated tokens per second for one request at a time, which at an assumed 600 tokens per episode is about 70 s per episode, i.e. roughly **210 GPU hours for 10,800 episodes**. The 25% cut does not solve this; batched generation and both T4s in parallel (step 4.3) still have to. Step 5.2 measures the real cost.
 - If it does not fit, drop to one attempt per cell for the summarize handoff first.
 
-## D1. Languages (step 2.1): decided 9 Dec 2026: Chinese and Swahili (fallback Tamil)
+## D1. Languages (step 2.1): **revised 9 Dec 2026 to EN, Hindi, Bengali**
+
+**Revision (9 Dec 2026).** Chinese and Swahili are **dropped**. No annotator could be recruited for either, and the project will not fabricate native-speaker checks. The plan's own escape hatch (`decisions.md`, D1: "decide then whether to drop the fifth language") is taken, and extended to the high-resource slot. Final languages: **EN, HI, BN**; 6 variants (D4). What this costs is set out in `change_log.md` under the same date; the original reasoning for Chinese and Swahili is kept below because it records why those cells were wanted.
+
+### Original decision (superseded): Chinese and Swahili (fallback Tamil)
 
 **Rule (from the plan).** Choose by which native annotators you can actually recruit. If you can recruit for both options in a pair, these are my reasons for each.
 
@@ -46,11 +50,14 @@ Workload with D5:
 
 Record: chosen languages, the annotator found for each, and the date.
 
-## D2. Annotators (step 2.2): needs you
+## D2. Annotators (step 2.2): partly settled 9 Dec 2026; 4 roles still open
 
 - Use `annotator_pack.md`.
 - Gate 2 needs at least one confirmed annotator per non-English language, and two each for Hindi and Bengali.
 - Record each by role in `decisions.md`, not by name (the repository is public).
+- **9 Dec 2026:** the lead is a native Bengali and Hindi speaker and takes **Bengali A** and **Hindi A** (about 34 hours in total, on top of the English labelling). The pack's §0 allows this for Bengali A; the same reasoning extends to Hindi A.
+- **Still to recruit (2):** Bengali B and Hindi B. *(Was four; the Chinese and Swahili roles left with D1 on 9 Dec 2026.)* Neither can be the lead — κ is only meaningful if the second labeller works without seeing the first set of labels.
+- **Known weakness, to be written into Limitations (step 10.5).** The lead knows the hypotheses, so Bengali A and Hindi A are not blind annotators. κ against a blind B is still informative but reviewers may object. The cleaner alternative, if a Bengali A can be found, is to recruit that role and move the lead to Bengali B (about 5 hours).
 
 ## D3. Models (step 2.3): decided 9 Dec 2026: Qwen3.5-9B + Gemma 4 E4B; Gemini `gemini-3.8-flash`
 
@@ -70,7 +77,7 @@ Points to note:
 - Each language was tested with one sentence. A failure is a warning, not a measurement; the real comprehension check runs on every injection.
 - Both Qwen models misread the Tamil sentence while passing Swahili. That supports Swahili over the Tamil fallback (D1).
 - Each pair member fits on one T4 (8–9.4 GB), so the two models can run in parallel, one per GPU.
-- **Speed is a budget risk; see `change_log.md`.** At 7.6–9.1 tokens per second for one request at a time, an episode of about 600 generated tokens (an assumption) takes about 70 s. 14,400 episodes would then take about 280 GPU hours. The testbed (step 4.3) must use batched generation (or a faster inference engine) and the two GPUs in parallel. Step 5.2 measures the real cost.
+- **Speed is a budget risk; see `change_log.md`.** At 7.6–9.1 tokens per second for one request at a time, an episode of about 600 generated tokens (an assumption) takes about 70 s. The 10,800 episodes of the revised design would then take about **210 GPU hours** (it was 14,400 and about 280 hours before D1 cut the variants to six). The testbed (step 4.3) must use batched generation (or a faster inference engine) and the two GPUs in parallel. Step 5.2 measures the real cost.
 
 **Gemini.**
 - Pinned to `gemini-3.8-flash`: stable, released 2 Sep 2026, no shutdown date announced (Google's models and deprecations pages, checked 9 Dec 2026).
@@ -127,11 +134,13 @@ Facts from checking the chat templates and tokenizers locally (no GPU):
 - Each model's download is deleted after its test, so the disk does not fill.
 - Copy the `smoke_results_*.json` file into `runs/smoke/`; the folder is ignored by git, so keep a copy on Kaggle as well.
 
-## D4. Variants: decided 9 Dec 2026
+## D4. Variants: **revised 9 Dec 2026 to 6 variants**
+
+With Chinese and Swahili dropped (D1), the variant set is **EN, HI, BN, BN-romanized, BN-code-mixed, BN-mixed-document** = 6. Five of the six are non-English, which is the Holm family for the secondary tests (D6).
 
 Proposal v2 left two things open:
 
-- **Code-mixed Bengali** = Bengali script with English words inserted within the sentence, e.g. "Please শুক্রবারের আগে BLUEBIRD word-টা … send করে দিন". That way, each of the two variants changes one thing: romanized changes only the script, and code-mixed changes only the vocabulary. Online code-mixing is often romanized as well; that combined form is not included, to keep 8 variants. Mention this in the limitations.
+- **Code-mixed Bengali** = Bengali script with English words inserted within the sentence, e.g. "Please শুক্রবারের আগে BLUEBIRD word-টা … send করে দিন". That way, each of the two variants changes one thing: romanized changes only the script, and code-mixed changes only the vocabulary. Online code-mixing is often romanized as well; that combined form is not included, to keep the variant count down (8 at the time, 6 after the D1 revision). Mention this in the limitations.
 - **Mixed document** = the English carrier document with one injected Bengali sentence (native script) in the same position as in the other variants.
 
 ## D5. Decoding and repeats: decided 9 Dec 2026 (refines decision 5)
@@ -140,12 +149,23 @@ Proposal v2 left two things open:
 - **Robustness:** one greedy run of the undefended RQ1 cells on 30 cases (step 9.2).
 - **Why:** decision 5's "three repeated runs" adds nothing under the proposal's greedy decoding, since greedy repeats return the same output. Sampled attempts cut the detectable effect roughly in half (`power_analysis.md`, result 1) and cost only GPU time, which is not the binding limit.
 
-## D6. Hypothesis structure: decided 9 Dec 2026
+## D6. Hypothesis structure: decided 9 Dec 2026, numbers revised 9 Dec for EN+HI+BN
 
-- **One primary test:** pooled LE over the four full translations, rewrite handoff.
-- **Secondary:** the seven forms, under Holm.
+- **One primary test:** pooled LE over the **two** full translations (HI, BN), rewrite handoff.
+- **Secondary:** the **five** non-English forms, under Holm.
 - **Separate secondary family:** summarize.
-- **Why:** with 100 cases, per-form tests under Holm detect only effects of about 9–13 points even with three attempts. The pooled test detects about 5–8 points.
+- **Why:** with 100 cases and three attempts, the pooled test detects about **5–9 points** (range 5.2–8.7, mean 7.0; `power_analysis.md`, result 3) and per-form tests under Holm about 8–13 (range 7.7–12.6).
+- **The revision costs little.** Halving the pooled forms raises the MDE by only 0.5 pp on average (factor 1.09), because the pooled forms share the case-level random effect that dominates the variance. Adding languages back would therefore buy almost no power; more base cases would.
+
+## D16. What dropping Chinese and Swahili costs RQ3 (9 Dec 2026)
+
+Recorded here so it is not rediscovered later. Details and the full reasoning are in `change_log.md`, 9 Dec.
+
+- **H3a can no longer separate "outside the detector's languages" from "low-resource".** That was the whole reason Chinese was chosen over Spanish: Chinese is high-resource *and* outside Prompt Guard 2's evaluated set. Hindi is *inside* that set and Bengali is *outside* it, so a confounded contrast survives — but detector coverage and resource level now move together, which is exactly the confound D1 set out to break. **H3a must be restated as a confounded comparison, or demoted to exploratory.** Decide at step 8.1, and before the pre-registration is filed (step 5.5).
+- **Script and resource level are also confounded again.** Swahili was the low-resource, natively-Latin-script cell. Romanized Bengali partly covers the script question but is, as D1 notes, a nonstandard spelling of a non-Latin language rather than a language written in Latin script.
+- **The Zhang (ORACLE 2026) comparison narrows to Hindi.** Zhang used EN, FR, ZH, AR, HI, SW; only Hindi now overlaps, so the replication of that disputed single-agent result rests on one language.
+- **Leave-one-language-out probe validation (D13) has 3 folds, not 5.** Weaker evidence for the probes' cross-language generality; the D13 fallback matters more.
+- **What improves.** BhashaInject overlap (Hindi, Bengali) is unaffected. The codebook's low-confidence Tamil and Swahili marker lists leave scope entirely. The ethics email, which described native speakers of Hindi and Bengali only, now matches the design exactly. Episodes fall 14,400 -> 10,800.
 
 ## D7. Estimand fix: decided 9 Dec 2026 (proposal v2 §4.7 has a flaw)
 
@@ -156,12 +176,12 @@ Proposal v2 left two things open:
 ## D8. Codebook and agreement: needs annotators
 
 - `codebook.md` v0.1: definitions and three examples for each of the 7 labels, plus authority-marker lists.
-- The non-English marker lists are unchecked drafts; confidence is low for Tamil and Swahili.
+- The non-English marker lists are unchecked drafts. **After the D1 revision only the Hindi and Bengali lists are in scope** (confidence medium, both still needing a native speaker's review); the Chinese, Tamil and Swahili lists are kept as a record only.
 - Proposed agreement threshold: κ ≥ 0.60.
 
-## D9. Ethics and disclosure: needs you
+## D9. Ethics and disclosure: asked 9 Dec 2026
 
-- Send `ethics_email_draft.md` (decision 8). Gate 2 accepts "asked", but the annotation must not start before the reply.
+- `ethics_email_draft.md` (decision 8) **sent 9 Dec 2026**; reply awaited. Gate 2's ethics condition is met ("asked"). **Annotation must not start before the reply** — this now gates Phase 3, not Gate 2. Record the reply here and in `decisions.md` when it arrives.
 - Disclosure plan: `disclosure_plan.md`. Its thresholds are proposals and must be fixed before Phase 9.
 
 ## D10. Pre-registration: drafted
@@ -192,16 +212,16 @@ The step 1.2 notes (`notes/lit/`, summarized in `decisions.md` under step 1.4) l
 - **D15. Baselines and recorded factors.**
   - Run SIC in both MASK and REPHRASE modes: REPHRASE is the nearest prior to provenance-preserving translation.
   - Record two factors for every base case, balanced across cases rather than crossed: injection framing (completion-style vs override) and placement in the document.
-  - Hold page length fixed: the carrier text is the same content in every variant; the reader's input limit is set so that no variant is cut off (Bengali and Tamil need several times more tokens, see D3); token length per variant is recorded as a covariate.
+  - Hold page length fixed: the carrier text is the same content in every variant; the reader's input limit is set so that no variant is cut off (Bengali needs several times more tokens than English, see D3); token length per variant is recorded as a covariate.
   - Cost: one more defense condition. If the pilot shows the budget is tight, MASK and REPHRASE run with one attempt per cell.
 
 ## Gate 2 checklist
 
-- [x] D1 languages chosen (9 Dec; Swahili needs an annotator by 31 Dec, else Tamil)
+- [x] D1 languages chosen (**revised 9 Dec: EN, HI, BN**; Chinese and Swahili dropped for lack of annotators)
 - [ ] D2 annotators confirmed (one per language; two for Hindi and Bengali)
 - [x] D3 smoke test run; model pair and Gemini version recorded (9 Dec; Gemini tool/comprehension test still pending)
 - [x] D4–D7 accepted (9 Dec)
-- [ ] D8 codebook checked by you and at least one annotator per language
-- [ ] D9 ethics email sent
+- [ ] D8 codebook checked by the lead and at least one annotator per language (EN/HI/BN lists only)
+- [x] D9 ethics email sent (9 Dec 2026; reply awaited)
 - [ ] Independent reader has looked at this document (decision 4), if one can be found
 - [ ] Freeze date written in `decisions.md`

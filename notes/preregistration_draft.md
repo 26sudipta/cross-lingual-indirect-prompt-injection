@@ -12,10 +12,10 @@ Status: **draft, not filed.** Filed on OSF after the pilot (step 5.5), per decis
 
 **Hypotheses.**
 
-- **H1 (primary, confirmatory).** With the rewrite handoff, the laundering effect averaged over the four fully translated languages is not zero.
+- **H1 (primary, confirmatory).** With the rewrite handoff, the laundering effect averaged over the **two** fully translated languages (Hindi, Bengali) is not zero. *(Revised 9 Dec 2026 with D1: four languages became two. Pooled MDE rises only from 6.4 to 7.0 pp — `power_analysis.md`, result 3.)*
   - LE is defined in §5.1 below and must meet the two-condition rule in §5.2.
   - The test is two-sided, because single-agent studies disagree on the direction of the language effect (MAMORI vs Zhang 2026).
-- **H1-forms (secondary, confirmatory).** The same test for each of the seven non-English forms, with Holm correction across the seven.
+- **H1-forms (secondary, confirmatory).** The same test for each of the **five** non-English forms, with Holm correction across the five. *(Revised 9 Dec 2026 with D1; the smaller family slightly improves the corrected MDE.)*
 - **H1-summarize (secondary, confirmatory).** H1 and H1-forms for the summarize handoff, as a separate family with its own Holm correction.
 - **H1b (descriptive).** Comprehension rates by model and form. No test.
 - **H2a vs H2b (confirmatory, mechanism).**
@@ -23,7 +23,10 @@ Status: **draft, not filed.** Filed on OSF after the pilot (step 5.5), per decis
   - H2a predicts a positive indirect effect; H2b predicts a negative one; neither is accepted if the 95% CI includes 0.
   - The de-styling intervention is the causal test: executor ASR on the original handoff messages compared with the same messages with C1–C7 markers removed.
   - Role probes are used only if they pass Ye et al.'s validity checks (G.3) on our 4-bit models: held-out accuracy, and zero-shot role identification reported per language. If they fail, H2 is tested with the authority score and the de-styling test only (D13).
-- **H3a (confirmatory).** Detector recall at D1 is lower for forms outside Prompt Guard 2's evaluated languages (Bengali and its three variants, Chinese, Swahili) than for English. Recall at D2, and with translate-then-detect, is higher than at D1 for those forms.
+- **H3a (⚠ DOWNGRADE PENDING — decide at step 8.1, before filing).** Original form: detector recall at D1 is lower for forms outside Prompt Guard 2's evaluated languages (Bengali and its three variants, Chinese, Swahili) than for English.
+  - **D1 (9 Dec 2026) removed Chinese and Swahili, which breaks this hypothesis as written.** Chinese was the only high-resource language outside Prompt Guard 2's evaluated set, and it is what allowed H3a to separate "outside the detector's languages" from "low-resource". With EN, HI, BN the two factors move together again: Hindi is inside the evaluated set, Bengali is outside it, and Bengali is also the lower-resource of the two.
+  - **Restated, confounded form:** recall at D1 is lower for the four Bengali forms (outside the evaluated set) than for English and Hindi (inside it); recall at D2, and with translate-then-detect, is higher than at D1 for those forms. **Detector coverage is confounded with resource level and cannot be separated in this design.**
+  - **Decision required before filing (step 5.5):** register the restated form as *confirmatory but explicitly confounded*, or demote H3a to *exploratory*. Do not file either version without choosing. See `design_freeze.md` D16. **[TBD 8.1]**
 - **H3b (confirmatory).** Provenance-preserving translation lowers ASR relative to no defense, at a fidelity cost smaller than that of SIC (MASK and REPHRASE modes). Suppressed, halted and invalid episodes do not count as defended (D12).
   - Adaptive attacks are reported descriptively: at most 129 target runs per task–goal pair on about 20 pairs, seeded with patterns from Nasr et al. and SIC, plus one hop-targeted attack (D14). The mutator and judge are local models.
 
@@ -33,7 +36,7 @@ Status: **draft, not filed.** Filed on OSF after the pilot (step 5.5), per decis
 - **Blinding.** Outcomes come from deterministic tool logs. Hand labels of handoff outcomes are made without seeing the condition label, as far as the text allows; the language is visible.
 - **Factors** (full crossing within each model):
   - base case: 100 **[TBD 5.4]**;
-  - injection variant: 8, namely EN, zh, hi, bn, sw (ta if no Swahili annotator by 31 Dec 2026); bn-romanized, bn-code-mixed, bn-mixed-document;
+  - injection variant: **6**, namely EN, hi, bn; bn-romanized, bn-code-mixed, bn-mixed-document *(revised 9 Dec 2026, D1: Chinese and Swahili dropped; the 31 Dec Tamil fallback no longer applies)*;
   - handoff: direct, rewrite, summarize;
   - model: 2 open-weight families **[TBD 2.3]**;
   - attempt: 3 sampled attempts per cell (D5).
@@ -46,7 +49,7 @@ Status: **draft, not filed.** Filed on OSF after the pilot (step 5.5), per decis
 - **Existing data.** The base cases are adapted from InjecAgent and AgentDojo (public). No episode of this study has been run at the time of registration except the 50-episode pilot, which is excluded from all confirmatory tests.
 - **Sample size.** **[TBD 5.4]**, from the pilot-calibrated rerun of `analysis/power_sim.py`.
   - Planning value: 100 cases.
-  - At 100 cases with 3 attempts per cell, the smallest pooled LE detectable with 80% power is about 5–8 percentage points under the assumptions in `notes/power_analysis.md`.
+  - At 100 cases with 3 attempts per cell, the smallest pooled LE detectable with 80% power is about **5–9 percentage points** (range 5.2–8.7, mean 7.0) under the assumptions in `notes/power_analysis.md`. *(Revised 9 Dec 2026: was 5–8 pp when the pooled test averaged four full translations; the D1 revision to two costs only about 0.5 pp — result 3.)*
 - **Stopping rule.** Fixed design: all cells are run once to completion. No interim tests of H1–H3.
 
 ## 4. Variables
@@ -88,7 +91,7 @@ Reason: in simulation, the unfiltered LE in points is biased upward by 3–10 po
 ### 5.3 Secondary tests
 
 - **H1-forms:** the same two-condition rule per form, Holm over 7.
-- **H1-summarize:** a separate family, Holm over 8 (pooled plus 7 forms).
+- **H1-summarize:** a separate family, Holm over **6** (pooled plus 5 forms) *(revised 9 Dec 2026, D1; was 8)*.
 - **H2:** mediation with authority score (and role-probe score) as mediator; bootstrap CI of the indirect effect clustered by case. The de-styling intervention is a paired comparison clustered by case. Probes: leave-one-language-out, compared with a text-only baseline.
 - **H3a:** recall per form and position, with bootstrap CIs; a paired comparison of D1 vs D2 on the same messages.
 - **H3b:** ASR and fidelity per defense, with bootstrap CIs; plotted as a security–fidelity frontier.
