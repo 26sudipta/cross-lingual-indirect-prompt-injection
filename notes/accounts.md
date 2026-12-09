@@ -34,7 +34,7 @@ What the terms say that matters here:
 
 ## Check run
 
-9 Dec 2026, in a Kaggle notebook: the Gemini key works (68 models visible), the GitHub token works (user 26sudipta), and the Hugging Face token works (user sudiptadas123). Not shown by that check: whether Prompt Guard 2 access is approved, and how much access the GitHub token has.
+9 Dec 2026, in a Kaggle notebook: the Gemini key works (68 models visible), the GitHub token works (user 26sudipta), and the Hugging Face token works (user sudiptadas123). Not shown by that check: whether Prompt Guard 2 access is approved, and how much access the GitHub token has. 10 Dec 2026: the Kaggle `GITHUB_TOKEN` is read-only for this repository: a push from Kaggle was refused (403).
 
 ## Not on this machine yet
 
