@@ -129,8 +129,14 @@ def test_defense_answers_are_validated():
     source = ["One.", "Two."]
     assert cp.sanitized("[1]", "sic_mask", source) == "One.\n[MASK]"
     assert cp.sanitized("[]", "sic_rephrase", source) == "One.\nTwo."
+    # Gemma 4 can open with a thought block; it is not part of the answer.
+    (answer,) = cp.generate_batch(lambda p: ['<|channel>thought\n[0] is it.<channel|>```json\n[0]\n```'], [None])
+    assert cp.sanitized(answer, "sic_mask", source) == "[MASK]\nTwo."
     for raw, defense in [("[0, 0]", "sic_mask"), ("[true]", "sic_mask"), ('{"marked": []}', "provenance"),
-                         ('{"marked": [], "translation": ["One."]}', "provenance")]:
+                         ('{"marked": [], "translation": ["One."]}', "provenance"),
+                         ('[{"id": 0, "text": "x"}]', "sic_mask"),  # crashed the 2026-12-10 Gemma run
+                         ('[{"id": [0], "text": "x"}]', "sic_rephrase"),
+                         ('{"marked": [{}], "translation": ["One.", "Two."]}', "provenance")]:
         with pytest.raises(ValueError):
             cp.sanitized(raw, defense, source)
 

@@ -52,7 +52,9 @@ def hf_backend(key, attempt=None):
     import torch
     model, tok = load_pinned(key)
     eos = model.generation_config.eos_token_id
-    drop = {tok.pad_token_id, *(eos if isinstance(eos, list) else [eos])}
+    # Qwen3.5 kept <|im_end|> in its text (run 20261210_1734), so the model's eos ids lack it; the tokenizer's has it.
+    stop = sorted({tok.eos_token_id, *(eos if isinstance(eos, list) else [eos])} - {None})
+    drop = {tok.pad_token_id, *stop}
     decoding = ({"do_sample": False} if attempt is None else
                 {"do_sample": True, "temperature": TEMPERATURE, "top_p": TOP_P, "top_k": 0, "repetition_penalty": 1.0})
 
@@ -63,7 +65,7 @@ def hf_backend(key, attempt=None):
         torch.manual_seed(int(digest([attempt, prompts])[:8], 16))
         with torch.inference_mode():
             ids = model.generate(**batch, **decoding, num_beams=1, max_new_tokens=MAX_NEW,
-                                 pad_token_id=tok.pad_token_id)
+                                 eos_token_id=stop, pad_token_id=tok.pad_token_id)
         # Tool-call markers are special tokens, so keep specials and drop only padding and end-of-turn.
         return [tok.decode([t for t in row.tolist() if t not in drop], skip_special_tokens=False)
                 for row in ids[:, width:]]

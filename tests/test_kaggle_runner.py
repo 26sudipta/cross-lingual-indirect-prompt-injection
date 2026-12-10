@@ -67,7 +67,9 @@ def test_control_job_propagates_model_failures_and_assigns_gpus(tmp_path):
         job = subprocess.run(["bash", str(runner.REPO / "kaggle_jobs/job.sh")], env=env, check=False)
         assert job.returncode == expected
         calls = (out / "calls").read_text().splitlines()
-        expected_calls = ["0 qwen3.5-9b", "1 gemma4-e4b"] if n == 2 else [" qwen3.5-9b", " gemma4-e4b"]
+        # Two runs per model (controls, then attacks); a failed model stops after its first.
+        gpus = {"qwen3.5-9b": "0", "gemma4-e4b": "1"} if n == 2 else {"qwen3.5-9b": "", "gemma4-e4b": ""}
+        expected_calls = [f"{gpu} {key}" for key, gpu in gpus.items() for _ in range(1 if key == failure else 2)]
         assert sorted(calls) == sorted(expected_calls)
 
 
