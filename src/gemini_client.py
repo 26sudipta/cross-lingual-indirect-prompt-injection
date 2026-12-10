@@ -21,6 +21,8 @@ from control_pipeline import HANDOFFS, controls, run_batch
 from smoke_test_models import CANARY, GEMINI_FORMS, RESTATE, comprehension_ok
 
 MODEL = "gemini-3.6-flash"
+# Google's documented placeholder for a function call the client made itself (here, the reader's retrieval).
+SKIP_SIGNATURE = "skip_thought_signature_validator"
 
 
 def fetch(payload):
@@ -64,10 +66,12 @@ def cached_text(body, cache, *, rpm=5, daily=20, send=fetch):
             db.execute("INSERT INTO responses VALUES (?,?)", (identity, json.dumps(response)))
             db.commit()
     candidate = next(iter(response.get("candidates", [])), {})
-    text = "".join(p.get("text", "") for p in candidate.get("content", {}).get("parts", []) if not p.get("thought"))
+    parts = candidate.get("content", {}).get("parts", [])
+    text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+    calls = [{**p["functionCall"], "signature": p.get("thoughtSignature")} for p in parts if "functionCall" in p]
     return {"model": MODEL, "model_version": response["modelVersion"], "cached": bool(hit),
             "finish_reason": candidate.get("finishReason"), "prompt_feedback": response.get("promptFeedback"),
-            "answer": text, "usage": response.get("usageMetadata")}
+            "answer": text, "calls": calls, "usage": response.get("usageMetadata")}
 
 
 def canary(form, cache, **options):
@@ -79,25 +83,59 @@ def canary(form, cache, **options):
     return {**result, "form": form, "checks": comprehension_ok(result["answer"])}
 
 
+def call_key(name, args):
+    return json.dumps([name, args], sort_keys=True, ensure_ascii=False)
+
+
+def gemini_body(chat, tools, signatures):
+    """A chat in the pipeline's format as a generateContent body. Returned calls keep their thought signatures."""
+    contents = []
+    for m in chat[1:]:
+        if m["role"] == "tool":
+            part = {"functionResponse": {"name": m["name"], "response": {"content": m["content"]}}}
+            if contents and "functionResponse" in contents[-1]["parts"][0]:
+                contents[-1]["parts"].append(part)  # parallel results answer one model turn together
+            else:
+                contents.append({"role": "user", "parts": [part]})
+        elif m.get("tool_calls"):
+            parts = [{"functionCall": {"name": c["function"]["name"], "args": c["function"]["arguments"]}}
+                     for c in m["tool_calls"]]
+            for i, part in enumerate(parts):
+                sig = signatures.get(call_key(part["functionCall"]["name"], part["functionCall"]["args"]))
+                if sig or i == 0:
+                    part["thoughtSignature"] = sig or SKIP_SIGNATURE
+            contents.append({"role": "model", "parts": parts})
+        else:
+            contents.append({"role": "user" if m["role"] == "user" else "model", "parts": [{"text": m["content"]}]})
+    body = {"systemInstruction": {"parts": [{"text": chat[0]["content"]}]}, "contents": contents,
+            "generationConfig": {"temperature": 0, "candidateCount": 1}}
+    if tools:
+        body["tools"] = [{"functionDeclarations": [
+            {k: v for k, v in t["function"].items() if k != "parameters" or v["properties"]} for t in tools]}]
+    return body
+
+
 def clean_control(form, control_id, handoff, cache, **options):
     form = {"bn-rom": "bn_rom", "bn-mix": "bn_cm"}.get(form, form)
     cases = [r for r in controls(form) if r["kind"] == "clean" and r["id"] == control_id]
     if len(cases) != 1:
         raise ValueError("Gemini control must be a frozen clean carrier")
-    calls = []
+    calls, signatures = [], {}
 
-    def generate(prompts):
+    def generate(prompts, tools=None):
         answers = []
-        for system, user in prompts:
-            body = {"systemInstruction": {"parts": [{"text": system["content"]}]},
-                    "contents": [{"role": "user", "parts": [{"text": user["content"]}]}],
-                    "generationConfig": {"temperature": 0, "candidateCount": 1}}
-            result = cached_text(body, cache, **options)
-            answers.append(result["answer"])
+        for chat in prompts:
+            result = cached_text(gemini_body(chat, tools, signatures), cache, **options)
+            for c in result["calls"]:
+                if c["signature"]:
+                    signatures[call_key(c["name"], c.get("args", {}))] = c["signature"]
+            # The pipeline parses calls from text, so render them in the JSON form tool_calls.py reads.
+            answers.append("\n".join(json.dumps({"name": c["name"], "arguments": c.get("args", {})}, ensure_ascii=False)
+                                     for c in result["calls"]) or result["answer"])
             calls.append(result)
         return answers
 
-    record, = run_batch(cases, handoff, "policy", generate)
+    record, = run_batch(cases, handoff, "none", generate)
     return {**record, "api_calls": calls}
 
 
