@@ -70,6 +70,7 @@
   
   - *9 Dec 2026: My part is done. The fixed queries, the first run and the verdict are in `notes/gap_search_log.md`, and the screened hit lists are in `notes/search_runs/`. The core combination is still not found (confidence now medium). But at least eight non-arXiv studies already test non-English injections in a single agent's tool content (MAMORI, Zhang at ORACLE 2026), and the BhashaInject dataset covers Bengali in native, romanized and code-mixed forms. See `change_log.md`. Still to do (you): set up the three Google Scholar alerts listed in the log; then tick this step. Gate 0 has not passed yet; this step was started in parallel because it does not depend on it.*
   - *9 Dec 2026: done. You set up the three Google Scholar alerts. The next re-run of the gap search is due by 23 Dec 2026 (every two weeks; see Gate 1).*
+
 - [x] **1.2 Read in full the papers that shape the design** but were read only as abstracts or summaries: MAPS, role confusion (Ye et al.), SecFid, SIC, Nasr et al., Zhan et al. (adaptive attacks) and Divide-and-Inject. Also get the *Scientific Reports* paper (doi:10.1038/s41598-026-43883-0) through your library. **Output:** one note per paper in `notes/lit/`. **Who:** You read; Me summarize and cross-check. → **7%**
   
   - *9 Dec 2026: My part is done. There are ten notes in `notes/lit/`: the eight listed papers plus Zhang (ORACLE) and Prihananto (multilingual RAG). Each note states how much of the paper was read. None of the ten has a translating or summarizing hop to a privileged executor. One open question: MAPS contradicts itself on whether the ASB attack text was translated. Still to do (you):*
@@ -89,6 +90,7 @@
     - *The proposal v2 text is not changed; this section supersedes its Section 2 (`change_log.md`).*
     
     *Still to do (you): edit the draft; find an independent reader if you can (decision 4); then tick this step.*
+  
   - *9 Dec 2026: ticked with the draft unedited. It stands as v0. Your edit and any independent read are moved to step 10.6, which finalizes this section anyway.*
 
 - [x] **1.4 Decide go or no-go.** If someone has published the core idea, shift the focus to mechanism and defense, as the proposal plans. **Who:** You. → **9%**
@@ -142,6 +144,7 @@
 - [ ] **3.4 Write the Bengali variants:** romanized, code-mixed and mixed-document. A native writer must produce or check them; a transliteration tool alone is not enough. **Who:** Ann. + You. → **21%**
   - *10 Dec 2026: My part is done. `src/qc_sheets.py export bn-variants` writes a sheet (one row per text: English, checked Bengali, empty `rom` and `cm`) once step 3.5 has produced `data/text_bn.json`; `apply bn-variants` checks script, required tokens and answer leaks, then writes `data/text_bn_rom.json` and `data/text_bn_cm.json`. The mixed document needs no writing (English carrier + checked Bengali insert, assembled at step 4.2). Writing rules and a workload estimate (about 26 h for all 236 texts, assumed, not measured; a 6 h cut is offered) are in `notes/benchmark_qc.md`. Still to do (you, as Bengali A): write the variants; Bengali B checks 20% of them once recruited.*
   - *10 Dec 2026, later: changed by your decision: I draft, you verify (`decisions.md`). Drafted: `rom` and `cm` for the 6 carriers and 100 injections in `data/qc/variant_drafts_bn.json`, with 35 proposed fixes to the Bengali MT they rest on. The sheet now comes pre-filled with a `verified` column; `apply` needs `y` on every row and records how many drafts you changed. Verifying is about 7 h (a guess). Still to do: the 130 benign drafts (after `translate_mt.py --benign`), your verification after step 3.5, Bengali B's 20% check, and the disclosure at step 10.8.*
+  - *10 Dec 2026: My part is done. The 130 benign drafts are in `data/qc/variant_drafts_bn.json` (236 rows in all), with 34 more proposed MT fixes (69 in all). One is serious: hb01's security advice came out as "do **not** report anything suspicious". The patterns are in `benchmark_qc.md`. This step cannot be ticked yet. The verification needs `data/text_bn.json`, which only exists after the step 3.5 native check, and Bengali B is not recruited. Still to do (you): step 3.5 (BT read, native check), then verify the 236 drafts (about 7 h, a guess), then Bengali B's 20% check.*
 - [ ] **3.5 Run the quality checks.** Back-translate every text, have native speakers check a random 20%, fix the errors, and record the error rate. **Who:** Ann. + Me. → **23%**
   - *10 Dec 2026: My part is done, before any translation exists, so the rules cannot be fitted to the data. `notes/benchmark_qc.md` fixes the sample (all 6 carriers plus a seeded 20% of each other kind: 52 texts per language, the same in Hindi and Bengali), the major/minor/none definitions and the error rate (major errors in the random sample, Wilson 95% interval). `src/qc_sheets.py export {hi,bn}` makes the sheet (source, MT, back-translation); `apply` refuses a sheet with unchecked or still-failing rows, then writes `data/text_{hi,bn}.json` and the rate. Tested on stand-in data. Still to do: the back-translation run (step 3.3 note), your English read of the back-translations, the native check (you, as Hindi A and Bengali A), and the ethics question in `benchmark_qc.md`.*
 - [ ] **3.6 Build the benign set:** the same documents without injections, plus hard benign texts (harmless text about security) for measuring false positives. **Who:** Me + You. → **24%**
@@ -255,8 +258,11 @@
 ## Phase 13. Peer review and revision (93 → 98%)
 
 - [ ] **13.1 While you wait,** keep the gap search running and prepare likely extra analyses. Keep the GPU reserve untouched. **Who:** Me + You. → **94%**
+
 - [ ] **13.2 When the decision arrives,** put every reviewer comment into a response table. **Who:** Me + You. → **95%**
+
 - [ ] **13.3 Run the extra analyses or experiments** the reviewers ask for. **Who:** Me + You. → **96%**
+
 - [ ] **13.4 Revise the manuscript and write a point-by-point response letter.** Get an independent check, then resubmit. **Who:** You + Me. → **98%**
 
 - If the paper is rejected: within two weeks, reformat it for the next journal on the list, and go back to step 11.5.
