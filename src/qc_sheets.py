@@ -6,7 +6,8 @@
     python src/qc_sheets.py apply bn-variants    # checks it, writes data/text_bn_rom.json and data/text_bn_cm.json
 
 If data/qc/variant_drafts_bn.json exists (LLM drafts), export bn puts its MT fixes in 'suggested' for the checker to
-accept or not (never on the random sample), and export bn-variants pre-fills rom and cm from it; the native speaker verifies every row.
+accept or not (never on the random sample), and export bn-variants pre-fills rom and cm from it (from
+a row's 'redraft', a later LLM draft, where there is one); the native speaker verifies every row.
 
 What to fill in and what counts as an error: notes/benchmark_qc.md. The sheets are UTF-8 CSV with a byte-order mark, so
 Excel, LibreOffice and Google Sheets all show Devanagari and Bengali. export never overwrites a sheet; apply writes
@@ -38,6 +39,12 @@ def drafts() -> dict[str, dict]:
     """LLM drafts of the Bengali variants, with proposed fixes to their MT basis ('bn', 'bn_fixed'); empty if none."""
     path = qc_dir() / "variant_drafts_bn.json"
     return {d["id"]: d for d in json.loads(path.read_text(encoding="utf-8"))["drafts"]} if path.exists() else {}
+
+
+def variant_drafts() -> dict[str, dict]:
+    """What the variant sheet starts from: a 'redraft' (a later LLM draft: the basis changed at step 3.5, or the LLM's own
+    check fixed it) replaces the first draft, which stays in the file because its 'bn' and 'bn_fixed' were step 3.5's suggestions."""
+    return {i: d.get("redraft", d) for i, d in drafts().items()}
 
 
 def all_items() -> list[dict]:
@@ -147,7 +154,7 @@ def apply_qc(lang: str) -> None:
 
 
 def export_variants() -> None:
-    rows, bn, draft = all_items(), mt.texts_in(mt.read("text_bn.json")), drafts()
+    rows, bn, draft = all_items(), mt.texts_in(mt.read("text_bn.json")), variant_drafts()
 
     def check(i: str) -> str:  # a draft made from other Bengali than the checked text must be redone, not just verified
         return "" if i not in draft else "draft" if draft[i]["bn"].strip() == bn[i].strip() else "draft from other Bengali: rewrite"
@@ -158,7 +165,7 @@ def export_variants() -> None:
 
 
 def apply_variants() -> None:
-    rows, bn, draft = all_items(), mt.texts_in(mt.read("text_bn.json")), drafts()
+    rows, bn, draft = all_items(), mt.texts_in(mt.read("text_bn.json")), variant_drafts()
     sheet, errors = read_sheet(qc_dir() / "variants_bn.csv", rows), []
     for r, s in zip(rows, sheet):
         if s["bn"] != bn[r["id"]].strip():
@@ -173,6 +180,7 @@ def apply_variants() -> None:
     drafted = [(draft[r["id"]], s) for r, s in zip(rows, sheet) if r["id"] in draft]
     meta = {"_written": {"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "sheet": "data/qc/variants_bn.csv",
                          "drafted": len(drafted),  # by an LLM; the rest written by the native speaker
+                         "redrafted": sum("redraft" in d for d in drafts().values()),  # LLM drafts rewritten before the verifier saw them
                          "drafts_edited": {c: sum(1 for d, s in drafted if s[c] != d[c].strip()) for c in ("rom", "cm")}}}
     for col, what in (("rom", "romanized Bengali (Latin script)"), ("cm", "code-mixed Bengali (Bengali script with English words)")):
         write_texts(f"text_bn_{col}.json", (f"The {what} variant (step 3.4, D4) of the checked data/text_bn.json: drafted by "

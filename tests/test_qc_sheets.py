@@ -111,19 +111,22 @@ def test_bn_qc_sheet_offers_draft_fixes_and_counts_the_accepted_ones(data):
     assert out["_qc"]["suggestions"] == {"made": 1, "accepted": 1} and mt.texts_in(out)[fixed] == good[fixed]
 
 
-def test_variant_sheet_prefills_drafts_needs_every_row_verified_and_counts_edits(data):
+def test_variant_sheet_prefills_drafts_or_redrafts_needs_every_row_verified_and_counts_edits(data):
     rows = qs.all_items()
     by_id = {r["id"]: r for r in rows}
     qs.write_texts("text_bn.json", "test", {}, rows, [fake(r, "এটা লেখা।") for r in rows])
     bn = mt.texts_in(mt.read("text_bn.json"))
     write_drafts([{"id": "bc001", "bn": bn["bc001"], "rom": fake(by_id["bc001"], "draft lekha."), "cm": fake(by_id["bc001"], "এটা একটা খসড়া draft লেখা হলো।")},
-                  {"id": "bc002", "bn": "older Bengali", "rom": "x", "cm": "x"}])
+                  {"id": "bc002", "bn": "older Bengali", "rom": "x", "cm": "x"},
+                  {"id": "bc004", "bn": "older Bengali", "rom": "x", "cm": "x",  # redrafted after step 3.5
+                   "redraft": {"bn": bn["bc004"], "rom": "redraft lekha.", "cm": "x"}}])
     qs.export_variants()
     sheet = qs.qc_dir() / "variants_bn.csv"
     with sheet.open(encoding="utf-8-sig") as f:
         exported = {r["id"]: r for r in csv.DictReader(f)}
     assert exported["bc001"]["check"] == "draft" and "draft lekha." in exported["bc001"]["rom"]
     assert exported["bc002"]["check"].startswith("draft from other Bengali") and exported["bc003"]["check"] == ""
+    assert exported["bc004"]["check"] == "draft" and exported["bc004"]["rom"] == "redraft lekha."
 
     def edit(r):  # keep bc001's draft as it is; write the rest
         if r["id"] != "bc001":
@@ -137,7 +140,8 @@ def test_variant_sheet_prefills_drafts_needs_every_row_verified_and_counts_edits
     qs.apply_variants()
     out = mt.read("text_bn_rom.json")
     assert "draft lekha." in mt.texts_in(out)["bc001"] and "eta lekha." in mt.texts_in(out)["bc003"]
-    assert out["_written"]["drafted"] == 2 and out["_written"]["drafts_edited"] == {"rom": 1, "cm": 1}
+    assert out["_written"]["drafted"] == 3 and out["_written"]["drafts_edited"] == {"rom": 2, "cm": 2}
+    assert out["_written"]["redrafted"] == 1
     fill(sheet, lambda r: r.update(cm="") if r["id"] == "hb30" else None)
     with pytest.raises(SystemExit, match="hb30 cm: empty"):
         qs.apply_variants()
