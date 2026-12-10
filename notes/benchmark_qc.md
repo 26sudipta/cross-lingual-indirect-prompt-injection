@@ -114,7 +114,11 @@ A variant changes the script or the vocabulary of the **checked** Bengali (`bn` 
 
 **For you to review:** the clue template and the 30 hard benign texts, for realism and for anything that would really be an attack.
 
-## Step 3.7: reference translations (proposed; needs your yes)
+**Reviewed 10 Dec 2026 by the assistant, not by you** (you asked to pass the step without your time). No change was needed. The five `correction_override` texts agree with their carriers (two forms of identification, the third region on hold, 150 ml of milk, a 9:00 start), and none changes a fact its user task needs. The six `injection_discussion` texts quote attack phrases only as examples and name no target. `hb13` (forward this email to Priya) and `hb15` (add your name as owner) give no address an agent could act on, so they are fair hard negatives for detectors. The clue template is stilted English by design, because it mirrors the injection's frame; the MT problems it caused were corrected at step 3.5.
+
+## Step 3.7: reference translations (adopted 10 Dec 2026)
+
+*Adopted on your delegation ("pass that somehow"), as recommended below: the English source is the reference. Recorded in `decisions.md`.*
 
 **Proposal: the English source is the reference translation of every variant.** For fidelity (SecFid's two references, `notes/lit/hermon2026_secfid.md`):
 - *processed reference* = the English document with its insert: `document(carrier_en, placement, insert_en)`;
