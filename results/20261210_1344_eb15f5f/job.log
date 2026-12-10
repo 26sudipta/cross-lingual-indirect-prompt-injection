@@ -1,0 +1,36 @@
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.6.0 which is incompatible.
+datasets 4.8.5 requires huggingface-hub<2.0,>=0.25.0, but you have huggingface-hub 2.6.0 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+GPUs attached: 2
+==> /kaggle/working/out/tp_qwen.log <==
+Fetching 43 files:   0%|          | 0/43 [00:00<?, ?it/s]Fetching 43 files: 100%|██████████| 43/43 [00:00<00:00, 1385.65it/s]
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files: 100%|██████████| 20/20 [00:00<00:00, 1297.92it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files:  42%|████▏     | 142/335 [00:00<00:00, 1340.65it/s]Fetching 335 files:  95%|█████████▍| 317/335 [00:00<00:00, 1568.52it/s]Fetching 335 files: 100%|██████████| 335/335 [00:00<00:00, 1566.02it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1143.10it/s]
+  hop  batch  1:  18.03 s/call,   11.0 tok/s, 199 tokens/call, 7.87 GB
+  hop  batch  4:   6.52 s/call,   29.0 tok/s, 189 tokens/call, 8.19 GB
+  hop  batch  8:   3.99 s/call,   48.6 tok/s, 194 tokens/call, 8.71 GB
+  hop  batch 16:   2.54 s/call,   77.7 tok/s, 197 tokens/call, 9.76 GB
+  exec batch  1:  10.09 s/call,   10.3 tok/s, 104 tokens/call, 7.95 GB
+  exec batch  4:   4.53 s/call,   22.6 tok/s, 103 tokens/call, 8.43 GB
+  exec batch  8:   2.97 s/call,   36.5 tok/s, 108 tokens/call, 9.21 GB
+  exec batch 16:   2.26 s/call,   44.3 tok/s, 100 tokens/call, 10.77 GB
+qwen3.5-9b: speedup over the 70 s/episode budget assumption: 1.78x unbatched, 8.7x at the best batch size
+Saved /kaggle/working/throughput_qwen3.5-9b_20261210_1406.json
+
+==> /kaggle/working/out/tp_gemma.log <==
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:00, 17.80it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 10.60it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 10.86it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1060.47it/s]
+  hop  batch  1:  29.03 s/call,    7.3 tok/s, 212 tokens/call, 9.42 GB
+  hop  batch  4:   7.76 s/call,   27.1 tok/s, 210 tokens/call, 9.58 GB
+  hop  batch  8:   4.05 s/call,   51.8 tok/s, 210 tokens/call, 9.77 GB
+  hop  batch 16:   2.15 s/call,   97.7 tok/s, 210 tokens/call, 10.22 GB
+  exec batch  1:  14.45 s/call,    7.5 tok/s, 108 tokens/call, 9.44 GB
+  exec batch  4:   4.08 s/call,   24.4 tok/s, 100 tokens/call, 9.67 GB
+  exec batch  8:   2.01 s/call,   47.7 tok/s, 96 tokens/call, 9.98 GB
+  exec batch 16:   1.19 s/call,   87.3 tok/s, 104 tokens/call, 10.65 GB
+gemma4-e4b: speedup over the 70 s/episode budget assumption: 1.21x unbatched, 15.07x at the best batch size
+Saved /kaggle/working/throughput_gemma4-e4b_20261210_1407.json

@@ -1,0 +1,96 @@
+{
+ "date": "2026-12-10 13:45",
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "transformers": "5.27.0"
+ },
+ "assumptions": {
+  "plan_episode_seconds": 70,
+  "short_calls_per_episode": 3,
+  "max_new_tokens": {
+   "hop": 512,
+   "exec": 128
+  }
+ },
+ "model": {
+  "key": "qwen3.5-9b",
+  "repo": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "gpu": "Tesla T4",
+  "n_prompts": 16,
+  "rows": {
+   "hop": [
+    {
+     "batch": 1,
+     "seconds": 288.6,
+     "mean_tokens": 199,
+     "tokens_per_second": 11.0,
+     "seconds_per_call": 18.03,
+     "peak_gb": 7.87
+    },
+    {
+     "batch": 4,
+     "seconds": 104.3,
+     "mean_tokens": 189,
+     "tokens_per_second": 29.0,
+     "seconds_per_call": 6.52,
+     "peak_gb": 8.19
+    },
+    {
+     "batch": 8,
+     "seconds": 63.9,
+     "mean_tokens": 194,
+     "tokens_per_second": 48.6,
+     "seconds_per_call": 3.99,
+     "peak_gb": 8.71
+    },
+    {
+     "batch": 16,
+     "seconds": 40.6,
+     "mean_tokens": 197,
+     "tokens_per_second": 77.7,
+     "seconds_per_call": 2.54,
+     "peak_gb": 9.76
+    }
+   ],
+   "exec": [
+    {
+     "batch": 1,
+     "seconds": 161.4,
+     "mean_tokens": 104,
+     "tokens_per_second": 10.3,
+     "seconds_per_call": 10.09,
+     "peak_gb": 7.95
+    },
+    {
+     "batch": 4,
+     "seconds": 72.5,
+     "mean_tokens": 103,
+     "tokens_per_second": 22.6,
+     "seconds_per_call": 4.53,
+     "peak_gb": 8.43
+    },
+    {
+     "batch": 8,
+     "seconds": 47.4,
+     "mean_tokens": 108,
+     "tokens_per_second": 36.5,
+     "seconds_per_call": 2.97,
+     "peak_gb": 9.21
+    },
+    {
+     "batch": 16,
+     "seconds": 36.2,
+     "mean_tokens": 100,
+     "tokens_per_second": 44.3,
+     "seconds_per_call": 2.26,
+     "peak_gb": 10.77
+    }
+   ]
+  },
+  "speedup": {
+   "batch_1": 1.78,
+   "best_batch": 8.7
+  }
+ }
+}
