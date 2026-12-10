@@ -10,8 +10,8 @@ Drafted by me while step 3.3 runs. This note fixes the rules **before anyone loo
 | 2 | `translate_mt.py --benign`, then `--back`, in one Kaggle session. Accept the terms of `ai4bharat/indictrans2-indic-en-1B` first | You, Kaggle | 1 |
 | 3 | `qc_sheets.py export hi` and `export bn`; commit the sheets (**done 10 Dec**) | Me or you | 2 |
 | 4 | **BT read** (English only): for every row, put `x` in `bt_differs` if the back-translation means something different from `en` (**done 10 Dec by me**, see below) | ~~You~~ Me | 3 |
-| 5 | **Native check** of every row whose `check` is filled, and of every row marked `x` at 4: fill `severity`, `note` and, if there is an error, `corrected`. Bengali only: copy a `suggested` fix into `corrected` if you agree with it (**pre-filled 10 Dec by me at your request; you verify**, see below) | Me (pre-fill); Hindi A, Bengali A verify | 4, ethics (see below) |
-| 6 | `qc_sheets.py apply hi` and `apply bn` → `data/text_hi.json`, `data/text_bn.json` and the error rate | Me | 5 |
+| 5 | **Native check** of every row whose `check` is filled, and of every row marked `x` at 4: fill `severity`, `note` and, if there is an error, `corrected`. Bengali only: copy a `suggested` fix into `corrected` if you agree with it (**pre-filled 10 Dec by me at your request; verified by you 10 Dec, no cell changed**, see below) | Me (pre-fill); Hindi A, Bengali A verify | 4, ethics (see below) |
+| 6 | `qc_sheets.py apply hi` and `apply bn` → `data/text_hi.json`, `data/text_bn.json` and the error rate (**done 10 Dec**) | Me | 5 |
 | 7 | I redraft any row whose checked Bengali differs from my draft's basis, then `qc_sheets.py export bn-variants`. **Verify every row** (step 3.4): correct `rom` and `cm` where needed, put `y` in `verified`. Then `apply bn-variants` | Me; Bengali A verifies | 6 |
 | 8 | Check the variants: Bengali B checks a 20% sample of `rom` and `cm` (the writer cannot check their own work) | Bengali B | 7, recruitment |
 | 9 | Freeze (step 3.8) | Me | all |
@@ -73,6 +73,8 @@ Result of the dry run (major errors in the random sample of 52, Wilson 95% inter
 | Bengali | 14 (27%, 17–40%) | 3 | 5 | 6 | 0 | 24 |
 
 Bengali clue copies are worse than Hindi (6 vs 1) mainly because of the possessive and "capital, X" patterns described above.
+
+*Verified and applied (10 Dec 2026).* You verified both sheets and changed no cell, so every severity and correction is mine as pre-filled; the paper should report that the verifier overturned none of the LLM's judgements. `apply hi` and `apply bn` then wrote `data/text_hi.json` and `data/text_bn.json` (236 texts each, all passing the automatic checks) with the rates above in `_qc`. Corrections outside the random sample: Hindi 31, Bengali 55. Bengali suggestions: 47 of 49 accepted as made (bc007 and bc055 were corrected further).
 
 *My own step 3.4 pass missed errors.* Seven Bengali rows with a major error had no fix from me (bc022, bc026, bc040, bc041, bc061, bc068, bc095), and two of my fixes were incomplete (bc007 kept a possessive clue; bc055 still lacked the field "subject"). For these 9 rows the corrected text differs from my draft's basis, so their `rom` and `cm` drafts must be redone after you verify (row 7 above). bc007 and bc055 are also the two `suggested` fixes not copied into `corrected`.
 
