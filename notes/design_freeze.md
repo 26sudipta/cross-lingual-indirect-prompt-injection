@@ -269,7 +269,7 @@ The step 1.2 notes (`notes/lit/`, summarized in `decisions.md` under step 1.4) l
 | Qwen3.5-9B | 18.65 | 2.61 | 10.48 | 2.40 | ~195 / ~103 | 10.8 GB |
 | Gemma 4 E4B | 30.28 | 2.24 | 15.26 | 1.24 | ~210 / ~102 | 10.7 GB |
 
-Speedup over the 70 s assumption (episode = 3 short calls + half a hop): Qwen **1.7× unbatched, 8.2× at batch 16**; Gemma **1.2× and 14.5×**. The raw JSON files stayed on Kaggle; these numbers are from the run's printed log.
+Speedup over the 70 s assumption (episode = 3 short calls + half a hop): Qwen **1.7× unbatched, 8.2× at batch 16**; Gemma **1.2× and 14.5×**. The raw JSON files stayed on Kaggle; these numbers are from the run's printed log. A second run the same day through `ipi-runner` (`results/20261210_1344_eb15f5f` on the `kaggle-results` branch, raw JSON included) was 3–6% faster per call and gave 8.7× (Qwen) and 15.1× (Gemma) at batch 16. The hour estimates below keep the slower first run's 8.2×.
 
 **What fits at the measured speed** (every generation hour divided by 8.2, the slower model, with no credit for running the two models in parallel; about 10 h that do not shrink: probes, detectors, model loading per session, the 4 h reserve):
 
