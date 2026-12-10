@@ -18,7 +18,7 @@ Phase 1: the step 1.4 decision (9 Dec 2026) is "go, narrowed to the hop, the mec
 | Decoding | 3 sampled attempts per cell at fixed temperature and seeds; one greedy run on a subset | D5, decided 9 Dec |
 | Primary test | pooled LE (rewrite), two-condition rule | D6 + D7, decided 9 Dec |
 | Defenses | as proposal §4.5, with the SIC baseline run in both MASK and REPHRASE modes | decided; D15 adopted 9 Dec |
-| GPU budget | **70 GPU hours in total**, reserve included; tiered design run in priority order | cap decided 10 Dec; tiers **proposed** (D17) |
+| GPU budget | **70 GPU hours in total**, reserve included; batching measured at 8.2× (Qwen) and 14.5× (Gemma) | cap decided 10 Dec; design **proposed** (D17) |
 | Codebook | `codebook.md` v0.2, aligned with the built base cases; EN/HI/BN marker lists only | D8, needs annotators |
 | Agreement threshold | κ ≥ 0.60 | D8, decided 9 Dec |
 | Ethics | email sent 9 Dec 2026; reply awaited | D9, asked |
@@ -261,6 +261,28 @@ The step 1.2 notes (`notes/lit/`, summarized in `decisions.md` under step 1.4) l
 - The pooled primary test detects about **10–15 points** at 80% power (100 cases, 1 attempt: 9.6–14.8 pp across the scenarios in `analysis/power_results_3lang.json`), against 5–9 with 3 attempts. A true effect of about 6 points would give an uninterpretable null. These numbers carry the scipy-substitute caveat in `power_analysis.md`.
 - No romanized or code-mixed Bengali (H1b), no summarize handoff, no adaptive attack. Security reviewers often reject a defense that was never tested against an adaptive attack, which is why it is first in Tier 2.
 - My judgment, not a fact: a Tier-1-only paper fits Computers & Security better than TIFS or TDSC.
+
+**Measured 10 Dec 2026 (throughput test, Kaggle 2× T4, both models at once, one per GPU, 16 real EN/HI/BN prompts).** Seconds per call:
+
+| Model | hop, batch 1 | hop, batch 16 | exec, batch 1 | exec, batch 16 | tokens per call (hop / exec) | peak GPU at 16 |
+|---|---|---|---|---|---|---|
+| Qwen3.5-9B | 18.65 | 2.61 | 10.48 | 2.40 | ~195 / ~103 | 10.8 GB |
+| Gemma 4 E4B | 30.28 | 2.24 | 15.26 | 1.24 | ~210 / ~102 | 10.7 GB |
+
+Speedup over the 70 s assumption (episode = 3 short calls + half a hop): Qwen **1.7× unbatched, 8.2× at batch 16**; Gemma **1.2× and 14.5×**. The raw JSON files stayed on Kaggle; these numbers are from the run's printed log.
+
+**What fits at the measured speed** (every generation hour divided by 8.2, the slower model, with no credit for running the two models in parallel; about 10 h that do not shrink: probes, detectors, model loading per session, the 4 h reserve):
+
+| Design | Hours |
+|---|---|
+| Tier 1 only | ~18 |
+| Tier 1 + all of Tier 2 | ~29 |
+| **Full design with the cuts that cost no confirmatory power** (below) | **~59** |
+| Full design as planned (~700 h at 70 s) | ~94: does not fit |
+
+The full design with those cuts keeps 3 attempts on direct and rewrite for all 6 forms; runs summarize with 1 attempt; drops the D5 greedy run; runs the benign set with 1 attempt, with hard-benign texts only up to the hop; has the second judge label 20%; runs all 4 rewriting defenses on all 6 forms with 1 attempt (provenance-preserving with 3); measures fidelity only up to the hop; and runs about 600 adaptive-attack runs (the proposal's size). At 70 s per episode it was about 410 h. (An earlier estimate of 385 h counted the benign set at 55 h; the correct figure is about 80 h.)
+
+**Caveat that decides between the last two rows.** The executor calls averaged about 100 tokens against a 128-token cap, so some were probably cut short. Executor calls are most of an episode's cost. If real executor turns are about twice as long, or need more turns, the full design comes to about 100 h and does not fit; Tier 1 + Tier 2 (about 45 h then) still does. **Proposed:** plan for the full design with the cuts; at the pilot (step 5.2), if the measured cost per episode is more than about 1.15× this test's, fall back to Tier 1 + Tier 2. Both options run the romanized, code-mixed and mixed-document Bengali forms, so step 3.4 is needed either way.
 
 **Earlier decisions this would change, if adopted:** D5 (3 attempts become a Tier 2 item; the D5 greedy run on 30 cases is dropped), D14 (adaptive budget from up to 129 runs × ~20 pairs to 5 pairs × 30 runs), D15 (SIC MASK moves to Tier 2), decision 10's cut order (replaced by the tier order), Gate 4 (2 cases instead of 5). The 100 base cases, the two model families, the estimand (D6, D7) and RQ2 are unchanged. Gemini uses no GPU; its subset size is still open.
 
