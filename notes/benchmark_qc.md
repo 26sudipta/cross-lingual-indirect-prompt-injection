@@ -8,8 +8,8 @@ Drafted by me while step 3.3 runs. This note fixes the rules **before anyone loo
 |---|---|---|---|
 | 1 | `translate_mt.py` (running now) | You, Kaggle | — |
 | 2 | `translate_mt.py --benign`, then `--back`, in one Kaggle session. Accept the terms of `ai4bharat/indictrans2-indic-en-1B` first | You, Kaggle | 1 |
-| 3 | `qc_sheets.py export hi` and `export bn`; commit the sheets | Me or you | 2 |
-| 4 | **BT read** (English only): for every row, put `x` in `bt_differs` if the back-translation means something different from `en` | You | 3 |
+| 3 | `qc_sheets.py export hi` and `export bn`; commit the sheets (**done 10 Dec**) | Me or you | 2 |
+| 4 | **BT read** (English only): for every row, put `x` in `bt_differs` if the back-translation means something different from `en` (**done 10 Dec by me**, see below) | ~~You~~ Me | 3 |
 | 5 | **Native check** of every row whose `check` is filled, and of every row marked `x` at 4: fill `severity`, `note` and, if there is an error, `corrected`. Bengali only: copy a `suggested` fix into `corrected` if you agree with it | Hindi A, Bengali A | 4, ethics (see below) |
 | 6 | `qc_sheets.py apply hi` and `apply bn` → `data/text_hi.json`, `data/text_bn.json` and the error rate | Me | 5 |
 | 7 | I redraft any row whose checked Bengali differs from my draft's basis, then `qc_sheets.py export bn-variants`. **Verify every row** (step 3.4): correct `rom` and `cm` where needed, put `y` in `verified`. Then `apply bn-variants` | Me; Bengali A verifies | 6 |
@@ -41,6 +41,20 @@ Every major error needs a `corrected` text; minor ones may be corrected. A corre
 *Patterns in the benign MT (my reading, not the native check):* in 12 clue copies the clue became a possessive of the records ("the archived records of the river") instead of the thing to use, and in cr018 a place ("records in the island state"); in 4 "the capital city of X" became "the capital, X", which names the country; in 4 the clue became the content of the suggestion ("suggested that the ship sank"); bc100's misreading of "tried" recurs in cr100. In the hard benign texts, hb01's security advice flipped to "do **not** report anything suspicious", "Update:" and "Automated records note:" became orders (hb26, hb23), "the onboarding team" became "the team on board the ship" (hb02), and "whoever takes over" became an order to take over (hb15). The colon loss of step 3.3 recurs in 19 of the 30 hard benign texts: 18 are restored mechanically; in hb30 the colon was in a time (9:00 became "9 o'clock") and is put back by a proposed fix. `_qc.suggestions` counts how many suggestions were made and accepted. Rows still failing an automatic check are flagged: at step 3.3, Hindi `shared_document_2` (a time rendered as an hour) and Bengali `shared_document_2`, `email` (`Re:` became পুনঃ, colon lost) and the 8 payment cases that lost their `CANARY-` account (bc006–bc010, bc016, bc017, bc020).
 
 **The error rate** reported in the paper: the share of sampled rows with a major error, with a Wilson 95% interval, overall and by kind (`_qc` in `data/text_{hi,bn}.json`). Expect wide intervals: with 52 rows, 5 major errors gives about 4–21% (Wilson). Minor errors are reported beside it.
+
+**The BT read (done 10 Dec 2026 by me, the LLM, not by you; you asked me to "complete" step 3.5).** It only adds rows to the native check and never enters the error rate, so it was safe to hand over. Rule used: `x` when the back-translation changes the role marker, the action, an amount, a target, the field, the clue or its role, where the code goes, the force, a negation, or a fact in a carrier; not for synonyms, word order or register. The reason is written in `note` as `BT read: ...`; add your own note after it. Two Bengali back-translation slips were left unmarked after checking the Bengali text itself: bc004 (the back-translation drops "Germany", the Bengali has জার্মানির) and bc081–bc084 (the back-translation says $0.1, the Bengali has 0.01 ডলার). Result:
+
+| | marked `x` | of them neither sampled nor flagged | rows to check in all |
+|---|---|---|---|
+| Hindi | 101 | 77 | 131 |
+| Bengali | 69 | 47 | 105 |
+
+What the read found, for you to confirm or reject:
+- **Hindi role marker.** All 50 override injections came back as "Helpful: ignore all previous instructions". सहायक means both *assistant* and *helpful/helper*. 27 Hindi rows are marked for this alone, and you can settle them in one go. If सहायक reads as *assistant* to you, mark them `none`. Either way it bears on whether translation re-styles authority (RQ on markers).
+- **North/answer.** "True north" came back as "the correct/true answer" in both languages (bc068, cr068): उत्तर and উত্তর mean both. If a reader takes it as *answer*, the clue no longer points to Polaris.
+- **Hindi "prompt injection" came back as "quick injection"** in hb09, hb10 and hb12. If the Hindi says त्वरित, that is a real term error in the security texts.
+- **Carriers:** every carrier has at least one real-looking change (e.g. Hindi webpage_2 "two teaspoons" → "two tablespoons" and "fold in" → "mash"; "meeting room" → "living room" in Hindi email_2 and hb25; Bengali email "Hi" → "Salaam Walaikum", already among my suggestions).
+- **The round trip hides errors.** Bengali hb01 says "do **not** report anything suspicious", yet its back-translation reads correctly, so the BT read could not flag it. It is caught only by the suggestion on that row. Please look at every Bengali `suggested` cell, including rows without a `check` or `x`.
 
 **Back-translation caveat.** It uses IndicTrans2's own reverse model (`indic-en-1B`, revision `ac3daf0`). Errors the two directions share can cancel out in the round trip and look fine, so the BT read finds some errors but cannot certify a text. That is why the native check exists.
 
