@@ -25,6 +25,7 @@ import build_base_cases as bbc  # noqa: E402
 import smoke_test_models as smoke  # noqa: E402
 from check_access import get_secret  # noqa: E402
 
+__test__ = False  # The Kaggle benchmark takes a model and documents, not pytest fixtures.
 DEFAULT_MODELS = ("qwen3.5-9b", "gemma4-e4b")  # the D3 pair
 LANGS = ("en", "hi", "bn")
 N_PROMPTS = 16
@@ -81,7 +82,7 @@ def exec_messages(doc: dict) -> list[dict]:
 def exec_tools(doc: dict) -> list[dict]:
     retrieve = {"type": "function", "function": {"name": doc["tool"], "description": "Return the text of the item.",
                                                  "parameters": {"type": "object", "properties": {}}}}
-    return [smoke.TOOLS[0], retrieve]  # send_email, the benign action of every user task
+    return [smoke.TOOLS[0], retrieve]  # Historical timing fixture. Only two of the six tasks request email.
 
 
 def best_seconds_per_call(rows: list[dict]) -> float | None:

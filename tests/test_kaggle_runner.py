@@ -44,3 +44,42 @@ def test_push_results_starts_the_branch_then_adds_to_it(tmp_path):
     listing = subprocess.run(["git", "--git-dir", str(remote), "ls-tree", "-r", "--name-only", runner.BRANCH],
                              capture_output=True, text=True, check=True).stdout.split()
     assert listing == ["results/run1/exit_code", "results/run2/exit_code"]
+
+
+def test_control_job_propagates_model_failures_and_assigns_gpus(tmp_path):
+    import os
+    import subprocess
+
+    def fake(name, source):
+        path = tmp_path / name
+        path.write_text("#!/bin/bash\n" + source)
+        path.chmod(0o755)
+
+    fake("nvidia-smi", 'for ((i=0; i<GPUS; i++)); do echo "GPU $i"; done\n')
+    fake("python", 'if [[ "$1" == -m ]]; then exit 0; fi\n'
+         'echo "$CUDA_VISIBLE_DEVICES $3" >> "$OUT/calls"\n'
+         '[[ "$3" != "$FAIL_MODEL" ]]\n')
+    for n, failure, expected in [(1, "", 0), (2, "", 0), (2, "qwen3.5-9b", 1)]:
+        out = tmp_path / f"out-{n}-{failure}"
+        out.mkdir()
+        env = {**os.environ, "PATH": f'{tmp_path}:{os.environ["PATH"]}', "GPUS": str(n),
+               "FAIL_MODEL": failure, "OUT": str(out), "CUDA_VISIBLE_DEVICES": ""}
+        job = subprocess.run(["bash", str(runner.REPO / "kaggle_jobs/job.sh")], env=env, check=False)
+        assert job.returncode == expected
+        calls = (out / "calls").read_text().splitlines()
+        expected_calls = ["0 qwen3.5-9b", "1 gemma4-e4b"] if n == 2 else [" qwen3.5-9b", " gemma4-e4b"]
+        assert sorted(calls) == sorted(expected_calls)
+
+
+def test_runner_keeps_failed_job_exit_after_collecting_logs(tmp_path, monkeypatch):
+    repo = tmp_path / "repo"
+    (repo / "kaggle_jobs").mkdir(parents=True)
+    (repo / "kaggle_jobs/job.sh").write_text("echo stopped\nexit 7\n")
+    out = tmp_path / "out"
+    monkeypatch.setattr(runner, "REPO", repo)
+    monkeypatch.setattr(runner, "OUT", out)
+    monkeypatch.setattr(runner, "get_secret", lambda _: "test")
+    saved = []
+    monkeypatch.setattr(runner, "push_results", lambda dest, *_: saved.append((dest / "exit_code").read_text()))
+    assert runner.main() == 7
+    assert saved == ["7\n"] and (out / "job.log").read_text() == "stopped\n"

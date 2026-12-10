@@ -77,7 +77,7 @@ def push_results(out: Path, name: str, token: str, url: str = f"https://github.c
         git("push", "-q", "origin", f"HEAD:{BRANCH}", cwd=work, token=token)
 
 
-def main() -> None:
+def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO,
                             capture_output=True, text=True).stdout.strip()
@@ -91,7 +91,8 @@ def main() -> None:
         sys.exit("GITHUB_TOKEN is not attached (Add-ons -> Secrets): the results are only in /kaggle/working/out")
     push_results(OUT, name, token)
     print(f"\nPushed results/{name} to the {BRANCH} branch on GitHub. Job exit code: {job.returncode}")
+    return job.returncode
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

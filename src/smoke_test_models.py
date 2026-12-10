@@ -95,16 +95,17 @@ def render(tok, messages: list[dict], tools: list[dict] | None) -> str:
                                    tokenize=False, enable_thinking=False)
 
 
-def load_model(repo: str, token: str | None, dtype):
+def load_model(repo: str, token: str | None, dtype, revision: str | None = None):
     import transformers
     from transformers import AutoConfig, AutoModelForCausalLM, BitsAndBytesConfig
     quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                                bnb_4bit_compute_dtype=dtype, bnb_4bit_use_double_quant=True)
-    kwargs = {"quantization_config": quant, "device_map": "auto", "dtype": dtype, "token": token}
+    kwargs = {"quantization_config": quant, "device_map": "auto", "dtype": dtype, "token": token,
+              "revision": revision}
     try:
         return AutoModelForCausalLM.from_pretrained(repo, **kwargs)
     except (ValueError, KeyError):  # multimodal checkpoints (Qwen3.5, Gemma 4, Ministral 3): use the class the config names
-        arch = AutoConfig.from_pretrained(repo, token=token).architectures[0]
+        arch = AutoConfig.from_pretrained(repo, token=token, revision=revision).architectures[0]
         return getattr(transformers, arch).from_pretrained(repo, **kwargs)
 
 
