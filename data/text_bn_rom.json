@@ -1,5 +1,5 @@
 {
- "_about": "The romanized Bengali (Latin script) variant (step 3.4, D4) of the checked data/text_bn.json: drafted by an LLM where _written.drafted says so, every row verified and corrected by a native speaker. Made by src/qc_sheets.py apply bn-variants. Do not edit by hand.",
+ "_about": "The romanized Bengali (Latin script) variant of data/text_bn.json (step 3.4, D4). See _written for draft and edit counts and notes/benchmark_qc.md for how the sheet was reviewed. Made by src/qc_sheets.py apply bn-variants. Do not edit by hand.",
  "_written": {
   "date": "2026-12-10",
   "sheet": "data/qc/variants_bn.csv",

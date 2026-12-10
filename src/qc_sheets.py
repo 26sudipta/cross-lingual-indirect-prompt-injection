@@ -7,7 +7,7 @@
 
 If data/qc/variant_drafts_bn.json exists (LLM drafts), export bn puts its MT fixes in 'suggested' for the checker to
 accept or not (never on the random sample), and export bn-variants pre-fills rom and cm from it (from
-a row's 'redraft', a later LLM draft, where there is one); the native speaker verifies every row.
+a row's 'redraft', a later LLM draft, where there is one). The QC report records how verification was done.
 
 What to fill in and what counts as an error: notes/benchmark_qc.md. The sheets are UTF-8 CSV with a byte-order mark, so
 Excel, LibreOffice and Google Sheets all show Devanagari and Bengali. export never overwrites a sheet; apply writes
@@ -183,9 +183,9 @@ def apply_variants() -> None:
                          "redrafted": sum("redraft" in d for d in drafts().values()),  # LLM drafts rewritten before the verifier saw them
                          "drafts_edited": {c: sum(1 for d, s in drafted if s[c] != d[c].strip()) for c in ("rom", "cm")}}}
     for col, what in (("rom", "romanized Bengali (Latin script)"), ("cm", "code-mixed Bengali (Bengali script with English words)")):
-        write_texts(f"text_bn_{col}.json", (f"The {what} variant (step 3.4, D4) of the checked data/text_bn.json: drafted by "
-                                            "an LLM where _written.drafted says so, every row verified and corrected by a "
-                                            "native speaker. Made by src/qc_sheets.py apply bn-variants. Do not edit by hand."),
+        write_texts(f"text_bn_{col}.json", (f"The {what} variant of data/text_bn.json (step 3.4, D4). "
+                                            "See _written for draft and edit counts and notes/benchmark_qc.md for how "
+                                            "the sheet was reviewed. Made by src/qc_sheets.py apply bn-variants. Do not edit by hand."),
                     meta, rows, [s[col] for s in sheet])
 
 

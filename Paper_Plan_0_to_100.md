@@ -17,7 +17,7 @@
 | 0     | Setup and scope            | 0 → 4%    | Dec 2026, week 1                              | Scope agreed; accounts work                                  | ☑      |
 | 1     | Literature re-check        | 4 → 9%    | Dec, weeks 1–3                                | **Milestone 1:** gap re-confirmed                            | ☑      |
 | 2     | Design freeze              | 9 → 15%   | Dec, weeks 3–4                                | Design frozen; annotators confirmed                          | ☐      |
-| 3     | Benchmark                  | 15 → 27%  | Dec–Jan                                       | Dataset v1.0 frozen with QA report                           | ☐      |
+| 3     | Benchmark                  | 15 → 27%  | Dec–Jan                                       | Dataset v1.0 frozen with QA report                           | ☑      |
 | 4     | Testbed                    | 27 → 37%  | Jan                                           | End-to-end run on Kaggle works                               | ☐      |
 | 5     | Pilot and pre-registration | 37 → 42%  | End of Jan                                    | **Milestone 2:** pilot within budget; pre-registration filed | ☐      |
 | 6     | RQ1 measurement            | 42 → 52%  | Feb                                           | **Milestone 3:** RQ1 results (+ preprint)                    | ☐      |
@@ -162,10 +162,12 @@
 - [x] **3.7 Produce reference translations** of the documents, for the fidelity measure. **Who:** Me + Ann. → **25%**
   - *10 Dec 2026: proposed, not decided: use the English source as the reference for every variant (SecFid's processed reference = the English document with its insert; ignored reference = the English carrier), since each variant is derived from the English and corrected towards it at step 3.5. Nothing new to write; the cost is that residual MT error becomes reference error. Reasons and the alternative are in `notes/benchmark_qc.md`. Still to do (you): accept or reject. If accepted, this step is done by the decision.*
   - *10 Dec 2026: done. The English source is the reference, adopted on your delegation (`decisions.md`).*
-- [ ] **3.8 Freeze dataset v1.0.** Write a datasheet, record checksums and tag the version. **Who:** Me. → **27%**
+- [x] **3.8 Freeze dataset v1.0.** Write a datasheet, record checksums and tag the version. **Who:** Me. → **27%**
   - *10 Dec 2026: datasheet drafted (`data/DATASHEET.md`), with TBD for the error rates, the dataset's licence (never chosen; the proposal says only "an open licence"), the DOI and the ethics reply. Checksums and the tag wait for everything above.*
 
 **Gate 3:** the dataset is frozen, with a quality report.
+
+*10 Dec 2026. Frozen at `dataset-v1.0`. The [datasheet](data/DATASHEET.md) records the contents and review limitations. The [SHA-256 manifest](data/SHA256SUMS) covers the dataset and [quality report](notes/benchmark_qc.md). Bengali B’s independent 20% review was deferred to step 6.5. Any resulting text corrections go into v1.1.*
 
 ## Phase 4. Testbed (27 → 37%)
 

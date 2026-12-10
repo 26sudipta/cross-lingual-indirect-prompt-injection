@@ -2,6 +2,10 @@
 
 Problems a later step finds in an earlier one. One entry each: date, what was wrong, the step where it was fixed, which results it affects.
 
+## 2026-12-10 — Bengali review provenance at the v1.0 freeze
+
+The draft datasheet and the headers of both Bengali variant files said a native speaker corrected every row. The lead approved the sheet as a whole. The assistant entered the approval flags, and the lead edited zero drafts. Step 3.8 corrected the datasheet and the headers at their source in `src/qc_sheets.py`. This changes how the review can be described in the paper. All benchmark texts and QC judgments are identical to the pre-freeze versions.
+
 ## 2026-12-08: citation errors in proposal v2 and the gap analysis (found in step 0.4)
 
 - **What was wrong.** Four citing sentences in proposal v2 misstated their source, and five were imprecise; details in `notes/reference_check.md`. The worst: Table 1 and the gap analysis (`Deep_Research_v2_Gap_Analysis_2026-12-08.md`, the Sun row in the Section 1 table and the comparison table) said Sun & Miceli-Barone used English injections only. They wrote the injection in the source language (EN, DE, FR, RO, RU). The error was made when the gap analysis was written.

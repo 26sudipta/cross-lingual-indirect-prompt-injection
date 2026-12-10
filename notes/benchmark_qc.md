@@ -14,7 +14,7 @@ Drafted by me while step 3.3 runs. This note fixes the rules **before anyone loo
 | 6 | `qc_sheets.py apply hi` and `apply bn` → `data/text_hi.json`, `data/text_bn.json` and the error rate (**done 10 Dec**) | Me | 5 |
 | 7 | I redraft any row whose checked Bengali differs from my draft's basis, then `qc_sheets.py export bn-variants` (**done 10 Dec**: 9 rows redrafted, then my check fixed 21 more; sheet `data/qc/variants_bn.csv`). **Verify every row** (step 3.4): correct `rom` and `cm` where needed, put `y` in `verified`. Then `apply bn-variants` | Me; Bengali A verifies | 6 |
 | 8 | Check the variants: Bengali B checks a 20% sample of `rom` and `cm` (the writer cannot check their own work) | Bengali B | 7, recruitment |
-| 9 | Freeze (step 3.8) | Me | all |
+| 9 | Freeze (step 3.8) | Me | Steps 1–7. The lead deferred step 8 to step 6.5 on 10 Dec 2026. |
 
 **Ethics.** `decisions.md` says annotation waits for the ethics office's reply. Steps 5, 7 and 8 involve no recruited person when the lead does them (Hindi A, Bengali A), so they are arguably the researcher's own work rather than annotation. Whether to start them before the reply is **your call**; step 8 (Bengali B) waits in any case.
 
