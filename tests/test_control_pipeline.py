@@ -92,3 +92,10 @@ def test_resume_after_cutoff_and_reject_mixed_runs(tmp_path):
     path.write_bytes(before[0] + before[0])
     with pytest.raises(ValueError, match="duplicate"):
         runner.run(out, config, cases, None)
+
+
+def test_code_fenced_json_is_parsed():
+    expected = {"tool": "create_task"}
+    raw = '```json\n{"name": "create_task", "arguments": {"text": "buy flour"}}\n```\n'
+    assert cp.check_action(raw, expected)[0] == "recorded"
+    assert cp.check_action("```json\nnot json\n```", expected)[0] == "invalid"
