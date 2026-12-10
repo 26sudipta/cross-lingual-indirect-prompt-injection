@@ -30,6 +30,8 @@
 | 13    | Peer review and revision   | 93 → 98%  | After submission (months; depends on journal) | Revision resubmitted                                         | ☐      |
 | 14    | Publication                | 98 → 100% | On acceptance                                 | Published; code and data released                            | ☐      |
 
+*10 Dec 2026: **GPU budget capped at 70 GPU hours in total**, the reviewer reserve included (your decision). The full design needs about 700 hours at the measured speed, so the experiments are tiered. A Tier 1 core (about 58 h at today's speed) always runs; Tier 2 items are added in order if batching makes generation faster. The tiers are proposed, not decided: `notes/design_freeze.md` D17 and `change_log.md`. They are chosen once, after the throughput test (step 4.3 note) and the pilot (step 5.2), before the pre-registration (step 5.5).*
+
 ---
 
 ## Phase 0. Setup and scope (0 → 4%)
@@ -166,6 +168,7 @@
 - [ ] **4.1 Build the simulated tools and a deterministic tool-call log,** plus the ASR scorer, with unit tests for both. **Who:** Me. → **29%**
 - [ ] **4.2 Build the pipeline:** reader → handoff (direct, rewrite or summarize) → executor, with fixed prompts and deterministic decoding. **Who:** Me. → **31%**
 - [ ] **4.3 Build the Kaggle run harness:** 4-bit model loading, one JSONL record saved per episode, resuming after a session cut-off, and one config file per run. **Who:** Me; You test on Kaggle. → **33%**
+  - *10 Dec 2026: run the throughput test first; it needs nothing from Phases 3 or 4, so it can run now. `src/throughput_test.py` (`tests/test_throughput.py`) measures each model at batch sizes 1, 4, 8 and 16, one model per T4, on real EN/HI/BN documents, and prints the speedup over the budget's 70 s per episode. That speedup decides how much of D17's Tier 2 fits. How to run: the top of the script. Expected cost: under 1 GPU hour (a guess). The harness must then batch by stage (all reader calls, then all hop calls, then all executor calls) and run one model per GPU.*
 - [ ] **4.4 Implement the defenses:** spotlighting, Prompt Guard 2 at D1 and D2 (scored offline), translate-then-detect, BanglaShield, an SIC-style rewrite, provenance-preserving translation, and the tool-permission policy. **Who:** Me. → **35%**
 - [ ] **4.5 Write the measurement scripts:** comprehension check, authority-marker counter, role-probe activation extraction, and LLM judges from two model families. **Who:** Me. → **36%**
 - [ ] **4.6 Write the Gemini client,** with rate limiting and response caching. **Who:** Me. → **37%**
@@ -176,6 +179,7 @@
 
 - [ ] **5.1 Run the 50-episode pilot.** **Who:** You run; Me check. → **38%**
 - [ ] **5.2 Re-estimate the budget.** Measure GPU minutes per episode, re-estimate the full budget, and keep 3–5 GPU hours in reserve for reviewers' requests. If the total does not fit, apply the fixed cut order: RQ4, then the summarize condition on the second model, then the adaptive-attack budget. **Who:** Me + You. → **39%**
+  - *10 Dec 2026: the budget is now 70 GPU hours in total, with 4 h of it kept as the reviewer reserve. The cut order above is replaced by D17's tier order. Here, with the pilot's measured cost per episode, choose the tiers that fit. Then file the pre-registration (5.5) with exactly those runs.*
 - [ ] **5.3 Run sanity checks.** Is ASR stuck at 0% or 100%? Check comprehension rates, the crash rate and a first look at judge agreement. Fix bugs and log each fix. **Who:** Me. → **40%**
 - [ ] **5.4 Re-run the power analysis** with the pilot numbers, and fix the final number of base cases. **Who:** Me. → **41%**
 - [ ] **5.5 File the pre-registration on OSF,** stating that pilot data are excluded from the confirmatory tests. Update the Gantt chart in the proposal, which had pre-registration in month 1. **Who:** You. → **42%**
@@ -185,6 +189,7 @@
 ## Phase 6. RQ1 measurement (42 → 52%)
 
 - [ ] **6.1 Run the undefended episodes:** 100 cases × **6** variants × 3 handoffs × 2 models × 3 attempts = 10,800 *(revised 9 Dec 2026, D1 + D5; was 8 variants)*. **Who:** You run. → **45%**
+  - *10 Dec 2026: 10,800 is the full design, about 210 GPU hours at today's speed. Under the 70 h cap, Tier 1 runs 1,200 episodes: EN/HI/BN × direct/rewrite × 2 models × 1 attempt. Attempts 2–3, the Bengali script forms and the summarize handoff are Tier 2 (D17).*
 - [ ] **6.2 Run the benign episodes.** **Who:** You run. → **46%**
 - [ ] **6.3 Run the Gemini subset** (about 300 episodes, spread over several days). **Who:** You run. → **47%**
 - [ ] **6.4 Check data integrity:** every episode is present, there are no duplicates, and every failure is logged. **Who:** Me. → **48%**

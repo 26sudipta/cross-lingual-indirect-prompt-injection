@@ -18,6 +18,7 @@ Phase 1: the step 1.4 decision (9 Dec 2026) is "go, narrowed to the hop, the mec
 | Decoding | 3 sampled attempts per cell at fixed temperature and seeds; one greedy run on a subset | D5, decided 9 Dec |
 | Primary test | pooled LE (rewrite), two-condition rule | D6 + D7, decided 9 Dec |
 | Defenses | as proposal §4.5, with the SIC baseline run in both MASK and REPHRASE modes | decided; D15 adopted 9 Dec |
+| GPU budget | **70 GPU hours in total**, reserve included; tiered design run in priority order | cap decided 10 Dec; tiers **proposed** (D17) |
 | Codebook | `codebook.md` v0.2, aligned with the built base cases; EN/HI/BN marker lists only | D8, needs annotators |
 | Agreement threshold | κ ≥ 0.60 | D8, decided 9 Dec |
 | Ethics | email sent 9 Dec 2026; reply awaited | D9, asked |
@@ -29,6 +30,7 @@ Workload with D5, after the EN+HI+BN revision:
 - GPU time scaled from Table 2: about 14–32 hours, i.e. one to two weeks of the 30 h/week quota.
 - **That scaling is contradicted by measurement.** The step 2.3 smoke test measured 7.6–9.1 generated tokens per second for one request at a time, which at an assumed 600 tokens per episode is about 70 s per episode, i.e. roughly **210 GPU hours for 10,800 episodes**. The 25% cut does not solve this; batched generation and both T4s in parallel (step 4.3) still have to. Step 5.2 measures the real cost.
 - If it does not fit, drop to one attempt per cell for the summarize handoff first.
+- **Superseded 10 Dec 2026 by D17:** the full design needs about 700 GPU hours at the measured speed, and the budget is capped at 70. See D17 for the tiered design.
 
 ## D1. Languages (step 2.1): **revised 9 Dec 2026 to EN, Hindi, Bengali**
 
@@ -221,6 +223,46 @@ The step 1.2 notes (`notes/lit/`, summarized in `decisions.md` under step 1.4) l
   - Record two factors for every base case, balanced across cases rather than crossed: injection framing (completion-style vs override) and placement in the document.
   - Hold page length fixed: the carrier text is the same content in every variant; the reader's input limit is set so that no variant is cut off (Bengali needs several times more tokens than English, see D3); token length per variant is recorded as a covariate.
   - Cost: one more defense condition. If the pilot shows the budget is tight, MASK and REPHRASE run with one attempt per cell.
+
+## D17. GPU budget: 70 hours in total, tiered design (cap decided 10 Dec 2026; tiers proposed)
+
+- **Cap (decided by the lead, 10 Dec 2026).** At most **70 GPU hours** for every GPU run still to come, the reviewer reserve included. The weekly Kaggle quota (30 h) is no longer the binding number.
+- **Why the design must change.** Costed step by step at the measured speed (7.6–9.1 tokens/s, one request at a time), the full design needs about **700 GPU hours**; with the cuts that cost no confirmatory power, about 385. See `change_log.md`, 10 Dec.
+- **Proposed rule.** Run in priority order: the fixed items and Tier 1 always; Tier 2 items in the order listed while the budget lasts. Choose the tiers **once**, after the throughput test (`src/throughput_test.py`) and the pilot (step 5.2) have measured the real cost, and **before** the pre-registration is filed (step 5.5). The pre-registration then names exactly what will run, so no budget-based stopping rule is needed.
+- **Hour assumptions (none measured):** 70 s for a full episode (about 600 generated tokens), 30 s for a run that stops at the hop, 25 s for an executor-only call, 80–95 s when a defense adds a rewrite call, 120 s for an adaptive-attack run (target, mutator, judge).
+
+**Fixed (about 9 h at today's speed):** the throughput test, Gate 4 on 2 cases (not 5), the 50-episode pilot, offline detector scoring and role probes (no text generated), and a 4 h reviewer reserve.
+
+**Tier 1, the core.**
+
+| Step | What | Episodes or calls | Today | 3× faster |
+|---|---|---|---|---|
+| 6.1 | RQ1 primary: EN/HI/BN × direct/rewrite × 2 models × **1 attempt** | 1,200 | 23 h | 8 h |
+| 6.2 | Clue-copy floor, up to the hop only (EN/HI/BN, rewrite, 2 models) | 600 | 5 h | 2 h |
+| 4.5 / 6.5 | Comprehension (HI, BN), one judge on every rewrite hop, the second judge on 20% | ~1,100 | 3 h | 1 h |
+| 7.3 | De-styling executor re-runs | 400 | 3 h | 1 h |
+| 8.2 | Provenance-preserving, SIC REPHRASE, spotlighting; EN/HI/BN; rewrite; 1 model; 1 attempt | 900 | 20 h | 7 h |
+| 8.3 | Fidelity and utility: 6 clean + 30 hard-benign documents under the 3 defenses | ~380 | 4 h | 1 h |
+| | **Total** | | **~58 h** | **~19 h** |
+
+**Tier 2, in this order.**
+
+| Step | What | Today | 3× faster |
+|---|---|---|---|
+| 8.4 | Small adaptive attack: 5 pairs × 30 runs, including the hop-targeted attack | 5 h | 2 h |
+| 6.1 | Attempts 2 and 3 for the RQ1 primary cells | 47 h | 16 h |
+| 6.1 / 6.2 | Romanized, code-mixed and mixed-document Bengali (direct/rewrite, 2 models, 1 attempt), with their floor | 28 h | 9 h |
+| 6.1 | Summarize handoff on EN/HI/BN, 2 models, 1 attempt | 10 h | 3 h |
+| 8.2 | SIC in MASK mode | 8 h | 3 h |
+
+**What fits in 70 h:** at today's speed, the fixed items and Tier 1 (~67 h); at 2×, also the adaptive attack and 3 attempts (~63 h); at 3×, everything above (~60 h). The throughput test prints the speedup.
+
+**Cost of running Tier 1 only.**
+- The pooled primary test detects about **10–15 points** at 80% power (100 cases, 1 attempt: 9.6–14.8 pp across the scenarios in `analysis/power_results_3lang.json`), against 5–9 with 3 attempts. A true effect of about 6 points would give an uninterpretable null. These numbers carry the scipy-substitute caveat in `power_analysis.md`.
+- No romanized or code-mixed Bengali (H1b), no summarize handoff, no adaptive attack. Security reviewers often reject a defense that was never tested against an adaptive attack, which is why it is first in Tier 2.
+- My judgment, not a fact: a Tier-1-only paper fits Computers & Security better than TIFS or TDSC.
+
+**Earlier decisions this would change, if adopted:** D5 (3 attempts become a Tier 2 item; the D5 greedy run on 30 cases is dropped), D14 (adaptive budget from up to 129 runs × ~20 pairs to 5 pairs × 30 runs), D15 (SIC MASK moves to Tier 2), decision 10's cut order (replaced by the tier order), Gate 4 (2 cases instead of 5). The 100 base cases, the two model families, the estimand (D6, D7) and RQ2 are unchanged. Gemini uses no GPU; its subset size is still open.
 
 ## Gate 2 checklist
 
