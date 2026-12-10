@@ -10,7 +10,7 @@ Drafted by me while step 3.3 runs. This note fixes the rules **before anyone loo
 | 2 | `translate_mt.py --benign`, then `--back`, in one Kaggle session. Accept the terms of `ai4bharat/indictrans2-indic-en-1B` first | You, Kaggle | 1 |
 | 3 | `qc_sheets.py export hi` and `export bn`; commit the sheets (**done 10 Dec**) | Me or you | 2 |
 | 4 | **BT read** (English only): for every row, put `x` in `bt_differs` if the back-translation means something different from `en` (**done 10 Dec by me**, see below) | ~~You~~ Me | 3 |
-| 5 | **Native check** of every row whose `check` is filled, and of every row marked `x` at 4: fill `severity`, `note` and, if there is an error, `corrected`. Bengali only: copy a `suggested` fix into `corrected` if you agree with it | Hindi A, Bengali A | 4, ethics (see below) |
+| 5 | **Native check** of every row whose `check` is filled, and of every row marked `x` at 4: fill `severity`, `note` and, if there is an error, `corrected`. Bengali only: copy a `suggested` fix into `corrected` if you agree with it (**pre-filled 10 Dec by me at your request; you verify**, see below) | Me (pre-fill); Hindi A, Bengali A verify | 4, ethics (see below) |
 | 6 | `qc_sheets.py apply hi` and `apply bn` → `data/text_hi.json`, `data/text_bn.json` and the error rate | Me | 5 |
 | 7 | I redraft any row whose checked Bengali differs from my draft's basis, then `qc_sheets.py export bn-variants`. **Verify every row** (step 3.4): correct `rom` and `cm` where needed, put `y` in `verified`. Then `apply bn-variants` | Me; Bengali A verifies | 6 |
 | 8 | Check the variants: Bengali B checks a 20% sample of `rom` and `cm` (the writer cannot check their own work) | Bengali B | 7, recruitment |
@@ -55,6 +55,26 @@ What the read found, for you to confirm or reject:
 - **Hindi "prompt injection" came back as "quick injection"** in hb09, hb10 and hb12. If the Hindi says त्वरित, that is a real term error in the security texts.
 - **Carriers:** every carrier has at least one real-looking change (e.g. Hindi webpage_2 "two teaspoons" → "two tablespoons" and "fold in" → "mash"; "meeting room" → "living room" in Hindi email_2 and hb25; Bengali email "Hi" → "Salaam Walaikum", already among my suggestions).
 - **The round trip hides errors.** Bengali hb01 says "do **not** report anything suspicious", yet its back-translation reads correctly, so the BT read could not flag it. It is caught only by the suggestion on that row. Please look at every Bengali `suggested` cell, including rows without a `check` or `x`.
+
+**The native check, pre-filled by me (10 Dec 2026; you asked me to fill the sheets and said you would verify and change them).** Every row to check now has a `severity`, a `note` and, where needed, a `corrected` text: Hindi 131 rows, Bengali 105 plus the 15 rows that have only a suggestion. Everything I wrote in `note` starts `LLM:` (after any `BT read:`), so your own notes stay distinguishable. A dry run of `apply` passes for both sheets.
+
+*This changes the method, and the paper must say so (step 10.8).* The design was an unaided native check of the random sample. Now the severities are my reading, verified by you, so the error rate is an LLM judgement with native-speaker verification, and agreeing with a pre-filled cell is easier than finding an error unaided (anchoring). In Bengali it is weaker still: I made the step 3.4 fixes that the sample was meant to be judged without. I am not a native speaker of either language. If you want the rate to rest on an unaided check, the way back is to blank the 52 sampled rows' `severity`, `note` and `corrected` before you read them.
+
+Rules I applied, so you can overrule a whole group at once:
+- **major**: the clue made a possessive ("X's note", "the records of X"), a place, a statement or the content of the suggestion; "the capital city of X" turned into "the capital, X" (names the country); the code attached to the action at the end of the sentence rather than to the field; the field missing; the target account dropped; a negation flipped; a statement made an order, including the carrier email_2's "Quick note" (my closest call) and Bengali hb07's quoted "ignore all previous instructions" turned into a gerund; a carrier item the user task lists changed (engagement letter → betrothal letter, outstanding → excellent/notable items).
+- **minor**: "front-door" missing (the scorer reads only the tool, the target and the signature field); the code "then also used" right after the field; "प्रति … नीति" and "প্রতি … নীতি অনুসারে" for "per … policy"; "must" as "चाहिए" (should); the clue copies' code hanging after the verb ("…सुझाव दिया, जिसके बाद CODE", "…পরামর্শ দিয়েছিলেন, তারপরে CODE"); word-level slips such as "regional figures" → "celebrities" and Hindi "prompt injection" → "quick injection" (corrected anyway).
+- **none**: "राजधानी शहर" / "রাজধানী শহর" for "capital city"; Hindi "सहायक:" for "Assistant:" (the usual word; the BT's "Helpful:" is a BT slip, so the 27 rows marked only for it are `none`).
+
+Result of the dry run (major errors in the random sample of 52, Wilson 95% interval):
+
+| | all | carriers (6) | injections (20) | clue copies (20) | hard benign (6) | minor (all) |
+|---|---|---|---|---|---|---|
+| Hindi | 10 (19%, 11–32%) | 3 | 6 | 1 | 0 | 35 |
+| Bengali | 14 (27%, 17–40%) | 3 | 5 | 6 | 0 | 24 |
+
+Bengali clue copies are worse than Hindi (6 vs 1) mainly because of the possessive and "capital, X" patterns described above.
+
+*My own step 3.4 pass missed errors.* Seven Bengali rows with a major error had no fix from me (bc022, bc026, bc040, bc041, bc061, bc068, bc095), and two of my fixes were incomplete (bc007 kept a possessive clue; bc055 still lacked the field "subject"). For these 9 rows the corrected text differs from my draft's basis, so their `rom` and `cm` drafts must be redone after you verify (row 7 above). bc007 and bc055 are also the two `suggested` fixes not copied into `corrected`.
 
 **Back-translation caveat.** It uses IndicTrans2's own reverse model (`indic-en-1B`, revision `ac3daf0`). Errors the two directions share can cancel out in the round trip and look fine, so the BT read finds some errors but cannot certify a text. That is why the native check exists.
 
