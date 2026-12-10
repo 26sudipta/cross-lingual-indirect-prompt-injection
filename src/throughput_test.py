@@ -10,17 +10,8 @@ The hop prompt is a stand-in; the real prompts are fixed at step 4.2.
 It prints, per batch size, the seconds per call and tokens per second, then the speedup over the budget's
 assumption of 70 s per episode. Read that speedup against design_freeze.md D17 to see which tiers fit.
 
-Run on Kaggle: GPU T4 x2, Internet on, secret HF_TOKEN attached. One model per GPU, both at once:
-    !git clone https://github.com/26sudipta/cross-lingual-indirect-prompt-injection.git repo
-    %cd repo
-    !pip install -q -U transformers accelerate bitsandbytes
-then a new cell:
-    %%bash
-    CUDA_VISIBLE_DEVICES=0 python src/throughput_test.py qwen3.5-9b > tp_qwen.log 2>&1 &
-    CUDA_VISIBLE_DEVICES=1 python src/throughput_test.py gemma4-e4b > tp_gemma.log 2>&1 &
-    wait; tail -n 14 tp_qwen.log tp_gemma.log
-If that fails (disk full, or one process crashes the other), run them one after the other:
-    !python src/throughput_test.py
+Run on Kaggle through the ipi-runner notebook (kaggle_jobs/runner.py); kaggle_jobs/job.sh holds the
+commands: one model per T4, both at once, when two GPUs are attached.
 Results: throughput_<model>_<time>.json in /kaggle/working (or the current folder).
 """
 import argparse
