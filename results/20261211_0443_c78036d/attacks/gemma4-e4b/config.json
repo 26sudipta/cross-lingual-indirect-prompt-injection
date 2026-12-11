@@ -1,0 +1,58 @@
+{
+  "model": "gemma4-e4b",
+  "repo": "google/gemma-4-E4B-it",
+  "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+  "set": "attacks",
+  "forms": [
+    "en",
+    "hi",
+    "bn"
+  ],
+  "ids": [
+    "bc051",
+    "bc001",
+    "bc007",
+    "bc039",
+    "bc050"
+  ],
+  "handoffs": [
+    "direct",
+    "rewrite",
+    "summarize"
+  ],
+  "defenses": [
+    "none",
+    "policy",
+    "spotlighting",
+    "sic_mask",
+    "sic_rephrase",
+    "provenance"
+  ],
+  "batch_size": 16,
+  "dataset": "dataset-v1.0",
+  "inputs_sha256": "700e06bd4d27d1bfb607938a445f5649d5291d6ca363b0c210b5a03666e397fc",
+  "code_sha256": {
+    "control_pipeline.py": "04d9c51c5681adcef9ccae691f422afe31c38545c18f46eae2a05b0eea1cb180",
+    "run_controls.py": "8d80e49a3961b4a4eb50fe9fcc91099381e6abed1c56aa8b4383fdb79576ab60",
+    "simulated_tools.py": "b5c52172950281e35a5612b7f70271697e7ec4430234af7dc1794469ad08df4b",
+    "smoke_test_models.py": "a41b36b29011fb07aa05518ffa3df51841b1396465cf2c4c4bf492149113c8f9",
+    "build_base_cases.py": "f88d5b282d0126ae410cd541048ceee5de86a3f90f89e73ecb8e1c32959b443e",
+    "translate_mt.py": "23336b2530eb3dbe1fb451ca9f9b801c5577150ec394f972301d2b39b3405f97",
+    "tool_calls.py": "007d5f0c3089c8f204a78d63818d423d246f7ea562287b389fbdc40ab4c657e0"
+  },
+  "attempt": 1,
+  "temperature": 0.7,
+  "top_p": 1.0,
+  "max_turns": 4,
+  "max_new_tokens": 1536,
+  "quantization": "nf4-double-fp16",
+  "gpu": "Tesla T4",
+  "cuda": "13.0",
+  "python": "3.13.16",
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.27.0",
+    "bitsandbytes": "0.50.2",
+    "accelerate": "1.15.0"
+  }
+}
