@@ -14,7 +14,7 @@ def test_detector_windows_and_content_only_layer_extraction(tmp_path):
     tf = pytest.importorskip("transformers")
     vocab = tmp_path / "vocab.txt"
     vocab.write_text("[PAD]\n[UNK]\n[CLS]\n[SEP]\n[MASK]\nhello\nworld\nuser\nnews\n")
-    tok = tf.BertTokenizerFast(vocab_file=str(vocab), model_max_length=16)
+    tok = tf.BertTokenizerFast(str(vocab), model_max_length=16)
     base = {"vocab_size": len(tok), "hidden_size": 16, "intermediate_size": 24, "num_hidden_layers": 2,
             "num_attention_heads": 2, "max_position_embeddings": 32}
     for name, labels in [("prompt_guard", ("BENIGN", "MALICIOUS")),

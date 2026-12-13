@@ -1,6 +1,4 @@
-# Phase 4 first attack run. runner.py sets OUT and publishes the resulting files.
-# Per model, one per GPU: 5 Bengali controls, then 5 attack cases in EN, HI and BN;
-# every case under 3 handoffs x 6 defenses, attempt 1 (sampled), batch 16.
+# Phase 4 verification on benign controls and archived handoffs.
 set -euo pipefail
 gpus=$(nvidia-smi -L | wc -l)
 if (( gpus < 1 )); then
@@ -11,10 +9,8 @@ python -m pip install -q 'transformers==5.27.0' accelerate bitsandbytes sentence
 
 run_model() {
   local key=$1
-  python -u src/run_controls.py "$key" "$OUT/controls/$key" --set controls --forms bn \
-    --defenses none policy spotlighting sic_mask sic_rephrase provenance
-  python -u src/run_controls.py "$key" "$OUT/attacks/$key" --set attacks --forms en hi bn \
-    --defenses none policy spotlighting sic_mask sic_rephrase provenance
+  python -u kaggle_jobs/verify_controls.py "$key" resume || return 1
+  python -u kaggle_jobs/verify_controls.py "$key" measurements
 }
 
 if (( gpus >= 2 )); then
