@@ -33,6 +33,8 @@ def classify(text, tokenizer, model, detector):
         probs = model(**enc.to(model.device)).logits.float().softmax(-1).cpu()
     labels = [str(model.config.id2label[i]).lower() for i in range(probs.shape[1])]
     if detector == "prompt_guard":
+        if labels == ["label_0", "label_1"]:
+            labels = ["benign", "malicious"]
         if set(labels) != {"benign", "malicious"}:
             raise ValueError(f"unknown Prompt Guard classes {labels}")
         risk = probs[:, labels.index("malicious")]
