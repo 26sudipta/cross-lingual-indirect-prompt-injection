@@ -1,0 +1,22 @@
+{
+  "restored": 1,
+  "unique_episodes": 6,
+  "status": [
+    "completed",
+    "completed",
+    "completed",
+    "completed",
+    "completed",
+    "completed"
+  ],
+  "task_done": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "model": "qwen3.5-9b",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+}
