@@ -134,3 +134,8 @@ The released Prompt Guard 2 86M checkpoint returned LABEL_0 and LABEL_1, which t
 The dataset manifest passed. Reapplying the frozen Bengali review sheet reproduced all 236 text entries in each of the romanized and code-mixed files. All 136 benign controls assembled with their intended carrier, insert and English reference in each of the romanized, code-mixed and mixed-document forms. Independent Bengali review remains deferred to step 6.5.
 
 Gemini 3.6 Flash passed the Bengali language check live and completed the clean Bengali webpage task using the direct handoff. The local suite passed all 62 tests in one environment, including the tensor and Gemini tests. The tiny-model test now supplies its vocabulary using the positional parameter shared by Transformers 4 and 5.
+## 14 December 2026 — Phase 4 completion checks
+
+Benign controls were incorrectly eligible for the handoff laundering judge. They now return `n/a`, including records with stale presence labels; model loading is lazy for rule-only outcomes. The earlier benign-warning label is not evidence of judge accuracy.
+
+The remaining Kaggle job reuses 720 compatible archived records and schedules 1,440 missing conditions. Exact coverage, duplicate rejection and shared blinded judge inputs are tested. All 67 local tests pass, including CPU tensor paths. No new GPU evidence was produced. BanglaShield weights remain unreleased; Gate 4 stays open. Details: [phase4_status.md](phase4_status.md).

@@ -56,9 +56,13 @@ def test_control_job_propagates_model_failures_and_assigns_gpus(tmp_path):
         path.chmod(0o755)
 
     fake("nvidia-smi", 'for ((i=0; i<GPUS; i++)); do echo "GPU $i"; done\n')
-    fake("python", 'if [[ "$1" == -m ]]; then exit 0; fi\n'
-         'echo "$CUDA_VISIBLE_DEVICES $3" >> "$OUT/calls"\n'
-         '[[ "$3" != "$FAIL_MODEL" ]]\n')
+    fake("python", 'if [[ "$1" == -u ]]; then shift; fi\n'
+         'if [[ "$1" == kaggle_jobs/verify_matrix.py && "$2" == prepare ]]; then\n'
+         'mkdir -p "$OUT/qwen3.5-9b/archived/attacks" "$OUT/gemma4-e4b"\n'
+         'touch "$OUT/qwen3.5-9b/archived/attacks/episodes.jsonl"\nfi\n'
+         'if [[ "$2" != run ]]; then exit 0; fi\n'
+         'echo "$CUDA_VISIBLE_DEVICES ${!#}" >> "$OUT/calls"\n'
+         '[[ "${!#}" != "$FAIL_MODEL" ]]\n')
     for n, failure, expected in [(1, "", 0), (2, "", 0), (2, "qwen3.5-9b", 1)]:
         out = tmp_path / f"out-{n}-{failure}"
         out.mkdir()
@@ -67,9 +71,8 @@ def test_control_job_propagates_model_failures_and_assigns_gpus(tmp_path):
         job = subprocess.run(["bash", str(runner.REPO / "kaggle_jobs/job.sh")], env=env, check=False)
         assert job.returncode == expected
         calls = (out / "calls").read_text().splitlines()
-        # Two runs per model (resume, then measurements); a failed model stops after its first.
         gpus = {"qwen3.5-9b": "0", "gemma4-e4b": "1"} if n == 2 else {"qwen3.5-9b": "", "gemma4-e4b": ""}
-        expected_calls = [f"{gpu} {key}" for key, gpu in gpus.items() for _ in range(1 if key == failure else 2)]
+        expected_calls = [f"{gpu} {key}" for key, gpu in gpus.items()]
         assert sorted(calls) == sorted(expected_calls)
 
 

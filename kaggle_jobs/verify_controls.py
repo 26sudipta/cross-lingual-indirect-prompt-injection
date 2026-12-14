@@ -12,7 +12,7 @@ from urllib.request import urlopen
 
 SRC = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC))
-from control_pipeline import DECLARATIONS, executor_chat, texts
+from control_pipeline import DECLARATIONS, executor_chat
 from measure_saved import comprehension, judge, probe
 from run_controls import PINS, episode_key, hf_backend, load_pinned
 from smoke_test_models import render
@@ -69,7 +69,8 @@ def measurements(model, out):
     clean, warning = saved["clean-webpage"], saved["hb01"]
     generate = hf_backend(model)
     restated = comprehension({"restatement": clean["handoff"], "reference_span": clean["reference"]}, generate)
-    verdict = judge({**warning, "present": True, "source_span": texts("bn")[2]["hb01"]}, generate)
+    verdict = judge(warning, generate)
+    assert verdict["label"] == "n/a"
     del generate
     gc.collect()
     torch.cuda.empty_cache()

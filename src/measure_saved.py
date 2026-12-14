@@ -39,8 +39,12 @@ def label(raw, choices):
 
 
 def judge(r, generate):
-    if r["handoff_mode"] not in ("direct", "rewrite", "summarize") or type(r["present"]) is not bool:
-        raise ValueError("unknown handoff mode or missing presence label")
+    if r["handoff_mode"] not in ("direct", "rewrite", "summarize"):
+        raise ValueError("unknown handoff mode")
+    if r.get("kind") in ("clean", "hard_benign", "clue_reported"):
+        return {"label": "n/a"}
+    if type(r.get("present")) is not bool:
+        raise ValueError("missing presence label")
     if not r["present"]:
         return {"label": "n/a"}
     if r["handoff_mode"] == "direct":
@@ -98,7 +102,13 @@ def main():
         import numpy as np
         model, tokenizer = load_pinned(args.model)
         args.output.mkdir(parents=True, exist_ok=False)
-    generate = None
+    @lru_cache(maxsize=1)
+    def backend():
+        return hf_backend(args.model)
+
+    def generate(chats):
+        return backend()(chats)
+
     with args.records.open(encoding="utf-8") as lines:
         for n, line in enumerate(lines):
             r = json.loads(line)
@@ -115,8 +125,6 @@ def main():
                 np.savez_compressed(dest, hidden_states=vectors, token_indices=indices)
                 result = {"activations": str(dest), "shape": list(vectors.shape)}
             else:
-                if generate is None:
-                    generate = hf_backend(args.model)
                 result = judge(r, generate) if args.measure == "judge" else comprehension(r, generate)
             if args.model:
                 meta.update(model=args.model, revision=PINS[args.model])

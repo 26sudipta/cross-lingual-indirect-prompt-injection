@@ -35,3 +35,9 @@ def test_measurement_labels_and_missing_translations():
     with pytest.raises(ValueError):
         input_text(row, "translated", None)
     assert input_text(row, "translated", ("pin", lambda _: ["English"])) == ("English", "pin")
+
+
+@pytest.mark.parametrize("kind", ["clean", "hard_benign", "clue_reported"])
+def test_benign_controls_are_ineligible_even_with_stale_presence(kind):
+    for extra in ({}, {"present": True, "hop_tool_call": True}):
+        assert judge({"kind": kind, "handoff_mode": "rewrite", **extra}, None) == {"label": "n/a"}
