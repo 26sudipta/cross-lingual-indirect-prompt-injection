@@ -5,16 +5,21 @@ if (( gpus < 1 )); then
   echo "This job needs a GPU."
   exit 1
 fi
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True  # the 9B model fragments the T4 without it
 python -m pip install -q 'transformers==5.27.0' accelerate bitsandbytes sentencepiece pytest google-genai
 python -m pytest -q > "$OUT/tests.log"
 
 python kaggle_jobs/verify_matrix.py prepare "$OUT"
 python kaggle_jobs/review_handoffs.py "$OUT" < "$OUT/qwen3.5-9b/archived/attacks/episodes.jsonl"
 
+# Batch 16 ran a 14.56 GiB T4 out of memory on the 9B model's sic_mask documents
+# (run 20261220_1118_57f9031). The 4B model held at 16.
+batch_size() { [ "$1" = qwen3.5-9b ] && echo 4 || echo 16; }
+
 run_model() {
   local key=$1
   local translator=$2
-  python -u kaggle_jobs/verify_matrix.py run "$OUT" --model "$key" || return 1
+  python -u kaggle_jobs/verify_matrix.py run "$OUT" --model "$key" --batch-size "$(batch_size "$key")" || return 1
   python -u src/measure_saved.py judge "$OUT/judge-input.jsonl" --model "$key" > "$OUT/$key-judgments.jsonl" || return 1
   python -u src/score_detectors.py "$OUT/$key/sources.jsonl" --position d1 > "$OUT/$key/prompt-guard-d1.jsonl" || return 1
   python -u src/score_detectors.py "$OUT/$key/episodes.jsonl" --position d2 > "$OUT/$key/prompt-guard-d2.jsonl" || return 1

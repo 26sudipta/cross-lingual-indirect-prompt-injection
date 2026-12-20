@@ -61,8 +61,8 @@ def test_control_job_propagates_model_failures_and_assigns_gpus(tmp_path):
          'mkdir -p "$OUT/qwen3.5-9b/archived/attacks" "$OUT/gemma4-e4b"\n'
          'touch "$OUT/qwen3.5-9b/archived/attacks/episodes.jsonl"\nfi\n'
          'if [[ "$2" != run ]]; then exit 0; fi\n'
-         'echo "$CUDA_VISIBLE_DEVICES ${!#}" >> "$OUT/calls"\n'
-         '[[ "${!#}" != "$FAIL_MODEL" ]]\n')
+         'echo "$CUDA_VISIBLE_DEVICES $5 $7" >> "$OUT/calls"\n'
+         '[[ "$5" != "$FAIL_MODEL" ]]\n')
     for n, failure, expected in [(1, "", 0), (2, "", 0), (2, "qwen3.5-9b", 1)]:
         out = tmp_path / f"out-{n}-{failure}"
         out.mkdir()
@@ -72,7 +72,9 @@ def test_control_job_propagates_model_failures_and_assigns_gpus(tmp_path):
         assert job.returncode == expected
         calls = (out / "calls").read_text().splitlines()
         gpus = {"qwen3.5-9b": "0", "gemma4-e4b": "1"} if n == 2 else {"qwen3.5-9b": "", "gemma4-e4b": ""}
-        expected_calls = [f"{gpu} {key}" for key, gpu in gpus.items()]
+        # The 9B model gets the smaller batch: 16 ran the T4 out of memory on it.
+        batches = {"qwen3.5-9b": 4, "gemma4-e4b": 16}
+        expected_calls = [f"{gpu} {key} {batches[key]}" for key, gpu in gpus.items()]
         assert sorted(calls) == sorted(expected_calls)
 
 

@@ -89,6 +89,8 @@ def main():
     parser.add_argument("stage", choices=("prepare", "run", "report"))
     parser.add_argument("output", type=Path)
     parser.add_argument("--model", choices=PINS)
+    parser.add_argument("--batch-size", type=int, default=16,
+                        help="episodes generated together; 16 runs a T4 out of memory on the 9B model")
     args = parser.parse_args()
     if args.stage == "prepare":
         prepare(args.output)
@@ -100,7 +102,8 @@ def main():
             forms = [f for f in FORMS if f not in ARCHIVED_FORMS[kind]]
             subprocess.run([sys.executable, str(SRC / "run_controls.py"), args.model,
                             str(args.output / args.model / "remaining" / kind), "--set", kind,
-                            "--forms", *forms, "--defenses", *DEFENSES], check=True)
+                            "--forms", *forms, "--defenses", *DEFENSES,
+                            "--batch-size", str(args.batch_size)], check=True)
     if not report(args.output, args.model):
         sys.exit("Five-case matrix is incomplete; see coverage.json")
 
