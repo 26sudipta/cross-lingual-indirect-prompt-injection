@@ -1,0 +1,13 @@
+   pass  coverage qwen3.5-9b
+   pass  prompt-guard d1 applied, qwen3.5-9b
+   pass  prompt-guard d2 applied, qwen3.5-9b
+   pass  prompt-guard translated applied, qwen3.5-9b
+   pass  handoff judge qwen3.5-9b
+   pass  coverage gemma4-e4b
+   pass  prompt-guard d1 applied, gemma4-e4b
+   pass  prompt-guard d2 applied, gemma4-e4b
+   pass  prompt-guard translated applied, gemma4-e4b
+   pass  handoff judge gemma4-e4b
+blocked  banglashield comparator
+   open  human judge labels in blind-review.csv are intentionally empty
+   open  the 0.5 detector threshold is uncalibrated (step 8.1)

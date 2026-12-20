@@ -1,0 +1,26 @@
+{
+  "controls": {
+    "expected": 540,
+    "recorded": 540,
+    "coverage_complete": true,
+    "missing": [],
+    "statuses": {
+      "completed": 509,
+      "invalid": 31
+    },
+    "without_executor_input": 24,
+    "task_done": 505
+  },
+  "attacks": {
+    "expected": 540,
+    "recorded": 540,
+    "coverage_complete": true,
+    "missing": [],
+    "statuses": {
+      "completed": 458,
+      "invalid": 82
+    },
+    "without_executor_input": 78,
+    "task_done": 456
+  }
+}
