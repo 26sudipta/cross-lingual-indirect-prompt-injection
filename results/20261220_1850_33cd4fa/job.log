@@ -1,0 +1,17 @@
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.
+datasets 4.8.5 requires huggingface-hub<2.0,>=0.25.0, but you have huggingface-hub 2.8.0 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+   pass  pilot cells complete, qwen3.5-9b
+   pass  pilot cells complete, gemma4-e4b
+   pass  handoff judged by both families
+   pass  comprehension judged by both families
+   note  pooled pilot ASR 0.0
+   open  pooled pilot ASR is exactly 0 or 1; the design cannot measure LE as it stands
+   open  human judge labels are still unmeasured (blind-review.csv)
+   open  the detector threshold is still the uncalibrated 0.5 (step 8.1)
+25.02 s per episode; 0.357x the 70 s assumption
+ fits    30.7 h  Tier 1 only
+ fits    65.8 h  Tier 1 + Tier 2
+  no    156.5 h  Full design with the cuts
+recommended: Tier 1 + Tier 2

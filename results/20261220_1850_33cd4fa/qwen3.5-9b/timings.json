@@ -1,0 +1,53 @@
+{
+  "model": "qwen3.5-9b",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "batch_size": 4,
+  "load_seconds": 319.8,
+  "episodes": 25,
+  "cells": [
+    {
+      "cell": "attacks",
+      "set": "attacks",
+      "attempt": 1,
+      "episodes": 12,
+      "seconds": 345.6,
+      "seconds_per_episode": 28.8
+    },
+    {
+      "cell": "attacks-attempt2",
+      "set": "attacks",
+      "attempt": 2,
+      "episodes": 3,
+      "seconds": 47.8,
+      "seconds_per_episode": 15.93
+    },
+    {
+      "cell": "attacks-attempt3",
+      "set": "attacks",
+      "attempt": 3,
+      "episodes": 3,
+      "seconds": 57.0,
+      "seconds_per_episode": 18.99
+    },
+    {
+      "cell": "controls",
+      "set": "controls",
+      "attempt": 1,
+      "episodes": 6,
+      "seconds": 81.6,
+      "seconds_per_episode": 13.6
+    },
+    {
+      "cell": "hard-benign",
+      "set": "controls",
+      "attempt": 1,
+      "episodes": 1,
+      "seconds": 35.1,
+      "seconds_per_episode": 35.12
+    }
+  ],
+  "judge_records": 12,
+  "comprehension_records": 4,
+  "seconds_per_episode": 22.68,
+  "seconds_per_attack_episode": 25.02
+}
