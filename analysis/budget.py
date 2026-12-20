@@ -1,6 +1,7 @@
 """Re-estimate the GPU budget from the pilot's measured cost per episode (plan step 5.2, D17).
 
     python analysis/budget.py runs/pilot.json
+    python analysis/budget.py --timings runs/probe/*/probe-timings.json
     python analysis/budget.py --seconds-per-episode 12.4
 
 Every hour figure in D17 was derived from one assumption: 70 seconds for a full episode. This
@@ -70,11 +71,16 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("report", nargs="?", type=Path, help="pilot.json from kaggle_jobs/pilot_checks.py")
     p.add_argument("--seconds-per-episode", type=float)
+    p.add_argument("--timings", type=Path, nargs="+", help="probe-timings.json files; the slowest is used")
     p.add_argument("--out", type=Path, help="write the estimate as JSON")
     args = p.parse_args()
-    if (args.report is None) == (args.seconds_per_episode is None):
-        p.error("give either a pilot report or --seconds-per-episode")
-    seconds = args.seconds_per_episode or measured_seconds(json.loads(args.report.read_text()))
+    given = [args.report, args.seconds_per_episode, args.timings]
+    if sum(g is not None for g in given) != 1:
+        p.error("give exactly one of a pilot report, --timings or --seconds-per-episode")
+    if args.timings:
+        seconds = max(json.loads(t.read_text())["seconds_per_episode"] for t in args.timings)
+    else:
+        seconds = args.seconds_per_episode or measured_seconds(json.loads(args.report.read_text()))
     result = designs(seconds)
     result.update(recommend(result))
     if args.out:

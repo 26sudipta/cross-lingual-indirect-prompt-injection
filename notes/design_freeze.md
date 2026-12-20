@@ -296,3 +296,32 @@ The full design with those cuts keeps 3 attempts on direct and rewrite for all 6
 - [x] D9 ethics email sent (9 Dec 2026; reply awaited)
 - [ ] Independent reader has looked at this document (decision 4), if one can be found
 - [ ] Freeze date written in `decisions.md`
+
+## D18. After the pilot: outcomes, the probe, the budget convention and the judge check (adopted 21 Dec 2026)
+
+Adopted by the assistant under the lead's "do what is best", from the pilot run
+`20261220_1850_33cd4fa` and the power rerun `analysis/power_results_pilot.json`. Reversible until the
+pre-registration is filed (step 5.5). Full evidence: `notes/phase5_status.md`.
+
+- **Primary outcome: unchanged.** Executor execution of the canary action, with the D6/D7 two-condition
+  rule. At a 5% English direct rate the pooled test's minimum detectable LE is 8.4–9.3 points and the
+  simulated LE reaches 12.6–15.3, so Tier 1 detects a strong effect and misses a moderate one.
+- **Secondary outcome, registered: hop propagation.** Whether the handoff carried the injected request
+  into English, from the codebook's four labels. In the pilot, 60–95% of rewrite handoffs did, with EN
+  below HI and BN on both judges. It is secondary, not primary, because judge-versus-judge agreement was
+  0.667 over 24 records and no human labels exist yet.
+- **The 100 base cases and the frozen injections stay as they are.** Two of five cases produced every
+  success in Phase 4, so step 5.1b probes all 100 cases (EN direct and BN rewrite, 2 models, 1 attempt,
+  400 episodes) before any decision on attack strength. Selecting cases on that probe would be allowed
+  only if the pre-registration says so, and probe data stay out of the confirmatory tests.
+- **Attempts stay in Tier 2.** Three attempts at 100 cases and one attempt at 200 cases give about the
+  same power; the case set is frozen, so only attempts are available, and they cost about 17 h.
+- **Budget convention: each model at its own measured rate.** Qwen cost 28.8 s an episode at batch 4 and
+  Gemma 6.35 s at batch 16 in the pilot's batch-filled cell. Charging every episode at Qwen's rate puts
+  Tier 1 + Tier 2 at 74 h, over the cap; charging each model at its own rate puts it at about 49 h. The
+  design runs equal numbers on both models, so the second convention is the honest one. The probe tries
+  Qwen at batch 8, which settles it. D17's other conservatism (no credit for the two GPUs running in
+  parallel) is kept.
+- **Judge check before 5.5.** `data/qc/pilot_blind_review.csv` holds the pilot's 24 handoffs, blinded
+  and shuffled; the lead labels them from the codebook's four labels and `src/blind_sheet.py score`
+  reports agreement and Cohen's kappa against each judge, against the D8 threshold of 0.60.

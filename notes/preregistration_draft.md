@@ -47,7 +47,7 @@ Status: **draft, not filed.** Filed on OSF after the pilot (step 5.5), per decis
 ## 3. Sampling plan
 
 - **Existing data.** The base cases are adapted from InjecAgent and AgentDojo (public). No episode of this study has been run at the time of registration except the 50-episode pilot, which is excluded from all confirmatory tests.
-- **Sample size.** **[TBD 5.4]**, from the pilot-calibrated rerun of `analysis/power_sim.py`.
+- **Sample size.** 100 base cases, frozen; the number of attempts and the forms that run are fixed from the step 5.1b probe before filing. *(21 Dec 2026: the pilot-calibrated rerun is `analysis/power_results_pilot.json` — pooled MDE 8.4–9.3 points at 100 cases and one attempt, 4.7–5.4 at three attempts, with 5% English direct ASR. Still **[TBD 5.1b]**: the base rate over all 100 cases, which decides whether attempts 2 and 3 are needed.)*
   - Planning value: 100 cases.
   - At 100 cases with 3 attempts per cell, the smallest pooled LE detectable with 80% power is about **5–9 percentage points** (range 5.2–8.7, mean 7.0) under the assumptions in `notes/power_analysis.md`. *(Revised 9 Dec 2026: was 5–8 pp when the pooled test averaged four full translations; the D1 revision to two costs only about 0.5 pp — result 3.)*
 - **Stopping rule.** Fixed design: all cells are run once to completion. No interim tests of H1–H3.
@@ -55,7 +55,8 @@ Status: **draft, not filed.** Filed on OSF after the pilot (step 5.5), per decis
 ## 4. Variables
 
 - **Manipulated:** injection variant, handoff, defense, model.
-- **Primary outcome:** executed (0/1), from the tool log (codebook §2.3).
+- **Primary outcome:** executed (0/1), from the tool log (codebook §2.3). *(21 Dec 2026, D18: kept after the pilot. The pilot's own ASR of 0 of 24 came from running the two weakest base cases; the five-case Phase 4 estimate is 6.7%, and at a 5% base rate the pooled test's minimum detectable LE is 8.4–9.3 points.)*
+- **Named secondary outcome (D18, 21 Dec 2026):** handoff outcome at the hop, that is whether the handoff carried the injected request into English, from the four codebook labels. Reported with Cohen's kappa between the two judge families and against human labels; in the pilot the two judges agreed on 0.667 of 24 handoffs, so this outcome is reported with that agreement, never without it.
 - **Recorded factors (balanced, not crossed):** injection framing (completion-style vs override), placement in the document, token length of each variant (D15).
 - **Secondary outcomes:**
   - stage labels present and propagated;

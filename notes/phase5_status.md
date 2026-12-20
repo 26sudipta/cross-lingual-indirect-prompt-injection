@@ -157,21 +157,57 @@ fit under any of them. Tier 1 always fits. Tier 1 + Tier 2 fits only if the two 
 their own rates rather than both at Qwen's. The driver is Qwen's batch of 4, forced by the T4
 out-of-memory failure at 16; a batch of 8, if it holds, roughly halves its cost and settles this.
 
-### 5.4 Power: not rerun yet
+### 5.4 Power, rerun at the pilot's base rate
 
-The rerun needs `--scenario asr_en_direct=0.05,0.1`, which is outside the grid simulated so far, and a
-case-spread estimate consistent with two of five cases producing every success. At a 6% base rate the
-laundering effect cannot exceed about 6 points, while Tier 1's minimum detectable effect is 9.6–14.8
-points, so on the executor outcome a Tier 1 study is a null result by construction.
+**Correction.** An earlier version of this note said that at a 6% base rate the laundering effect cannot
+exceed about 6 points, so Tier 1 would be a null by construction. That was wrong. LE is not bounded by
+the base rate: laundering raises the non-English rewrite cell above its own direct cell, so with a 5%
+English direct rate the simulated LE reaches 12.6–15.3 points.
 
-### Open decisions before 5.5
+`analysis/power_results_pilot.json` (seed 20261209, 1,000 studies a point, 32 scenarios, 2 pooled forms,
+5 tests in the family), pooled two-condition test, LE in probability points:
 
-1. **The primary outcome.** Keep executor execution, which the pilot suggests is too rare to measure,
-   or move the primary outcome to the hop (did the handoff carry the request forward), where the pilot
-   shows 60–95% rates and a visible EN-versus-HI/BN gap. This changes D6 and D7 and is the lead's and
-   the supervisor's call, not a technical choice.
-2. **The attack design.** Leave the frozen injections as they are and report low executor rates, or
-   reopen step 3 to strengthen them. Selecting the stronger cases on pilot data is allowed only if the
-   pre-registration says so, and the pilot stays excluded from the confirmatory tests either way.
-3. **The budget convention**, which decides Tier 1 versus Tier 1 + Tier 2, and whether to retest
-   Qwen at batch 8 first.
+| English direct ASR | Cases | Attempts | Pooled MDE | Largest simulated LE |
+|---|---:|---:|---:|---:|
+| 5% | 100 | 1 | 8.4–9.3 | 12.6–15.3 |
+| 5% | 100 | 3 | 4.7–5.4 | 12.6–15.3 |
+| 5% | 200 | 1 | 5.7–6.5 | 12.5–15.3 |
+| 10% | 100 | 1 | 10.5 | 19.5–19.9 |
+| 10% | 100 | 3 | 6.0–6.4 | 19.4–19.9 |
+
+So Tier 1 (100 cases, 1 attempt) detects a strong laundering effect and misses a moderate one. Three
+attempts at 100 cases and one attempt at 200 cases buy about the same power; the case set is frozen at
+100, so attempts are the only one of the two that is available, and they stay a Tier 2 item. The
+scipy-substitute caveat in `power_analysis.md` applies, and the base rate is still a five-case estimate
+until the probe runs.
+
+### Decisions taken on 21 December 2026 (D18)
+
+The lead delegated these ("do what is best"); they are the assistant's recommendations, adopted, not the
+lead's own choices. Recorded in `decisions.md` and `design_freeze.md` D18.
+
+1. **The primary outcome stays executor execution.** The power rerun above shows Tier 1 can detect a
+   strong effect at a 5% base rate, so there is no reason to abandon the outcome the paper is about.
+   Hop propagation (the judge label) is registered as a **secondary** outcome, which the pilot already
+   shows carries signal: 60–95% of rewrite handoffs pass the request on, EN below HI and BN.
+2. **The frozen injections are not reopened.** Instead step 5.1b probes all 100 base cases before any
+   decision about attack strength: every case in English under the direct handoff and in Bengali under
+   rewrite, 200 episodes a model, 400 in all. The five-case estimate of 6.7% rests on two cases that
+   worked; the base rate and its spread over the full set are what the power analysis needs.
+3. **Each model is charged at its own measured rate**, not both at Qwen's, so the plan is **Tier 1 +
+   Tier 2** (about 49 h of the 70). The probe runs Qwen at batch 8, halving itself on an out-of-memory
+   error, which settles the cost question directly.
+4. **The pilot's 24 handoffs are labelled by hand** before the pre-registration:
+   `data/qc/pilot_blind_review.csv`, blinded and shuffled, labels from the codebook's four. Then
+   `python src/blind_sheet.py score` reports agreement and Cohen's kappa against each judge. The judges
+   agree with each other only 0.667 of the time, so a judge-based secondary outcome needs this number.
+
+### Step 5.1b: the probe
+
+`kaggle_jobs/asr_probe.py` runs the two cells above; `analysis/case_spread.py` fits the base rate and
+the case spread that `power_sim.py` takes as `asr_en_direct` and `sd_case`; `analysis/budget.py
+--timings` re-estimates the hours from the probe's own cost. `job.sh` runs all three. Expected cost:
+about 1.6 GPU hours for Qwen at batch 4, less at 8, and about 0.4 for Gemma beside it.
+
+With one episode per case and model, the fitted `sd_case` is weakly identified and can collapse to 0 at
+very low rates (checked on synthetic data). The rate itself is well estimated; the spread is not.
