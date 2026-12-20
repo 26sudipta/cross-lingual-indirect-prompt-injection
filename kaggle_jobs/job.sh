@@ -49,4 +49,6 @@ if [ -s "$OUT/banglashield.jsonl" ]; then
     --forms bn bn_rom bn_cm mixed > "$OUT/banglashield-blocked.jsonl" \
     2> "$OUT/banglashield-summary.json" || status=1
 fi
+# One verdict over everything above. A blocked comparator is reported, not counted as a pass.
+python -u kaggle_jobs/gate4.py "$OUT" || status=1
 exit "$status"
