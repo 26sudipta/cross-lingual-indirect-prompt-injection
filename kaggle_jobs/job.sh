@@ -45,9 +45,10 @@ else
   run_model qwen3.5-9b gemma4-e4b || status=1
   run_model gemma4-e4b qwen3.5-9b || status=1
 fi
-# Missing comparator weights must stay visible as a failed check, not a passing gate.
+# Deferred on 20 Dec 2026 (decisions.md): the weights are unreleased, so this attempt is
+# expected to fail and does not fail the job. gate4.py still reports it as blocked, never passed.
 python -u src/score_detectors.py "$OUT/qwen3.5-9b/sources.jsonl" --position d1 --detector banglashield \
-  > "$OUT/banglashield.jsonl" 2> "$OUT/banglashield.log" || status=1
+  > "$OUT/banglashield.jsonl" 2> "$OUT/banglashield.log" || echo "banglashield unavailable; deferred" >&2
 # Apply it only if the weights were there; an empty score file means the comparator never ran.
 if [ -s "$OUT/banglashield.jsonl" ]; then
   python -u src/apply_detector.py "$OUT/qwen3.5-9b/episodes.jsonl" "$OUT/banglashield.jsonl" \

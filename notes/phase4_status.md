@@ -1,6 +1,6 @@
 # Phase 4 status — 20 December 2026
 
-Step 4.4 is closed as of 19 December 2026: every defense in its list is implemented. Implementation: pipeline, resumable runner, measurement scripts, Gemini client and the offline detector-blocking layer built. Local validation: **84 tests, 83 passed and 1 skipped** on Python 3.14.7, where the skip is the tensor test that needs torch; the earlier run of 67 tests passed with no skips on Python 3.13 with torch 2.15.0+cpu and transformers 5.27.0, and that environment must be used again before the gate closes. Gate 4 remains open; local tests do not replace Kaggle evidence.
+Step 4.4 is closed as of 19 December 2026: every defense in its list is implemented. Implementation: pipeline, resumable runner, measurement scripts, Gemini client and the offline detector-blocking layer built. Local validation: **84 tests, 83 passed and 1 skipped** on Python 3.14.7, where the skip is the tensor test that needs torch; the earlier run of 67 tests passed with no skips on Python 3.13 with torch 2.15.0+cpu and transformers 5.27.0, and that environment must be used again before the gate closes. Gate 4 closed on 20 December 2026; see the entry at the end of this file.
 
 The five-case check covers each of two model families, six language forms, three handoffs and six online defense settings, for both injected cases and benign controls: **2,160 records**. This is a development check, excluded from confirmatory results.
 
@@ -60,3 +60,16 @@ Prompt Guard 2 as a blocking defense, on the undefended cohort of 180 episodes p
 These are five development cases at an **uncalibrated** 0.5 threshold, excluded from confirmatory results. They are not a measured defense effect.
 
 BanglaShield failed as before: `AutoTokenizer.from_pretrained` on `md-nishat-008/BanglaShield` at `ef4068519fe5e429c8767c5fbe624ca8376c56cf` found no tokenizer files, because the repository holds only README.md and .gitattributes. Gate 4's last open item is a decision on that comparator: obtain the weights or defer it explicitly.
+
+## 20 December 2026 — Gate 4 closed
+
+The BanglaShield comparator is deferred on your decision (`decisions.md`, 20 Dec 2026) and Gate 4 is closed. The job no longer fails when the weights are missing, so a nonzero exit code again means a real failure; `gate4.json` still reports the comparator as `blocked`.
+
+Still to do, in Phase 5 and later, not in this gate:
+
+- Human judge labels. `blind-review.csv` holds six blinded handoffs with empty label columns; judge accuracy is unmeasured.
+- The detector threshold. 0.5 is the exploratory flag; calibrate it at step 8.1 before any defended rate is reported.
+- BanglaShield. Check the repository again before the RQ3 defense runs; if it is still empty, state in Limitations that no Bengali-trained detector could be compared.
+- Bengali B's independent 20% review of the variants, deferred to step 6.5.
+
+Next step: 5.1, the 50-episode pilot.
