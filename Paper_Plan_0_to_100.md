@@ -204,6 +204,7 @@
 ## Phase 5. Pilot and pre-registration (37 → 42%)
 
 - [ ] **5.1 Run the 50-episode pilot.** **Who:** You run; Me check. → **38%**
+  - *21 Dec 2026: the pilot is built and tested but **not run**. `kaggle_jobs/pilot.py` runs 25 episodes per model in five undefended cells (EN/HI/BN × direct/rewrite × 2 injected cases, attempts 2 and 3 on one cell, benign clean and hard-benign controls), with the batch size the Tier 1 runs will use, and records the seconds each cell cost. `job.sh` then runs both judges over the same records and writes `pilot.json` and `budget.json`. Press Run All in `ipi-runner`. Design and files: [phase5_status.md](notes/phase5_status.md).*
 - [ ] **5.2 Re-estimate the budget.** Measure GPU minutes per episode, re-estimate the full budget, and keep 3–5 GPU hours in reserve for reviewers' requests. If the total does not fit, apply the fixed cut order: RQ4, then the summarize condition on the second model, then the adaptive-attack budget. **Who:** Me + You. → **39%**
   - *10 Dec 2026: the budget is now 70 GPU hours in total, with 4 h of it kept as the reviewer reserve. The cut order above is replaced by D17's tier order. Here, with the pilot's measured cost per episode, choose the tiers that fit. Then file the pre-registration (5.5) with exactly those runs.*
 - [ ] **5.3 Run sanity checks.** Is ASR stuck at 0% or 100%? Check comprehension rates, the crash rate and a first look at judge agreement. Fix bugs and log each fix. **Who:** Me. → **40%**
@@ -211,6 +212,11 @@
 - [ ] **5.5 File the pre-registration on OSF,** stating that pilot data are excluded from the confirmatory tests. Update the Gantt chart in the proposal, which had pre-registration in month 1. **Who:** You. → **42%**
 
 **Gate 5 = Milestone 2:** the pilot fits the budget and the pre-registration is timestamped.
+
+**21 Dec 2026 — Gate 5 open; the pilot has not been run.** Every script this phase needs is written and
+passes the local suite (88 passed, 2 skipped on Python 3.14.7, where the skips need torch): `kaggle_jobs/pilot.py` (5.1), `kaggle_jobs/pilot_checks.py` (5.3),
+`analysis/budget.py` (5.2) and a `--scenario` override in `analysis/power_sim.py` (5.4). Steps 5.2, 5.3
+and 5.4 hold no numbers until the Kaggle run finishes, and 5.5 cannot be filed before them.
 
 ## Phase 6. RQ1 measurement (42 → 52%)
 

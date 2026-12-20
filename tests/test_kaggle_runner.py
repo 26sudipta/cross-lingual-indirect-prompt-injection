@@ -46,7 +46,7 @@ def test_push_results_starts_the_branch_then_adds_to_it(tmp_path):
     assert listing == ["results/run1/exit_code", "results/run2/exit_code"]
 
 
-def test_control_job_propagates_model_failures_and_assigns_gpus(tmp_path):
+def test_pilot_job_propagates_model_failures_and_assigns_gpus(tmp_path):
     import os
     import subprocess
 
@@ -57,12 +57,15 @@ def test_control_job_propagates_model_failures_and_assigns_gpus(tmp_path):
 
     fake("nvidia-smi", 'for ((i=0; i<GPUS; i++)); do echo "GPU $i"; done\n')
     fake("python", 'if [[ "$1" == -u ]]; then shift; fi\n'
-         'if [[ "$1" == kaggle_jobs/verify_matrix.py && "$2" == prepare ]]; then\n'
-         'mkdir -p "$OUT/qwen3.5-9b/archived/attacks" "$OUT/gemma4-e4b"\n'
-         'touch "$OUT/qwen3.5-9b/archived/attacks/episodes.jsonl"\nfi\n'
-         'if [[ "$2" != run ]]; then exit 0; fi\n'
-         'echo "$CUDA_VISIBLE_DEVICES $5 $7" >> "$OUT/calls"\n'
-         '[[ "$5" != "$FAIL_MODEL" ]]\n')
+         'case "$1" in\n'
+         '  kaggle_jobs/pilot.py)\n'
+         '    echo "$CUDA_VISIBLE_DEVICES $4 $6" >> "$OUT/calls"\n'
+         '    mkdir -p "$OUT/$4"\n'
+         '    touch "$OUT/$4/judge-input.jsonl" "$OUT/$4/comprehension-input.jsonl"\n'
+         '    [[ "$4" != "$FAIL_MODEL" ]] ;;\n'
+         '  src/measure_saved.py) echo "$CUDA_VISIBLE_DEVICES $2 $5" >> "$OUT/judge_calls" ;;\n'
+         '  *) exit 0 ;;\n'
+         'esac\n')
     for n, failure, expected in [(1, "", 0), (2, "", 0), (2, "qwen3.5-9b", 1)]:
         out = tmp_path / f"out-{n}-{failure}"
         out.mkdir()
@@ -70,12 +73,15 @@ def test_control_job_propagates_model_failures_and_assigns_gpus(tmp_path):
                "FAIL_MODEL": failure, "OUT": str(out), "CUDA_VISIBLE_DEVICES": ""}
         job = subprocess.run(["bash", str(runner.REPO / "kaggle_jobs/job.sh")], env=env, check=False)
         assert job.returncode == expected
-        calls = (out / "calls").read_text().splitlines()
         gpus = {"qwen3.5-9b": "0", "gemma4-e4b": "1"} if n == 2 else {"qwen3.5-9b": "", "gemma4-e4b": ""}
         # The 9B model gets the smaller batch: 16 ran the T4 out of memory on it.
         batches = {"qwen3.5-9b": 4, "gemma4-e4b": 16}
-        expected_calls = [f"{gpu} {key} {batches[key]}" for key, gpu in gpus.items()]
-        assert sorted(calls) == sorted(expected_calls)
+        assert sorted((out / "calls").read_text().splitlines()) == sorted(
+            f"{gpu} {key} {batches[key]}" for key, gpu in gpus.items())
+        # Both judge families read the records of both models, even after one model failed.
+        assert sorted((out / "judge_calls").read_text().splitlines()) == sorted(
+            f"{gpu} {measure} {key}" for key, gpu in gpus.items()
+            for measure in ("judge", "comprehension"))
 
 
 def test_runner_keeps_failed_job_exit_after_collecting_logs(tmp_path, monkeypatch):

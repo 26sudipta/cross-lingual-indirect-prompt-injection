@@ -2,6 +2,12 @@
 
 Problems a later step finds in an earlier one. One entry each: date, what was wrong, the step where it was fixed, which results it affects.
 
+## 2026-12-21 — the Phase 4 archive can no longer be reused (found in step 5.1)
+
+- **What was wrong.** Nothing was wrong in the results; this records a deliberate break. Building the pilot moved the run configuration out of `run_controls.main` into a new `configure` function and cached the pinned model within a process, so several cells can run without reloading the weights. Every run configuration contains the SHA-256 of `src/run_controls.py`, so `kaggle_jobs/verify_matrix.py` now rejects the archived Phase 4 episodes as "changed pipeline code".
+- **Where fixed.** Not reverted. Phase 5 does not reuse the archive, and `job.sh` no longer calls `verify_matrix.py`.
+- **What it affects.** No results. The archived five-case records (`results/20261220_1300_f3e0eee`) stay valid as the development check they were. If Phase 4's matrix ever has to be extended again, it has to be run from scratch or the archived configurations re-verified by hand.
+
 ## 2026-12-10 — Bengali review provenance at the v1.0 freeze
 
 The draft datasheet and the headers of both Bengali variant files said a native speaker corrected every row. The lead approved the sheet as a whole. The assistant entered the approval flags, and the lead edited zero drafts. Step 3.8 corrected the datasheet and the headers at their source in `src/qc_sheets.py`. This changes how the review can be described in the paper. All benchmark texts and QC judgments are identical to the pre-freeze versions.

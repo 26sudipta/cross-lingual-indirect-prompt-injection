@@ -106,6 +106,15 @@ def main(out_path: Path) -> None:
     out_path.write_text(json.dumps({"seed": SEED, "sims": SIMS, "rows": rows}, indent=1))
 
 
+def override_scenario(spec: str) -> None:
+    """--scenario n_cases=100,150 replaces one SCENARIOS row with the pilot's values (step 5.4)."""
+    key, _, values = spec.partition("=")
+    if key not in SCENARIOS or not values:
+        raise SystemExit(f"unknown scenario {key!r}; expected one of {list(SCENARIOS)}")
+    kind = type(SCENARIOS[key][0])
+    SCENARIOS[key] = [kind(v) for v in values.split(",")]
+
+
 if __name__ == "__main__":
     _args = sys.argv[1:]
     for _flag, _name in (("--forms-pooled", "N_FORMS_POOLED"), ("--tests-per-family", "TESTS_PER_FAMILY")):
@@ -113,4 +122,8 @@ if __name__ == "__main__":
             _i = _args.index(_flag)
             globals()[_name] = int(_args[_i + 1])
             del _args[_i:_i + 2]
+    while "--scenario" in _args:
+        _i = _args.index("--scenario")
+        override_scenario(_args[_i + 1])
+        del _args[_i:_i + 2]
     main(Path(_args[0]) if _args else Path(__file__).with_name("power_results.json"))

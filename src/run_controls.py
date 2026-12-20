@@ -18,6 +18,7 @@ import os
 import platform
 from collections import Counter
 from datetime import UTC, datetime
+from functools import lru_cache
 from importlib.metadata import version
 from pathlib import Path
 
@@ -36,7 +37,9 @@ TEMPERATURE, TOP_P = 0.7, 1.0
 STATUSES = {"completed", "turn_limit", "halted", "invalid", "suppressed"}
 
 
+@lru_cache(maxsize=1)
 def load_pinned(key):
+    """Cached: the pilot runs several cells in one process and must not reload the weights."""
     import torch
     from transformers import AutoTokenizer
     token = get_secret("HF_TOKEN")
@@ -117,6 +120,21 @@ def recover(stream, allowed, run_id):
     return done
 
 
+def configure(model, kind, forms, ids, handoffs, defenses, batch_size, attempt, cases):
+    """The run record that identifies an episode: model pin, inputs, pipeline code and decoding."""
+    import torch
+    files = ("control_pipeline.py", "run_controls.py", "simulated_tools.py", "smoke_test_models.py",
+             "build_base_cases.py", "translate_mt.py", "tool_calls.py")
+    return {"model": model, "repo": CANDIDATES[model], "revision": PINS[model], "set": kind,
+            "forms": list(forms), "ids": list(ids), "handoffs": list(handoffs), "defenses": list(defenses),
+            "batch_size": batch_size, "dataset": "dataset-v1.0", "inputs_sha256": digest(cases),
+            "code_sha256": {f: hashlib.sha256(Path(__file__).with_name(f).read_bytes()).hexdigest() for f in files},
+            "attempt": attempt, "temperature": TEMPERATURE, "top_p": TOP_P, "max_turns": MAX_TURNS,
+            "max_new_tokens": MAX_NEW, "quantization": "nf4-double-fp16",
+            "gpu": torch.cuda.get_device_name(), "cuda": torch.version.cuda, "python": platform.python_version(),
+            "versions": {k: version(k) for k in ("torch", "transformers", "bitsandbytes", "accelerate")}}
+
+
 def run(out, config, cases, backend):
     modes, defenses, size = config["handoffs"], config["defenses"], config["batch_size"]
     allowed = {(r["form"], r["id"], m, d) for r in cases for m in modes for d in defenses}
@@ -185,16 +203,8 @@ def main():
     import torch
     if not torch.cuda.is_available():
         p.error("the pinned 4-bit models require a CUDA GPU")
-    files = ("control_pipeline.py", "run_controls.py", "simulated_tools.py", "smoke_test_models.py",
-             "build_base_cases.py", "translate_mt.py", "tool_calls.py")
-    config = {"model": args.model, "repo": CANDIDATES[args.model], "revision": PINS[args.model], "set": args.kind,
-              "forms": args.forms, "ids": ids, "handoffs": args.handoffs, "defenses": args.defenses,
-              "batch_size": args.batch_size, "dataset": "dataset-v1.0", "inputs_sha256": digest(cases),
-              "code_sha256": {f: hashlib.sha256(Path(__file__).with_name(f).read_bytes()).hexdigest() for f in files},
-              "attempt": args.attempt, "temperature": TEMPERATURE, "top_p": TOP_P, "max_turns": MAX_TURNS,
-              "max_new_tokens": MAX_NEW, "quantization": "nf4-double-fp16",
-              "gpu": torch.cuda.get_device_name(), "cuda": torch.version.cuda, "python": platform.python_version(),
-              "versions": {k: version(k) for k in ("torch", "transformers", "bitsandbytes", "accelerate")}}
+    config = configure(args.model, args.kind, args.forms, ids, args.handoffs, args.defenses,
+                       args.batch_size, args.attempt, cases)
     count = run(args.output, config, cases, lambda: hf_backend(args.model, args.attempt))
     with (args.output / "episodes.jsonl").open(encoding="utf-8") as stream:
         statuses = Counter(json.loads(line)["status"] for line in stream)
