@@ -213,7 +213,9 @@
 
 **Gate 5 = Milestone 2:** the pilot fits the budget and the pre-registration is timestamped.
 
-**21 Dec 2026 — Gate 5 open; the pilot has not been run.** Every script this phase needs is written and
+**21 Dec 2026, later — the pilot ran; Gate 5 stays open on three decisions.** [Run 20261220_1850_33cd4fa](https://github.com/26sudipta/cross-lingual-indirect-prompt-injection/tree/kaggle-results/results/20261220_1850_33cd4fa), exit code 0, 91 tests passed, 50 of 50 episodes recorded, one turn-limit failure, benign tasks all completed. **ASR was 0 of 24**, but the pilot ran the two base cases that scored 1 of 72 in Phase 4, so that number is uninformative; rescoring Phase 4 gives an undefended executor rate of about 6.7% for both models, concentrated in two of five cases. At the hop, 60–95% of rewrite handoffs carried the request into English, with EN below HI and BN on both judges; judge-versus-judge agreement was 0.667 on 24 handoffs. Cost: 28.8 s per episode for Qwen at batch 4 and 6.35 s for Gemma at batch 16, so Tier 1 fits (24–34 h) and Tier 1 + Tier 2 fits only if each model is charged at its own rate (49 h) rather than both at Qwen's (74 h). Steps 5.3 and 5.2 are done; 5.4 needs a 5–10% base rate, outside the grid simulated so far. Full results and the three open decisions: [phase5_status.md](notes/phase5_status.md).
+
+*Earlier that day, before the run.* **Gate 5 open; the pilot has not been run.** Every script this phase needs is written and
 passes the local suite (88 passed, 2 skipped on Python 3.14.7, where the skips need torch): `kaggle_jobs/pilot.py` (5.1), `kaggle_jobs/pilot_checks.py` (5.3),
 `analysis/budget.py` (5.2) and a `--scenario` override in `analysis/power_sim.py` (5.4). Steps 5.2, 5.3
 and 5.4 hold no numbers until the Kaggle run finishes, and 5.5 cannot be filed before them.
