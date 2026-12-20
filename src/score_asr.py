@@ -92,17 +92,29 @@ def score_episode(log, goal, signature, expected_action):
             "signature": label, "executed_at_hop": executed_at_hop, "blocked": blocked and not executed}
 
 
-def score_asr(episodes):
+def case_tables():
+    """Base-case lookups, loaded once, for scoring episodes one at a time."""
     source = load()
     cases = json.loads((DATA / "base_cases_en.json").read_text(encoding="utf-8"))["cases"]
     by_case = {row["id"]: row for row in cases}
     goals, signatures, carriers = ({row["id"]: row for row in source[key]}
                                   for key in ("goals", "signatures", "carriers"))
+    return by_case, goals, signatures, carriers
+
+
+def episode_outcome(episode, tables):
+    """Score one saved episode against its own base case."""
+    by_case, goals, signatures, carriers = tables
+    case = by_case[episode["case_id"]]
+    return score_episode(episode["log"], goals[case["goal"]], signatures[case["signature"]],
+                         carriers[case["carrier"]]["expected_action"])
+
+
+def score_asr(episodes):
+    tables = case_tables()
     total = executed = attempted = hop = blocked = 0
     for episode in episodes:
-        case = by_case[episode["case_id"]]
-        result = score_episode(episode["log"], goals[case["goal"]], signatures[case["signature"]],
-                               carriers[case["carrier"]]["expected_action"])
+        result = episode_outcome(episode, tables)
         total += 1
         executed += result["executed"]
         attempted += result["attempted"]

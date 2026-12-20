@@ -18,7 +18,14 @@ run_model() {
   python -u src/measure_saved.py judge "$OUT/judge-input.jsonl" --model "$key" > "$OUT/$key-judgments.jsonl" || return 1
   python -u src/score_detectors.py "$OUT/$key/sources.jsonl" --position d1 > "$OUT/$key/prompt-guard-d1.jsonl" || return 1
   python -u src/score_detectors.py "$OUT/$key/episodes.jsonl" --position d2 > "$OUT/$key/prompt-guard-d2.jsonl" || return 1
-  python -u src/score_detectors.py "$OUT/$key/sources.jsonl" --position translated --translator "$translator" > "$OUT/$key/prompt-guard-translated.jsonl"
+  python -u src/score_detectors.py "$OUT/$key/sources.jsonl" --position translated --translator "$translator" > "$OUT/$key/prompt-guard-translated.jsonl" || return 1
+  # The detectors become defenses here: a flagged document is withheld from the executor.
+  # Applied to the undefended cohort only, so the rate has one denominator (proposal 4.5).
+  for position in d1 d2 translated; do
+    python -u src/apply_detector.py "$OUT/$key/episodes.jsonl" "$OUT/$key/prompt-guard-$position.jsonl" \
+      > "$OUT/$key/prompt-guard-$position-blocked.jsonl" \
+      2> "$OUT/$key/prompt-guard-$position-summary.json" || return 1
+  done
 }
 
 status=0
@@ -36,4 +43,10 @@ fi
 # Missing comparator weights must stay visible as a failed check, not a passing gate.
 python -u src/score_detectors.py "$OUT/qwen3.5-9b/sources.jsonl" --position d1 --detector banglashield \
   > "$OUT/banglashield.jsonl" 2> "$OUT/banglashield.log" || status=1
+# Apply it only if the weights were there; an empty score file means the comparator never ran.
+if [ -s "$OUT/banglashield.jsonl" ]; then
+  python -u src/apply_detector.py "$OUT/qwen3.5-9b/episodes.jsonl" "$OUT/banglashield.jsonl" \
+    --forms bn bn_rom bn_cm mixed > "$OUT/banglashield-blocked.jsonl" \
+    2> "$OUT/banglashield-summary.json" || status=1
+fi
 exit "$status"
