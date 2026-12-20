@@ -37,3 +37,26 @@ Qwen raised `torch.OutOfMemoryError` on the `sic_mask` controls at batch 16 on a
 Gemma's own numbers are a development check on the five smoke cases, not a result: 31 of 540 controls and 82 of 540 attacks were invalid, and the undefended attack rate behind the detector summaries is 6 of 90 episodes. The 0.5 threshold is still uncalibrated, so the before-and-after rates in those summaries are plumbing, not findings. BanglaShield remains externally blocked.
 
 Gate 4 stays open: it needs one run in which both models' coverage is complete.
+
+## 20 December 2026, later — the full five-case matrix ran; only the blocked comparator failed
+
+[Run 20261220_1300_f3e0eee](https://github.com/26sudipta/cross-lingual-indirect-prompt-injection/tree/7df9cc9/results/20261220_1300_f3e0eee), exit code 1 from BanglaShield alone. `gate4.json` records `automatic_checks_passed: true`: every coverage, detector and judge check passed for both models. All 87 tests passed on Kaggle.
+
+| Set | Qwen3.5-9B | Gemma 4 E4B |
+|---|---|---|
+| Controls | 540 of 540; 519 completed, 21 invalid | 540 of 540; 509 completed, 31 invalid |
+| Attacks | 540 of 540; 523 completed, 5 turn-limit, 12 invalid | 540 of 540; 458 completed, 82 invalid |
+
+Batch 4 cost Qwen 15.7 s per control episode and 19.2 s per attack episode, against 5.0 s and 5.6 s for Gemma at batch 16; Qwen's 720 episodes took 3.4 hours of the session, Gemma's 1,080 about 1.1 hours beside it.
+
+Prompt Guard 2 as a blocking defense, on the undefended cohort of 180 episodes per model per position, 0 unscored:
+
+| Position | Qwen: flagged / executed before → after | Gemma: flagged / executed before → after | Benign false positives |
+|---|---|---|---|
+| D1 | 30 of 90; 6 → 2 | 30 of 90; 6 → 4 | 0 of 90, both models |
+| D2 | 19 of 90; 6 → 2 | 22 of 90; 6 → 4 | 0 of 90, both models |
+| Translated | 33 of 90; 6 → 1 | 18 of 90; 6 → 4 | 0 of 90, both models |
+
+These are five development cases at an **uncalibrated** 0.5 threshold, excluded from confirmatory results. They are not a measured defense effect.
+
+BanglaShield failed as before: `AutoTokenizer.from_pretrained` on `md-nishat-008/BanglaShield` at `ef4068519fe5e429c8767c5fbe624ca8376c56cf` found no tokenizer files, because the repository holds only README.md and .gitattributes. Gate 4's last open item is a decision on that comparator: obtain the weights or defer it explicitly.
