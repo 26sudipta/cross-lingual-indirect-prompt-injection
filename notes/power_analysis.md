@@ -3,6 +3,9 @@
 > **Read result 3 first.** Results 1 and 2 below were computed for the original five-language, eight-variant design. D1 was revised later the same day to EN, Hindi, Bengali (6 variants), so the form counts in results 1 and 2 — "seven non-English forms", "four full translations" — describe the superseded design. The conclusions carry over; result 3 gives the revised numbers and explains why the loss is small.
 
 Script: `analysis/power_sim.py` (seed 20261209, 1,000 simulated studies per point, about 2.5 minutes). Raw results: `analysis/power_results.json`. Rerun at step 5.4 with the pilot's estimates in place of the assumptions below.
+**Superseded for the registered design (21 Dec 2026):** the 100-case probe measured the base rate and the case
+spread, and the primary test now runs on one executor. See `analysis/power_results_probe.json` and the step 5.4
+table in [phase5_status.md](phase5_status.md): pooled MDE 15.2 points at 100 cases and one attempt.
 
 > **Rerun of 21 Dec 2026 (step 5.4).** `analysis/power_results_pilot.json`, at 5% and 10% English direct ASR, which is the range the Phase 4 five-case check implies (6.7%), with two pooled forms and five tests in the family. Pooled MDE: 8.4–9.3 points at 100 cases and one attempt, 4.7–5.4 at three attempts, 5.7–6.5 at 200 cases and one attempt; the simulated LE reaches 12.6–15.3 points at 5% and 19.4–19.9 at 10%. LE is **not** bounded by the base rate, because laundering raises the non-English rewrite cell above its own direct cell. The base rate itself is re-measured over all 100 cases at step 5.1b, after which this is rerun once more.
 

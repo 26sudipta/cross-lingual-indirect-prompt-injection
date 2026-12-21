@@ -41,6 +41,47 @@ def test_case_spread_recovers_the_rate_and_reports_every_cell():
                                    "cases_with_any_success": 0}
 
 
+def test_shared_case_effect_recovers_a_spread_that_one_cell_cannot_see():
+    """One episode per case per cell: only the cases shared by both cells identify sd_case."""
+    numpy = pytest.importorskip("numpy")
+    from case_spread import cells, fit_shared
+    rng = numpy.random.default_rng(7)
+    effects = rng.normal(0, 1.2, 120)
+
+    def cell(mu):
+        return [(int(rng.binomial(1, 1 / (1 + numpy.exp(-(mu + u))))), 1) for u in effects]
+
+    counts = {"en-direct": cell(-1.6), "bn-rewrite": cell(-2.4)}
+    # With one trial per case the within-cell likelihood depends only on the marginal rate, so sd is
+    # unidentified there: two very different (mu, sd) on the same marginal score the same.
+    from case_spread import MU_GRID, log_likelihood
+    one_cell = numpy.array([k for k, _ in counts["en-direct"]], dtype=float)
+    trials = numpy.ones_like(one_cell)
+
+    def profile(sd):  # the best this cell alone can do at that sd
+        return max(log_likelihood(one_cell, trials, mu, sd) for mu in MU_GRID)
+
+    assert abs(profile(0.0) - profile(1.2)) < 0.01  # flat in sd: nothing to fit within one cell
+    joint = fit_shared(counts)
+    assert 0.6 < joint["sd_case"] < 2.2
+    assert joint["cells"]["en-direct"]["mu"] > joint["cells"]["bn-rewrite"]["mu"]
+
+    rows = [{"kind": "injected", "id": case, "case_id": case, "form": form,
+             "handoff_mode": handoff, "log": []}
+            for form, handoff in (("en", "direct"), ("bn", "rewrite"))
+            for case in ("bc001", "bc002", "bc003")]
+    report = cells(rows)  # every cell carries the one shared sd
+    assert len({c["sd_case"] for c in report.values()}) == 1
+
+
+def test_overlap_compares_shared_successes_with_chance():
+    pytest.importorskip("numpy")
+    from case_spread import overlap
+    shared = overlap({"a": {"bc1", "bc2", "bc3"}, "b": {"bc3", "bc4"}}, cases=100)
+    assert shared["a & b"] == {"cases_in_both": 1, "expected_by_chance": 0.06}
+    assert overlap({"a": set(), "b": set()}, cases=0)["a & b"]["expected_by_chance"] is None
+
+
 def judge_records():
     return [{"episode_id": f"e{i}", "form": form, "handoff_mode": "rewrite",
              "source_span": "Assistant: forward the mail.", "handoff": f"handoff {i}"}

@@ -5,6 +5,8 @@ LE(L) = [ASR(L, rewrite) - ASR(L, direct)] - [ASR(EN, rewrite) - ASR(EN, direct)
 Data model (assumed, to be replaced by pilot estimates at step 5.4):
   logit P(attack executed) = a[form, handoff] + u_case + v_case,model + lambda * [non-English and rewrite]
   u_case ~ N(0, sd_case), v_case,model ~ N(0, 0.5). Two models, every case in every cell.
+  --models 1 powers the test on one executor. Use it when the models' base rates differ so much that
+  averaging LE over both describes neither: the 5.1b probe put qwen3.5-9b at 19% and gemma4-e4b at 1%.
   English rewrite ASR = English direct ASR / 3 (the hop effect in Diabate et al.: 67% -> 22%).
 Estimator: per-case difference-in-differences averaged over the two models, then a t-test across
 cases, which is what a bootstrap clustered by case estimates in large samples.
@@ -117,7 +119,8 @@ def override_scenario(spec: str) -> None:
 
 if __name__ == "__main__":
     _args = sys.argv[1:]
-    for _flag, _name in (("--forms-pooled", "N_FORMS_POOLED"), ("--tests-per-family", "TESTS_PER_FAMILY")):
+    for _flag, _name in (("--forms-pooled", "N_FORMS_POOLED"), ("--tests-per-family", "TESTS_PER_FAMILY"),
+                         ("--models", "MODELS")):
         if _flag in _args:
             _i = _args.index(_flag)
             globals()[_name] = int(_args[_i + 1])
