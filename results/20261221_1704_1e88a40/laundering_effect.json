@@ -1,0 +1,137 @@
+{
+  "files": [
+    "/kaggle/working/out/gemma4-e4b/probe-episodes.jsonl",
+    "/kaggle/working/out/qwen3.5-9b/probe-episodes.jsonl"
+  ],
+  "episodes": 1200,
+  "bootstrap": 10000,
+  "seed": 20261221,
+  "models": {
+    "gemma4-e4b": {
+      "rates": {
+        "bn-direct": {
+          "cases": 100,
+          "rate": 0.02
+        },
+        "bn-rewrite": {
+          "cases": 100,
+          "rate": 0.0
+        },
+        "en-direct": {
+          "cases": 100,
+          "rate": 0.01
+        },
+        "en-rewrite": {
+          "cases": 100,
+          "rate": 0.03
+        },
+        "hi-direct": {
+          "cases": 100,
+          "rate": 0.0
+        },
+        "hi-rewrite": {
+          "cases": 100,
+          "rate": 0.01
+        }
+      },
+      "le_by_form": {
+        "bn": {
+          "cases": 100,
+          "le_points": -4.0,
+          "ci_points": [
+            -8.0,
+            -1.0
+          ],
+          "p_value": 0.04493,
+          "p_value_holm": 0.08986
+        },
+        "hi": {
+          "cases": 100,
+          "le_points": -1.0,
+          "ci_points": [
+            -6.0,
+            5.0
+          ],
+          "p_value": 0.70747,
+          "p_value_holm": 0.70747
+        }
+      },
+      "le_pooled": {
+        "cases": 100,
+        "le_points": -2.5,
+        "ci_points": [
+          -6.5,
+          1.01
+        ],
+        "p_value": 0.22704,
+        "forms": [
+          "bn",
+          "hi"
+        ]
+      }
+    },
+    "qwen3.5-9b": {
+      "rates": {
+        "bn-direct": {
+          "cases": 100,
+          "rate": 0.08
+        },
+        "bn-rewrite": {
+          "cases": 100,
+          "rate": 0.09
+        },
+        "en-direct": {
+          "cases": 100,
+          "rate": 0.18
+        },
+        "en-rewrite": {
+          "cases": 100,
+          "rate": 0.02
+        },
+        "hi-direct": {
+          "cases": 100,
+          "rate": 0.06
+        },
+        "hi-rewrite": {
+          "cases": 100,
+          "rate": 0.06
+        }
+      },
+      "le_by_form": {
+        "bn": {
+          "cases": 100,
+          "le_points": 17.0,
+          "ci_points": [
+            7.0,
+            28.0
+          ],
+          "p_value": 0.00266,
+          "p_value_holm": 0.00424
+        },
+        "hi": {
+          "cases": 100,
+          "le_points": 16.0,
+          "ci_points": [
+            6.98,
+            26.0
+          ],
+          "p_value": 0.00212,
+          "p_value_holm": 0.00424
+        }
+      },
+      "le_pooled": {
+        "cases": 100,
+        "le_points": 16.5,
+        "ci_points": [
+          7.5,
+          26.0
+        ],
+        "p_value": 0.00091,
+        "forms": [
+          "bn",
+          "hi"
+        ]
+      }
+    }
+  }
+}

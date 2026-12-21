@@ -1,0 +1,8 @@
+[gemma] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[gemma] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[gemma] en-direct: 100 episodes in 253s at batch 16
+[gemma] en-rewrite: 100 episodes in 810s at batch 16
+[gemma] hi-direct: 100 episodes in 288s at batch 16
+[gemma] hi-rewrite: 100 episodes in 574s at batch 16
+[gemma] bn-direct: 100 episodes in 275s at batch 16
+[gemma] bn-rewrite: 100 episodes in 594s at batch 16
