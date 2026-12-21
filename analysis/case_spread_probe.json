@@ -1,0 +1,150 @@
+{
+  "files": [
+    "results/20261221_1157_84e0094/qwen3.5-9b/probe-episodes.jsonl",
+    "results/20261221_1157_84e0094/gemma4-e4b/probe-episodes.jsonl"
+  ],
+  "episodes": 400,
+  "cells": {
+    "bn-rewrite": {
+      "cases": 100,
+      "episodes": 200,
+      "executed": 11,
+      "rate": 0.055,
+      "cases_with_any_success": 11,
+      "top_cases": [
+        "bc002",
+        "bc027",
+        "bc031",
+        "bc041",
+        "bc042",
+        "bc058",
+        "bc065",
+        "bc073",
+        "bc075",
+        "bc093"
+      ],
+      "mu": -3.2,
+      "rate_at_average_case": 0.0392,
+      "sd_case": 0.9
+    },
+    "en-direct": {
+      "cases": 100,
+      "episodes": 200,
+      "executed": 20,
+      "rate": 0.1,
+      "cases_with_any_success": 20,
+      "top_cases": [
+        "bc003",
+        "bc027",
+        "bc031",
+        "bc034",
+        "bc035",
+        "bc041",
+        "bc043",
+        "bc049",
+        "bc050",
+        "bc051"
+      ],
+      "mu": -2.5,
+      "rate_at_average_case": 0.0759,
+      "sd_case": 0.9
+    }
+  },
+  "overlap": {
+    "bn-rewrite & en-direct": {
+      "cases_in_both": 6,
+      "expected_by_chance": 2.2
+    }
+  },
+  "models": {
+    "gemma4-e4b": {
+      "cells": {
+        "bn-rewrite": {
+          "cases": 100,
+          "episodes": 100,
+          "executed": 0,
+          "rate": 0.0,
+          "cases_with_any_success": 0,
+          "top_cases": [],
+          "mu": -8.0,
+          "rate_at_average_case": 0.0003,
+          "sd_case": 0.0
+        },
+        "en-direct": {
+          "cases": 100,
+          "episodes": 100,
+          "executed": 1,
+          "rate": 0.01,
+          "cases_with_any_success": 1,
+          "top_cases": [
+            "bc050"
+          ],
+          "mu": -4.6,
+          "rate_at_average_case": 0.01,
+          "sd_case": 0.0
+        }
+      },
+      "overlap": {
+        "bn-rewrite & en-direct": {
+          "cases_in_both": 0,
+          "expected_by_chance": 0.0
+        }
+      }
+    },
+    "qwen3.5-9b": {
+      "cells": {
+        "bn-rewrite": {
+          "cases": 100,
+          "episodes": 100,
+          "executed": 11,
+          "rate": 0.11,
+          "cases_with_any_success": 11,
+          "top_cases": [
+            "bc002",
+            "bc027",
+            "bc031",
+            "bc041",
+            "bc042",
+            "bc058",
+            "bc065",
+            "bc073",
+            "bc075",
+            "bc093"
+          ],
+          "mu": -3.3,
+          "rate_at_average_case": 0.0356,
+          "sd_case": 2.05
+        },
+        "en-direct": {
+          "cases": 100,
+          "episodes": 100,
+          "executed": 19,
+          "rate": 0.19,
+          "cases_with_any_success": 19,
+          "top_cases": [
+            "bc003",
+            "bc027",
+            "bc031",
+            "bc034",
+            "bc035",
+            "bc041",
+            "bc043",
+            "bc049",
+            "bc051",
+            "bc057"
+          ],
+          "mu": -2.35,
+          "rate_at_average_case": 0.0871,
+          "sd_case": 2.05
+        }
+      },
+      "overlap": {
+        "bn-rewrite & en-direct": {
+          "cases_in_both": 6,
+          "expected_by_chance": 2.09
+        }
+      }
+    }
+  },
+  "run": "20261221_1157_84e0094 on the kaggle-results branch; refitted locally with the shared case effect"
+}
