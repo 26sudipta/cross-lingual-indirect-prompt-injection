@@ -234,6 +234,28 @@ labels separate copying from comprehension: en-direct gave 7 resolved, 8 code-on
 signature of 19; bn-rewrite gave 1 resolved, 2 code-only and 8 with none of 11. The hop lowers both the
 rate and the depth of the execution.
 
+### Step 5.4b: the second probe, and why the first was not enough
+
+LE(L) = [ASR(L, rewrite) - ASR(L, direct)] - [ASR(EN, rewrite) - ASR(EN, direct)]. The first probe ran
+`en-direct` and `bn-rewrite`: two of the four cells that expression needs, and one of them from each
+bracket. Everything said about LE so far therefore came from `power_sim.py`'s assumption that a hop cuts
+the English rate to a third of itself, borrowed from Diabate et al. and never tested here.
+
+`kaggle_jobs/asr_probe.py` now runs all six cells (en, hi, bn x direct, rewrite), 100 cases each, 600
+episodes a model, 1,200 in all. All six run in one session, including the two the first probe already
+covered: re-running them costs about 25 minutes and removes any need to stitch cells across runs whose
+weights or sampling state I have not checked for reproducibility. Expected cost at the measured rates,
+2.20 h for qwen3.5-9b at 13.19 s an episode and 0.73 h for gemma4-e4b at 4.39 s, is about **3 GPU hours**.
+
+`analysis/laundering_effect.py` then estimates LE per form: the per-case difference-in-differences
+averaged over base cases, a 95% percentile bootstrap over cases (10,000 draws, seed 20261221), the paired
+t-test the power simulation assumes, and Holm across the non-English forms. A case counts only when all
+four of its cells ran. On synthetic data with a 9-point planted effect, 100 cases and one episode a cell,
+the point estimate is recovered but the interval is wide enough to include zero about two times in three,
+which is the same story the 15.2-point MDE tells; at twenty episodes a cell the interval excludes zero.
+These probe episodes stay pilot data and are excluded from the confirmatory tests, so the Tier 1 primary
+(4.3 h) still runs again afterwards.
+
 ### What this does to the power analysis (step 5.4, rerun)
 
 `analysis/power_results_probe.json`, from `--models 1 --scenario asr_en_direct=0.09 --scenario

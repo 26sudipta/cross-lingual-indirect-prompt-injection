@@ -1,6 +1,6 @@
-# Step 5.1b: probe all 100 base cases, estimate the base rate and its spread, re-estimate the budget.
-STEP="5.1b"
-STEP_NAME="probe all 100 base cases, estimate the base rate and its spread, re-estimate the budget"
+# Step 5.4b: probe all six cells, measure the laundering effect itself, re-estimate the budget.
+STEP="5.4b"
+STEP_NAME="probe all six cells over 100 base cases and measure the laundering effect"
 set -euo pipefail
 gpus=$(nvidia-smi -L | wc -l)
 if (( gpus < 1 )); then
@@ -41,7 +41,7 @@ run_probe() {
 }
 
 status=0
-say "probing both models: en-direct and bn-rewrite over all 100 base cases, 200 episodes a model"
+say "probing both models: en, hi and bn x direct and rewrite over all 100 base cases, 600 a model"
 if (( gpus >= 2 )); then
   CUDA_VISIBLE_DEVICES=0 run_probe qwen3.5-9b qwen &
   qwen_pid=$!
@@ -58,6 +58,10 @@ say "probes finished, status $status"
 # The base rate, how far it varies by case, and the cost per episode at the probe's batch size.
 say "summarizing the spread over cases"
 python -u analysis/case_spread.py "$OUT"/*/probe-episodes.jsonl --out "$OUT/case_spread.json" || status=1
+# With all four cells of each 2x2 present, LE is measured rather than simulated.
+say "estimating the laundering effect"
+python -u analysis/laundering_effect.py "$OUT"/*/probe-episodes.jsonl \
+  --out "$OUT/laundering_effect.json" || status=1
 say "re-estimating the budget"
 python -u analysis/budget.py --timings "$OUT"/*/probe-timings.json --out "$OUT/budget.json" || status=1
 say "step $STEP done, exit status $status"

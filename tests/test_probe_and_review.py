@@ -15,12 +15,16 @@ import blind_sheet
 from run_controls import selected_cases
 
 
-def test_probe_covers_every_base_case_twice_per_model():
+def test_probe_covers_every_base_case_in_every_cell_of_the_design():
     sizes = [len(selected_cases(list(forms), list(ids), kind)) * len(handoffs)
              for _, kind, forms, ids, handoffs, _ in asr_probe.CELLS]
-    assert sizes == [100, 100]
-    assert sum(sizes) == asr_probe.EPISODES_PER_MODEL == 200
+    assert sizes == [100] * 6  # three forms x two handoffs, every base case in each
+    assert sum(sizes) == asr_probe.EPISODES_PER_MODEL == 600
     assert {c[4][0] for c in asr_probe.CELLS} == {"direct", "rewrite"}
+    assert {c[2][0] for c in asr_probe.CELLS} == {"en", "hi", "bn"}
+    # Both cells of each form, so the laundering effect has all four cells of its 2x2.
+    assert [c[0] for c in asr_probe.CELLS] == ["en-direct", "en-rewrite", "hi-direct",
+                                               "hi-rewrite", "bn-direct", "bn-rewrite"]
 
 
 def test_case_spread_recovers_the_rate_and_reports_every_cell():

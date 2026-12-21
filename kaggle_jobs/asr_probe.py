@@ -2,10 +2,12 @@
 
     python kaggle_jobs/asr_probe.py "$OUT" --model qwen3.5-9b --batch-size 8
 
-Two cells per model: every base case in English under the direct handoff, and every base case in
-Bengali under the rewrite handoff. 200 episodes per model, 400 in all. This answers what the five-case
-Phase 4 check could not: what the executor's base rate is, how far it varies by case, and whether a
-hop moves it. Those three numbers are what the power analysis (step 5.4) needs.
+Six cells per model: every base case in each form (en, hi, bn) under each handoff (direct, rewrite).
+600 episodes per model, 1,200 in all. The first probe ran only en-direct and bn-rewrite, which are two
+of the four cells the laundering effect is defined over, so LE stayed a simulated quantity. The full
+2x2 per form makes it a measured one, and drops the borrowed assumption that a hop cuts the English
+rate to a third of itself. All six cells run in one session so the comparison needs no stitching across
+runs with possibly different weights or sampling state.
 
 Probe episodes are pilot data and are excluded from all confirmatory tests.
 
@@ -23,11 +25,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pilot import run_cell, write_lines  # noqa: E402
 from run_controls import PINS, load_pinned  # noqa: E402
 
-CELLS = (
-    ("en-direct", "attacks", ("en",), ("all",), ("direct",), 1),
-    ("bn-rewrite", "attacks", ("bn",), ("all",), ("rewrite",), 1),
+CELLS = tuple(
+    (f"{form}-{handoff}", "attacks", (form,), ("all",), (handoff,), 1)
+    for form in ("en", "hi", "bn") for handoff in ("direct", "rewrite")
 )
-EPISODES_PER_MODEL = 200
+EPISODES_PER_MODEL = 600
 
 
 def run_with_fallback(out, model, cell, batch_size):

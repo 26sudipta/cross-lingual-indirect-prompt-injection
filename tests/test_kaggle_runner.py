@@ -63,7 +63,8 @@ def test_probe_job_propagates_model_failures_and_assigns_gpus(tmp_path):
          '    mkdir -p "$OUT/$4"\n'
          '    touch "$OUT/$4/probe-episodes.jsonl" "$OUT/$4/probe-timings.json"\n'
          '    [[ "$4" != "$FAIL_MODEL" ]] ;;\n'
-         '  analysis/case_spread.py|analysis/budget.py) echo "$*" >> "$OUT/reports" ;;\n'
+         '  analysis/case_spread.py|analysis/laundering_effect.py|analysis/budget.py)\n'
+         '    echo "$*" >> "$OUT/reports" ;;\n'
          '  *) exit 0 ;;\n'
          'esac\n')
     for n, failure, expected in [(1, "", 0), (2, "", 0), (2, "qwen3.5-9b", 1)]:
@@ -80,7 +81,8 @@ def test_probe_job_propagates_model_failures_and_assigns_gpus(tmp_path):
             f"{gpu} {key} {batches[key]}" for key, gpu in gpus.items())
         # Both reports run over the probe files of both models, even after one model failed.
         reports = (out / "reports").read_text().splitlines()
-        assert [line.split()[0] for line in reports] == ["analysis/case_spread.py", "analysis/budget.py"]
+        assert [line.split()[0] for line in reports] == [
+            "analysis/case_spread.py", "analysis/laundering_effect.py", "analysis/budget.py"]
         assert all(str(out) in line for line in reports)
 
 
