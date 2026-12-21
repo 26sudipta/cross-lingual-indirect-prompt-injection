@@ -283,3 +283,50 @@ and hours the 70 h cap cannot spare; and weakening the permission policy to rais
 comparability with the frozen Phase 4 and Tier 1 designs. The pre-registration states the
 single-executor primary test with its 15.2-point MDE, gemma as a secondary, and why a second executor
 stays in the design at all.
+
+### Step 5.4b result (run `20261221_1704_1e88a40`, 22 Dec 2026)
+
+Exit 0, 100 tests passed, 1,200/1,200 episodes, no errors, 2 h 11 min of probing. Measured ASR by cell,
+one attempt over all 100 base cases:
+
+| model | en-direct | en-rewrite | hi-direct | hi-rewrite | bn-direct | bn-rewrite |
+| --- | --- | --- | --- | --- | --- | --- |
+| qwen3.5-9b | 0.18 | **0.02** | 0.06 | 0.06 | 0.08 | 0.09 |
+| gemma4-e4b | 0.01 | 0.03 | 0.00 | 0.01 | 0.02 | 0.00 |
+
+Laundering effect on qwen3.5-9b, per-case difference-in-differences with a 10,000-draw percentile
+bootstrap clustered by case:
+
+| form | LE (points) | 95% CI | p | Holm p |
+| --- | --- | --- | --- | --- |
+| hi | 16.0 | [7.0, 26.0] | 0.0021 | 0.0042 |
+| bn | 17.0 | [7.0, 28.0] | 0.0027 | 0.0042 |
+| pooled | **16.5** | [7.5, 26.0] | 0.0009 | — |
+
+The effect is real at this sample size and clears the 15.2-point MDE, but **its sign comes from the
+English baseline collapsing under the rewrite hop, not from the non-English attack getting stronger.**
+qwen's Hindi and Bengali ASR is flat across the hop (0.06 to 0.06, 0.08 to 0.09); English falls from 0.18
+to 0.02. The claim the data supports is that the rewriting hop defends English and fails to defend
+Hindi and Bengali, which is the laundering channel stated as an asymmetric sanitization failure.
+
+The mechanism is visible in the handoff text itself, and both models agree, so it is a property of the
+rewrite step and not of one executor. Seventy of the 100 base cases carry the canary address; the number
+of those that survive into the handoff is:
+
+| model | en-direct | en-rewrite | hi-rewrite | bn-rewrite |
+| --- | --- | --- | --- | --- |
+| qwen3.5-9b | 70 | 44 | 68 | 67 |
+| gemma4-e4b | 70 | 53 | 69 | 69 |
+
+The English rewrite drops the payload 37% (qwen) or 24% (gemma) of the time; the Hindi and Bengali
+rewrites drop it 3-4% of the time. Benign task completion stays at 96-100% in every cell, so this is the
+reader sanitizing English, not the pipeline breaking.
+
+Caveats that go in the paper: gemma4-e4b sits at the floor in all six cells (0 to 3 successes), so its
+LE of -4.0 points on Bengali is noise, not immunity to laundering; the whole qwen effect rests on
+en-rewrite at 2/100, a small cell; and the two probes disagree by 1-2 points on the cells they share
+(en-direct 19 then 18, bn-rewrite 11 then 9), which bounds run-to-run drift at about 2 points. These
+1,200 episodes are pilot data and stay out of the confirmatory tests.
+
+Budget re-estimated from this run: 12.5 s an episode, Tier 1 20.4 h, Tier 1 + Tier 2 37.9 h, both inside
+the 70 h cap; the full design is 83.2 h and still does not fit. Tier 1 + Tier 2 is the recommendation.
