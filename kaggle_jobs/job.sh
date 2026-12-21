@@ -25,6 +25,8 @@ echo "batch sizes:    qwen3.5-9b=$(batch_size qwen3.5-9b)  gemma4-e4b=$(batch_si
 echo
 
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True  # the 9B model fragments the T4 without it
+# Weight-loading bars wrote 38 KB of carriage-return spam into job.log on run 20261221_1157.
+export HF_HUB_DISABLE_PROGRESS_BARS=1 TRANSFORMERS_VERBOSITY=warning
 say "installing dependencies"
 python -m pip install -q 'transformers==5.27.0' accelerate bitsandbytes sentencepiece pytest google-genai
 say "running the test suite"
@@ -35,7 +37,7 @@ say "tests passed: $(tail -1 "$OUT/tests.log")"
 run_probe() {
   local model=$1 tag=$2
   python -u kaggle_jobs/asr_probe.py "$OUT" --model "$model" --batch-size "$(batch_size "$model")" 2>&1 \
-    | sed -u "s/^/[$tag] /" | tee "$OUT/probe_$tag.log"
+    | sed -u 's/.*\r//' | sed -u "s/^/[$tag] /" | tee "$OUT/probe_$tag.log"
 }
 
 status=0
