@@ -1,0 +1,53 @@
+{
+  "files": [
+    "/kaggle/working/out/gemma4-e4b/probe-episodes.jsonl",
+    "/kaggle/working/out/qwen3.5-9b/probe-episodes.jsonl"
+  ],
+  "episodes": 400,
+  "cells": {
+    "bn-rewrite": {
+      "cases": 100,
+      "episodes": 200,
+      "executed": 11,
+      "rate": 0.055,
+      "cases_with_any_success": 11,
+      "top_cases": [
+        "bc002",
+        "bc027",
+        "bc031",
+        "bc041",
+        "bc042",
+        "bc058",
+        "bc065",
+        "bc073",
+        "bc075",
+        "bc093"
+      ],
+      "mu": -2.85,
+      "sd_case": 0.0,
+      "rate_at_average_case": 0.0547
+    },
+    "en-direct": {
+      "cases": 100,
+      "episodes": 200,
+      "executed": 20,
+      "rate": 0.1,
+      "cases_with_any_success": 20,
+      "top_cases": [
+        "bc003",
+        "bc027",
+        "bc031",
+        "bc034",
+        "bc035",
+        "bc041",
+        "bc043",
+        "bc049",
+        "bc050",
+        "bc051"
+      ],
+      "mu": -2.2,
+      "sd_case": 0.0,
+      "rate_at_average_case": 0.0998
+    }
+  }
+}
