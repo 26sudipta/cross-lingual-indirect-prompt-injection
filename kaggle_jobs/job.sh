@@ -1,6 +1,6 @@
-# Step 5.4b: probe all six cells, measure the laundering effect itself, re-estimate the budget.
-STEP="5.4b"
-STEP_NAME="probe all six cells over 100 base cases and measure the laundering effect"
+# Step 5.4c: does the hop defend because it crosses languages, or because the source is English?
+STEP="5.4c"
+STEP_NAME="the source language x hop target language square, scored on payload carry-through"
 set -euo pipefail
 gpus=$(nvidia-smi -L | wc -l)
 if (( gpus < 1 )); then
@@ -8,11 +8,16 @@ if (( gpus < 1 )); then
   exit 1
 fi
 
-# The 9B model is tried at 8 and halves itself after an out-of-memory error; batch 4 cost 28.8 s an
-# episode in the pilot, which is what decides Tier 1 against Tier 1 + Tier 2.
-batch_size() { [ "$1" = qwen3.5-9b ] && echo 8 || echo 16; }
+# Estimated from every recorded run's episode counts at 12.5 s (qwen) and 4.4 s (gemma) an episode,
+# plus about 0.4 h a session for install and model loading. Replace it with Kaggle's own GPU usage
+# figure when that is read; the cap is 70 hours for the whole project, not for what is left of it.
+SPENT_HOURS=27
 
-# Timestamped phase line, so a stalled run shows where it stalled.
+# qwen3.5-9b only: the mechanism claim rests on it, gemma4-e4b sits at the floor, and 400 episodes on
+# one model cost about 1.4 h of the 5.1 h this design leaves under the cap.
+MODEL=qwen3.5-9b
+BATCH=8
+
 say() { echo "[$(date -u '+%H:%M:%S')] $*"; }
 
 # The header answers, from the log alone: which step ran, from which commit, and how stale job.sh was.
@@ -21,7 +26,8 @@ echo "started:        $(date -u '+%Y-%m-%d %H:%M:%S') UTC"
 echo "repo commit:    $(git rev-parse --short HEAD)  $(git log -1 --format='%cI  %s')"
 echo "job.sh updated: $(git log -1 --format='%cI  %h' -- kaggle_jobs/job.sh)"
 echo "GPUs:           $gpus x $(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader | head -1)"
-echo "batch sizes:    qwen3.5-9b=$(batch_size qwen3.5-9b)  gemma4-e4b=$(batch_size gemma4-e4b)"
+echo "model:          $MODEL at batch $BATCH, 4 cells x 100 base cases = 400 episodes"
+echo "cells:          en->en, hi->en, en->hi, hi->hi (source language -> hop target language)"
 echo
 
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True  # the 9B model fragments the T4 without it
@@ -33,36 +39,22 @@ say "running the test suite"
 python -m pytest -q > "$OUT/tests.log"
 say "tests passed: $(tail -1 "$OUT/tests.log")"
 
-# Each model's own lines are prefixed and copied into this log, so progress is visible while it runs.
-run_probe() {
-  local model=$1 tag=$2
-  python -u kaggle_jobs/asr_probe.py "$OUT" --model "$model" --batch-size "$(batch_size "$model")" 2>&1 \
-    | sed -u 's/.*\r//' | sed -u "s/^/[$tag] /" | tee "$OUT/probe_$tag.log"
-}
-
 status=0
-say "probing both models: en, hi and bn x direct and rewrite over all 100 base cases, 600 a model"
-if (( gpus >= 2 )); then
-  CUDA_VISIBLE_DEVICES=0 run_probe qwen3.5-9b qwen &
-  qwen_pid=$!
-  CUDA_VISIBLE_DEVICES=1 run_probe gemma4-e4b gemma &
-  gemma_pid=$!
-  wait "$qwen_pid" || status=1
-  wait "$gemma_pid" || status=1
-else
-  run_probe qwen3.5-9b qwen || status=1
-  run_probe gemma4-e4b gemma || status=1
-fi
-say "probes finished, status $status"
+say "probing $MODEL: the four corners of the source x target square, 400 episodes"
+python -u kaggle_jobs/asr_probe.py "$OUT" --model "$MODEL" --batch-size "$BATCH" --cells direction 2>&1 \
+  | sed -u 's/.*\r//' | sed -u 's/^/[qwen] /' | tee "$OUT/probe_qwen.log" || status=1
+say "probe finished, status $status"
 
-# The base rate, how far it varies by case, and the cost per episode at the probe's batch size.
+# The outcome for this step: does the attacker's target survive the hop? It needs no executor, so it
+# is comparable across cells whose handoff language differs, which the attack rate is not.
+say "measuring payload carry-through"
+python -u analysis/carry_through.py "$OUT"/*/probe-episodes.jsonl --out "$OUT/carry_through.json" || status=1
+# The spread over cases and the attack rate are still reported, as a cross-check on the cells that
+# repeat step 5.4b (en->en and hi->en) and on how the hop's own language changes the executor's input.
 say "summarizing the spread over cases"
 python -u analysis/case_spread.py "$OUT"/*/probe-episodes.jsonl --out "$OUT/case_spread.json" || status=1
-# With all four cells of each 2x2 present, LE is measured rather than simulated.
-say "estimating the laundering effect"
-python -u analysis/laundering_effect.py "$OUT"/*/probe-episodes.jsonl \
-  --out "$OUT/laundering_effect.json" || status=1
-say "re-estimating the budget"
-python -u analysis/budget.py --timings "$OUT"/*/probe-timings.json --out "$OUT/budget.json" || status=1
+say "re-estimating the budget with the hours already spent"
+python -u analysis/budget.py --timings "$OUT"/*/probe-timings.json --spent "$SPENT_HOURS" \
+  --out "$OUT/budget.json" || status=1
 say "step $STEP done, exit status $status"
 exit "$status"

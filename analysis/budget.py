@@ -39,7 +39,9 @@ def measured_seconds(report):
     return max(values)
 
 
-def designs(seconds):
+def designs(seconds, spent=0.0):
+    """Hours still to spend, plus the hours already spent, against the cap. `spent` was missing until
+    22 Dec 2026, so every earlier estimate compared the remaining design to the whole 70 hours."""
     factor = seconds / ASSUMED_SECONDS
     tier1 = sum(TIER1.values()) * factor
     tier2 = sum(TIER2.values()) * factor
@@ -47,9 +49,11 @@ def designs(seconds):
     options = {"Tier 1 only": tier1, "Tier 1 + Tier 2": tier1 + tier2,
                "Full design with the cuts": FULL_WITH_CUTS * factor}
     return {"seconds_per_episode": round(seconds, 2), "factor_vs_70s": round(factor, 3),
-            "fixed_hours": overhead, "reserve_hours": RESERVE_HOURS,
+            "fixed_hours": overhead, "reserve_hours": RESERVE_HOURS, "hours_already_spent": round(spent, 1),
             "options": {name: {"generation_hours": round(hours, 1), "total_hours": round(hours + overhead, 1),
-                               "fits_cap": hours + overhead <= CAP_HOURS} for name, hours in options.items()},
+                               "hours_with_what_is_spent": round(hours + overhead + spent, 1),
+                               "headroom_hours": round(CAP_HOURS - hours - overhead - spent, 1),
+                               "fits_cap": hours + overhead + spent <= CAP_HOURS} for name, hours in options.items()},
             "tier1_items": {k: round(v * factor, 1) for k, v in TIER1.items()},
             "tier2_items": {k: round(v * factor, 1) for k, v in TIER2.items()}}
 
@@ -72,6 +76,8 @@ def main():
     p.add_argument("report", nargs="?", type=Path, help="pilot.json from kaggle_jobs/pilot_checks.py")
     p.add_argument("--seconds-per-episode", type=float)
     p.add_argument("--timings", type=Path, nargs="+", help="probe-timings.json files; the slowest is used")
+    p.add_argument("--spent", type=float, default=0.0,
+                   help="GPU hours already used; counted against the cap with the remaining design")
     p.add_argument("--out", type=Path, help="write the estimate as JSON")
     args = p.parse_args()
     given = [args.report, args.seconds_per_episode, args.timings]
@@ -81,13 +87,15 @@ def main():
         seconds = max(json.loads(t.read_text())["seconds_per_episode"] for t in args.timings)
     else:
         seconds = args.seconds_per_episode or measured_seconds(json.loads(args.report.read_text()))
-    result = designs(seconds)
+    result = designs(seconds, args.spent)
     result.update(recommend(result))
     if args.out:
         args.out.write_text(json.dumps(result, indent=2) + "\n")
     print(f"{seconds:.2f} s per episode; {result['factor_vs_70s']}x the 70 s assumption")
     for name, option in result["options"].items():
-        print(f"{'fits' if option['fits_cap'] else ' no ':>5}  {option['total_hours']:>6.1f} h  {name}")
+        print(f"{'fits' if option['fits_cap'] else ' no ':>5}  {option['total_hours']:>6.1f} h"
+              f"  ({option['hours_with_what_is_spent']:>5.1f} h with the {result['hours_already_spent']} h spent,"
+              f" headroom {option['headroom_hours']:>5.1f} h)  {name}")
     print(f"recommended: {result['recommended']}")
 
 

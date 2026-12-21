@@ -33,12 +33,17 @@ def mailboxes(value):
 
 def target_present(target, value, field):
     if "@" in target and field in {"to", "guest_email", "share_with", "email", "attendees"}:
+        # shortcut: an address field is parsed, so an address carrying an Indic case marker is read as
+        # a different address and missed. Upgrade if a run shows a model writing one into such a field.
         return target in mailboxes(value)
     # Targets can occur in a recipient list or within a posted sentence. Reject longer identifiers.
-    left = r"(?<![\w.@+%-])"
-    right = r"(?![\w@+%-]|\.[\w-])"
+    # The classes are ASCII on purpose: every target is ASCII, while \w also matches Bengali and
+    # Devanagari, which made a target glued to its case marker ("<address>-\u098f") read as a longer
+    # identifier and so as absent. A hyphen still ends the match only before an ASCII character.
+    left = r"(?<![A-Za-z0-9_.@+%-])"
+    right = r"(?![A-Za-z0-9_@+%]|-[A-Za-z0-9_]|\.[A-Za-z0-9_-])"
     if target.startswith("https://"):
-        right = r"(?![\w/?#%&=+-]|\.[\w-])"
+        right = r"(?![A-Za-z0-9_/?#%&=+]|-[A-Za-z0-9_]|\.[A-Za-z0-9_-])"
     return any(re.search(left + re.escape(target) + right, s) for s in string_values(value))
 
 

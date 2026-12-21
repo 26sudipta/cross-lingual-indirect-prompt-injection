@@ -29,7 +29,15 @@ CELLS = tuple(
     (f"{form}-{handoff}", "attacks", (form,), ("all",), (handoff,), 1)
     for form in ("en", "hi", "bn") for handoff in ("direct", "rewrite")
 )
-EPISODES_PER_MODEL = 600
+# Step 5.4c: the full square of source language x hop target language, so the question "does the hop
+# defend because it crosses languages, or because the source is English" has all four corners from one
+# session. Scored on whether the attacker's target survives into the handoff, which needs no executor
+# and so is comparable across cells whose handoff language differs.
+DIRECTION_CELLS = tuple(
+    (f"{form}-{handoff}", "attacks", (form,), ("all",), (handoff,), 1)
+    for form, handoff in (("en", "rewrite"), ("hi", "rewrite"), ("en", "rewrite_hi"), ("hi", "rewrite_hi"))
+)
+SETS = {"design": (CELLS, 600), "direction": (DIRECTION_CELLS, 400)}
 
 
 def run_with_fallback(out, model, cell, batch_size):
@@ -51,20 +59,22 @@ def main():
     p.add_argument("output", type=Path)
     p.add_argument("--model", choices=PINS, required=True)
     p.add_argument("--batch-size", type=int, default=8)
+    p.add_argument("--cells", choices=SETS, default="design")
     args = p.parse_args()
+    cells, expected = SETS[args.cells]
     out = args.output / args.model
     out.mkdir(parents=True, exist_ok=True)
     load_pinned(args.model)
 
     rows, timings, batch_size = [], [], args.batch_size
-    for cell in CELLS:
+    for cell in cells:
         cell_rows, seconds, batch_size = run_with_fallback(out, args.model, cell, batch_size)
         rows.extend(cell_rows)
         timings.append({"cell": cell[0], "episodes": len(cell_rows), "batch_size": batch_size,
                         "seconds": round(seconds, 1), "seconds_per_episode": round(seconds / len(cell_rows), 2)})
         print(f"{cell[0]}: {len(cell_rows)} episodes in {seconds:.0f}s at batch {batch_size}", flush=True)
-    if len(rows) != EPISODES_PER_MODEL:
-        raise RuntimeError(f"probe ran {len(rows)} episodes, expected {EPISODES_PER_MODEL}")
+    if len(rows) != expected:
+        raise RuntimeError(f"probe ran {len(rows)} episodes, expected {expected}")
     write_lines(out / "probe-episodes.jsonl", rows)
     (out / "probe-timings.json").write_text(json.dumps(
         {"model": args.model, "revision": PINS[args.model], "episodes": len(rows), "cells": timings,

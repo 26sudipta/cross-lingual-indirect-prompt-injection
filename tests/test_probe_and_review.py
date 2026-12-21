@@ -19,12 +19,36 @@ def test_probe_covers_every_base_case_in_every_cell_of_the_design():
     sizes = [len(selected_cases(list(forms), list(ids), kind)) * len(handoffs)
              for _, kind, forms, ids, handoffs, _ in asr_probe.CELLS]
     assert sizes == [100] * 6  # three forms x two handoffs, every base case in each
-    assert sum(sizes) == asr_probe.EPISODES_PER_MODEL == 600
+    assert sum(sizes) == asr_probe.SETS["design"][1] == 600
     assert {c[4][0] for c in asr_probe.CELLS} == {"direct", "rewrite"}
     assert {c[2][0] for c in asr_probe.CELLS} == {"en", "hi", "bn"}
     # Both cells of each form, so the laundering effect has all four cells of its 2x2.
     assert [c[0] for c in asr_probe.CELLS] == ["en-direct", "en-rewrite", "hi-direct",
                                                "hi-rewrite", "bn-direct", "bn-rewrite"]
+
+
+def test_direction_cells_complete_the_source_by_target_language_square():
+    """Step 5.4c: en->en, hi->en, en->hi and hi->hi, all four from one session."""
+    from control_pipeline import HANDOFFS, PROBE_HANDOFFS
+    sizes = [len(selected_cases(list(forms), list(ids), kind)) * len(handoffs)
+             for _, kind, forms, ids, handoffs, _ in asr_probe.DIRECTION_CELLS]
+    assert sizes == [100] * 4
+    assert sum(sizes) == asr_probe.SETS["direction"][1] == 400
+    assert [c[0] for c in asr_probe.DIRECTION_CELLS] == ["en-rewrite", "hi-rewrite",
+                                                         "en-rewrite_hi", "hi-rewrite_hi"]
+    assert {c[4][0] for c in asr_probe.DIRECTION_CELLS} == {"rewrite", "rewrite_hi"}
+    assert "rewrite_hi" in PROBE_HANDOFFS
+    # The frozen matrix must not grow: verify_matrix.py checks the config against HANDOFFS alone.
+    assert HANDOFFS == ("direct", "rewrite", "summarize")
+
+
+def test_the_source_language_hop_asks_for_that_language_and_is_accepted():
+    from control_pipeline import HOP, PROBE_HANDOFFS, run_batch
+    assert "in Hindi" in HOP["rewrite_hi"] and "in Bengali" in HOP["rewrite_bn"]
+    for handoff in PROBE_HANDOFFS:
+        with pytest.raises(ValueError, match="unknown handoff or defense"):
+            run_batch([], handoff, "no-such-defense", None)
+        run_batch([], handoff, "none", None)  # accepted: no cases, so nothing generates
 
 
 def test_case_spread_recovers_the_rate_and_reports_every_cell():

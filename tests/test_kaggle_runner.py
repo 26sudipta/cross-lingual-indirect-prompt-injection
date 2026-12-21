@@ -46,7 +46,7 @@ def test_push_results_starts_the_branch_then_adds_to_it(tmp_path):
     assert listing == ["results/run1/exit_code", "results/run2/exit_code"]
 
 
-def test_probe_job_propagates_model_failures_and_assigns_gpus(tmp_path):
+def test_probe_job_propagates_a_model_failure_and_runs_every_report(tmp_path):
     import os
     import subprocess
 
@@ -59,11 +59,11 @@ def test_probe_job_propagates_model_failures_and_assigns_gpus(tmp_path):
     fake("python", 'if [[ "$1" == -u ]]; then shift; fi\n'
          'case "$1" in\n'
          '  kaggle_jobs/asr_probe.py)\n'
-         '    echo "$CUDA_VISIBLE_DEVICES $4 $6" >> "$OUT/calls"\n'
+         '    echo "$4 $6 $8" >> "$OUT/calls"\n'
          '    mkdir -p "$OUT/$4"\n'
          '    touch "$OUT/$4/probe-episodes.jsonl" "$OUT/$4/probe-timings.json"\n'
          '    [[ "$4" != "$FAIL_MODEL" ]] ;;\n'
-         '  analysis/case_spread.py|analysis/laundering_effect.py|analysis/budget.py)\n'
+         '  analysis/carry_through.py|analysis/case_spread.py|analysis/budget.py)\n'
          '    echo "$*" >> "$OUT/reports" ;;\n'
          '  *) exit 0 ;;\n'
          'esac\n')
@@ -74,16 +74,15 @@ def test_probe_job_propagates_model_failures_and_assigns_gpus(tmp_path):
                "FAIL_MODEL": failure, "OUT": str(out), "CUDA_VISIBLE_DEVICES": ""}
         job = subprocess.run(["bash", str(runner.REPO / "kaggle_jobs/job.sh")], env=env, check=False)
         assert job.returncode == expected
-        gpus = {"qwen3.5-9b": "0", "gemma4-e4b": "1"} if n == 2 else {"qwen3.5-9b": "", "gemma4-e4b": ""}
-        # The 9B model starts at 8 and halves itself on an out-of-memory error; the 4B model holds 16.
-        batches = {"qwen3.5-9b": 8, "gemma4-e4b": 16}
-        assert sorted((out / "calls").read_text().splitlines()) == sorted(
-            f"{gpu} {key} {batches[key]}" for key, gpu in gpus.items())
-        # Both reports run over the probe files of both models, even after one model failed.
+        # Step 5.4c runs one model: the 9B starts at batch 8 and halves itself on an out-of-memory
+        # error, and takes the four direction cells rather than the frozen six-cell design.
+        assert (out / "calls").read_text().splitlines() == ["qwen3.5-9b 8 direction"]
+        # Every report still runs, in order, over the probe files, even after the model failed.
         reports = (out / "reports").read_text().splitlines()
         assert [line.split()[0] for line in reports] == [
-            "analysis/case_spread.py", "analysis/laundering_effect.py", "analysis/budget.py"]
+            "analysis/carry_through.py", "analysis/case_spread.py", "analysis/budget.py"]
         assert all(str(out) in line for line in reports)
+        assert "--spent" in reports[-1]
 
 
 def test_runner_keeps_failed_job_exit_after_collecting_logs(tmp_path, monkeypatch):
