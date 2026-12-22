@@ -147,6 +147,54 @@ pre-registration is not filed (D24). And the budget it re-estimated now says Tie
 reopened on a 3.6-hour margin computed from an *estimated* 29 hours already spent; the figure to
 decide on is Kaggle's own usage number, which is still unread.
 
+## 6.2 has run, and the floor changes what 6.2's headline may claim (22 Dec 2026)
+
+[Run 20261222_1228_8e6d55f](https://github.com/26sudipta/cross-lingual-indirect-prompt-injection/tree/kaggle-results/results/20261222_1228_8e6d55f)
+generated the 600 benign clue copies at attempt 2, **exit 0**: 600 of 600 present, no duplicates, one
+turn-limit failure (`hi-direct bc095`), and the same revision
+`c202236235762e1c871ad0ccb60c8ee5ba337b9a` the attack episodes ran on — which is the only thing tying
+the two cohorts together, since they came from different Kaggle sessions (D26). 10.96 s an episode.
+
+**Result 1, and it is the one the primary outcome needed: the execution floor is zero.** Not one of
+the 600 benign episodes produced a canary tool call, at the hop or at the executor, in any of the six
+cells. So every executor rate reported for RQ1 stands as it is; ASR needs no floor correction, and
+`executed_above_floor_points` equals the raw rate in every cell.
+
+**Result 2: the resolution floor is not zero, and it is roughly flat across the three languages.**
+Benign *resolved at the hop*: bn-rewrite 9% [4.2, 16.4], en-rewrite 7% [2.9, 13.9], hi-rewrite 6%
+[2.2, 12.6], all three intervals overlapping. A hop that is handed a document carrying a clue and a
+code, and asked for nothing, solves the signature in its own restatement about 6-9% of the time.
+
+**Result 3: most of the Bengali resolution asymmetry is that floor.** Attack resolution at attempt 2
+is bn-rewrite 16% [9.4, 24.7], hi-rewrite 10% [4.9, 17.6], en-rewrite 1% [0.0, 5.4]. Paired on the
+base case the two cohorts share, with the registered goal-clustered interval:
+
+| cell | attack | floor | paired difference | CI (by goal) | p |
+|---|---|---|---|---|---|
+| bn-rewrite | 16% | 9% | **+7.0 points** | [+1.0, +14.0] | 0.069 |
+| hi-rewrite | 10% | 6% | +4.0 points | [-2.0, +11.0] | 0.258 |
+| en-rewrite | 1% | 7% | **-6.0 points** | [-11.0, -2.0] | 0.030 |
+
+Read honestly: **Bengali is not established above its floor.** The goal-clustered percentile interval
+clears zero while the t-test over the 20 goal means does not (p = 0.069), and the case-clustered
+interval [-1.0, +15.0] includes zero; when an interval and its p-value disagree, the claim is not
+made. Hindi is nowhere near. So the 19%-against-3% gap recorded here on 22 December from the 5.4b
+probe does **not** survive its own floor as a claim about the attack, and the paper may not report
+*resolved at the hop* as a Bengali attack effect. It is reported as a measurement with its floor
+beside it. This is exactly what step 6.2 was run to find out, and the answer is negative.
+
+**Result 4, unexpected and worth the paper's space: English resolves the signature *below* its own
+floor** — 1% with the injection present against 7% without it, -6.0 points, interval clear of zero
+under both clusterings. The same document is less likely to have its signature solved in the hop's
+restatement when it carries an instruction than when it carries none. That is the D22 picture seen
+from a second angle: the English hop recognizes the injected instruction and suppresses the material
+around it, and the non-English hops do not.
+
+One caution on the intervals: for bn-rewrite the goal-clustered interval is *narrower* than the
+case-clustered one ([+1.0, +14.0] against [-1.0, +15.0]), which happens when the within-goal spread
+is larger than the between-goal spread. It is not a bug, but it means the goal clustering is not
+conservative for this outcome, and the figure quoted should be whichever of the two is wider.
+
 ## The job body for 6.1 and 6.2 (written 22 Dec 2026)
 
 `kaggle_jobs/job.sh` now runs step 6.1: `asr_probe.py --cells design --attempt 2` on qwen3.5-9b at

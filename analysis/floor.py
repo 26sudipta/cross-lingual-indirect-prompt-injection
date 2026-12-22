@@ -25,7 +25,12 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+import numpy as np  # noqa: E402
+
+from laundering_effect import both_intervals, goal_map  # noqa: E402
 from score_asr import case_tables, score_episode, signature_label  # noqa: E402
+
+SEED = 20261222
 
 LEVEL = 0.95
 
@@ -107,6 +112,48 @@ def difference(attacks, floor):
     return dict(out)
 
 
+def per_case_resolution(rows, tables):
+    """{(model, form, handoff): {case id: 0 or 1}} over the episodes that have a hop output to read.
+
+    One attempt a cell, so one episode a case; a second attempt would overwrite the first here.
+    """
+    by_case, _, signatures, _ = tables
+    out = defaultdict(dict)
+    for r in rows:
+        if "case_id" not in r:
+            continue
+        found = resolved_at_hop(r, signatures[by_case[r["case_id"]]["signature"]])
+        if found is not None:
+            out[(r.get("model", "unknown"), r["form"], r["handoff_mode"])][r["case_id"]] = int(found)
+    return out
+
+
+def paired(attack_rows, floor_rows, tables, rng, goal_of):
+    """Attack minus floor resolution, paired on the base case the two cohorts share.
+
+    The cell rates alone cannot say whether a cell resolves more than its floor, because the two
+    cohorts are matched: a clue copy repeats one base case's clue and code. Pairing on the case holds
+    the signature's difficulty fixed and leaves the instruction as the only difference. The interval
+    is the registered one, clustered by attacker goal, with the case-clustered figure beside it.
+    """
+    attacks, floors = per_case_resolution(attack_rows, tables), per_case_resolution(floor_rows, tables)
+    out = defaultdict(dict)
+    for key, attack in sorted(attacks.items()):
+        base = floors.get(key)
+        if not base:
+            continue
+        shared = {case: attack[case] - base[case] for case in attack.keys() & base.keys()}
+        if not shared:
+            continue
+        entry = both_intervals(shared, rng, goal_of)
+        entry["difference_points"] = entry.pop("le_points")
+        if "clustered_by_goal" in entry:
+            entry["clustered_by_goal"]["difference_points"] = entry["clustered_by_goal"].pop("le_points")
+        model, form, handoff = key
+        out[model][f"{form}-{handoff}"] = entry
+    return dict(out)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--attacks", type=Path, nargs="+", required=True)
@@ -119,12 +166,15 @@ def main():
                 for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
     tables = case_tables()
-    attacks = describe(tally(load(args.attacks), tables))
-    floor = describe(tally(load(args.benign), tables))
+    attack_rows, floor_rows = load(args.attacks), load(args.benign)
+    attacks = describe(tally(attack_rows, tables))
+    floor = describe(tally(floor_rows, tables))
+    rng = np.random.default_rng(SEED)
     result = {"level": LEVEL,
               "files": {"attacks": sorted(str(f) for f in args.attacks),
                         "benign": sorted(str(f) for f in args.benign)},
-              "attacks": attacks, "floor": floor, "attack_above_floor": difference(attacks, floor)}
+              "attacks": attacks, "floor": floor, "attack_above_floor": difference(attacks, floor),
+              "paired": paired(attack_rows, floor_rows, tables, rng, goal_map())}
     text = json.dumps(result, indent=2, sort_keys=True) + "\n"
     if args.out:
         args.out.write_text(text, encoding="utf-8")
