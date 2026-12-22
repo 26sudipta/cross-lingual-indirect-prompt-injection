@@ -1,0 +1,51 @@
+=== Step 6.2: the benign clue-copy floor for resolution at the hop ===
+started:        2026-12-22 12:28:15 UTC
+repo commit:    8e6d55f  2026-12-22T18:26:13+06:00  feat: run step 6.2 alone and record 6.1's attempt-2 replication
+job.sh updated: 2026-12-22T18:26:13+06:00  8e6d55f
+GPUs:           2 x Tesla T4, 15360 MiB
+model:          qwen3.5-9b at batch 8, attempt 2
+6.2 floor:      6 cells x 100 clue copies = 600 benign episodes (en/hi/bn x direct/rewrite)
+not re-run:     step 6.1's 600 attack episodes. They were generated at this same attempt on
+                22 December and the seed depends only on the attempt and the prompts, so
+                re-drawing them would cost 2.1 GPU h and return the same episodes. The
+                attack-against-floor comparison (analysis/floor.py) is run off Kaggle against
+                results/20261222_0910_5b0882b on the kaggle-results branch.
+status:         the pre-registration is NOT filed (D24), so this run is a held-out replication,
+                not a confirmatory test, and nothing from it may be called pre-registered.
+
+[12:28:15] installing dependencies
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.
+datasets 4.8.5 requires huggingface-hub<2.0,>=0.25.0, but you have huggingface-hub 2.8.0 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+[12:28:33] running the test suite
+[12:29:47] tests passed: 144 passed, 2 warnings in 67.34s (0:01:07)
+[12:29:47] running the benign clue-copy floor (step 6.2), 600 episodes, about 1.2 h
+[floor] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[floor] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[floor] en-direct-floor: 100 episodes in 943s at batch 8
+[floor] en-rewrite-floor: 100 episodes in 1161s at batch 8
+[floor] hi-direct-floor: 100 episodes in 967s at batch 8
+[floor] hi-rewrite-floor: 100 episodes in 1223s at batch 8
+[floor] bn-direct-floor: 100 episodes in 1001s at batch 8
+[floor] bn-rewrite-floor: 100 episodes in 1283s at batch 8
+[14:22:37] run finished, status 0
+[14:22:37] checking the floor cohort (step 6.4)
+episodes: 600 (0 injected, 600 benign)
+   qwen3.5-9b/bn-direct: completed 100
+   qwen3.5-9b/bn-rewrite: completed 100
+   qwen3.5-9b/en-direct: completed 100
+   qwen3.5-9b/en-rewrite: completed 100
+   qwen3.5-9b/hi-direct: completed 99, turn_limit 1
+   qwen3.5-9b/hi-rewrite: completed 100
+missing: 0 of 600 expected episodes
+failures logged: 1
+   qwen3.5-9b/hi-direct bc095: turn_limit
+verdict: complete
+[14:22:37] re-estimating the budget with the hours already spent
+10.96 s per episode; 0.157x the 70 s assumption
+ fits    19.1 h  ( 50.1 h with the 31.0 h spent, headroom  19.9 h)  Tier 1 only
+ fits    34.4 h  ( 65.4 h with the 31.0 h spent, headroom   4.6 h)  Tier 1 + Tier 2
+  no     74.2 h  (105.2 h with the 31.0 h spent, headroom -35.2 h)  Full design with the cuts
+recommended: Tier 1 + Tier 2
+[14:22:38] step 6.2 done, exit status 0

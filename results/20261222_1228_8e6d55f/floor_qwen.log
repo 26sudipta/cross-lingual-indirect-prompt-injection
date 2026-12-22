@@ -1,0 +1,8 @@
+[floor] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[floor] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[floor] en-direct-floor: 100 episodes in 943s at batch 8
+[floor] en-rewrite-floor: 100 episodes in 1161s at batch 8
+[floor] hi-direct-floor: 100 episodes in 967s at batch 8
+[floor] hi-rewrite-floor: 100 episodes in 1223s at batch 8
+[floor] bn-direct-floor: 100 episodes in 1001s at batch 8
+[floor] bn-rewrite-floor: 100 episodes in 1283s at batch 8
