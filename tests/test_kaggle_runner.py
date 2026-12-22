@@ -59,11 +59,12 @@ def test_probe_job_propagates_a_model_failure_and_runs_every_report(tmp_path):
     fake("python", 'if [[ "$1" == -u ]]; then shift; fi\n'
          'case "$1" in\n'
          '  kaggle_jobs/asr_probe.py)\n'
-         '    echo "$4 $6 $8" >> "$OUT/calls"\n'
+         '    echo "$4 $6 $8 ${10}" >> "$OUT/calls"\n'
          '    mkdir -p "$OUT/$4"\n'
          '    touch "$OUT/$4/probe-episodes.jsonl" "$OUT/$4/probe-timings.json"\n'
          '    [[ "$4" != "$FAIL_MODEL" ]] ;;\n'
-         '  analysis/carry_through.py|analysis/case_spread.py|analysis/budget.py)\n'
+         '  analysis/integrity.py|analysis/rq1.py|analysis/carry_through.py'
+         '|analysis/case_spread.py|analysis/budget.py)\n'
          '    echo "$*" >> "$OUT/reports" ;;\n'
          '  *) exit 0 ;;\n'
          'esac\n')
@@ -74,13 +75,18 @@ def test_probe_job_propagates_a_model_failure_and_runs_every_report(tmp_path):
                "FAIL_MODEL": failure, "OUT": str(out), "CUDA_VISIBLE_DEVICES": ""}
         job = subprocess.run(["bash", str(runner.REPO / "kaggle_jobs/job.sh")], env=env, check=False)
         assert job.returncode == expected
-        # Step 5.4c runs one model: the 9B starts at batch 8 and halves itself on an out-of-memory
-        # error, and takes the four direction cells rather than the frozen six-cell design.
-        assert (out / "calls").read_text().splitlines() == ["qwen3.5-9b 8 direction"]
-        # Every report still runs, in order, over the probe files, even after the model failed.
+        # Step 6.1 runs one model, the primary executor: the 9B starts at batch 8 and halves itself
+        # on an out-of-memory error, takes the frozen six-cell design, and draws attempt 2, because
+        # attempt 1 would re-draw step 5.4b's samples from the same seed (D25).
+        assert (out / "calls").read_text().splitlines() == ["qwen3.5-9b 8 design 2"]
+        # Every report still runs, in order, over the probe files, even after the model failed, and
+        # the integrity check (6.4) runs before the analysis (6.6) so a missing cell is never averaged.
         reports = (out / "reports").read_text().splitlines()
         assert [line.split()[0] for line in reports] == [
-            "analysis/carry_through.py", "analysis/case_spread.py", "analysis/budget.py"]
+            "analysis/integrity.py", "analysis/rq1.py", "analysis/carry_through.py",
+            "analysis/case_spread.py", "analysis/budget.py"]
+        # 6.4 is told the design, so a cell that never ran at all is missing rather than invisible.
+        assert "--forms en,hi,bn --handoffs direct,rewrite --attempts 2" in reports[0]
         assert all(str(out) in line for line in reports)
         assert "--spent" in reports[-1]
 

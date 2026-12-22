@@ -153,3 +153,11 @@ def test_pilot_review_sheet_is_committed_unlabelled():
         rows = list(csv.DictReader(stream))
     assert len(rows) == 24 and all(r["human_label"] == "" for r in rows)
     assert {r["language"] for r in rows} == {"en", "hi", "bn"}
+
+
+def test_attempt_changes_every_cell_and_nothing_else():
+    """The confirmatory re-run (D25) is the same design at attempt 2, which is what reseeds it."""
+    cells = asr_probe.with_attempt(asr_probe.CELLS, 2)
+    assert [c[-1] for c in cells] == [2] * 6
+    assert [c[:5] for c in cells] == [c[:5] for c in asr_probe.CELLS]
+    assert [c[-1] for c in asr_probe.CELLS] == [1] * 6  # the default is untouched

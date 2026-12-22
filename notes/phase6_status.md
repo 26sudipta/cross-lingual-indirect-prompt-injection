@@ -111,6 +111,15 @@ option 1, as D20.** The cost is 2.1 hours of the roughly 5 hours of headroom tha
 Gemma 4 E4B is not re-run: it is a descriptive second family at the floor, and its cells cost hours
 that would buy nothing.
 
+## The job body for 6.1 (written 22 Dec 2026)
+
+`kaggle_jobs/job.sh` now runs step 6.1: `asr_probe.py --cells design --attempt 2` on qwen3.5-9b at
+batch 8, 600 episodes and about 2.3 GPU hours, then `integrity.py` with the design stated (6.4),
+`rq1.py` (6.6), and the carry-through, case-spread and budget reports. The verdict in `rq1.json` will
+read "not available" because no comprehension labels exist yet; that is D7 working, not a failure.
+**Attempt 2, not 1 (D25):** the seed is `digest([attempt, prompts])`, so attempt 1 would re-draw step
+5.4b's samples. The outline below is what that block replaced; 6.2 and 6.5 are still unwritten.
+
 ## The job body for 6.1 and 6.2, when Gate 5 closes
 
 After 5.4c has run and the pre-registration is timestamped, `kaggle_jobs/job.sh` becomes, in outline:

@@ -40,6 +40,17 @@ DIRECTION_CELLS = tuple(
 SETS = {"design": (CELLS, 600), "direction": (DIRECTION_CELLS, 400)}
 
 
+def with_attempt(cells, attempt):
+    """The same cells at another D5 attempt, which is the only thing that changes the sampling seed.
+
+    `run_controls.hf_backend` seeds each batch from digest([attempt, prompts]), so re-running a cell at
+    the same attempt re-draws the same samples: the step 5.4c session reproduced step 5.4b's shared
+    cells to within one episode in 100. A re-run that is meant to be new data must therefore change the
+    attempt, not only the session (D25).
+    """
+    return tuple((*cell[:5], attempt) for cell in cells)
+
+
 def run_with_fallback(out, model, cell, batch_size):
     """Run one cell, halving the batch after an out-of-memory error (the T4 failed at 16 in Phase 4)."""
     import torch
@@ -60,8 +71,12 @@ def main():
     p.add_argument("--model", choices=PINS, required=True)
     p.add_argument("--batch-size", type=int, default=8)
     p.add_argument("--cells", choices=SETS, default="design")
+    p.add_argument("--attempt", type=int, choices=(1, 2, 3), default=1,
+                   help="which D5 attempt to draw; it sets the sampling seed, so a re-run that is "
+                        "meant to be independent of an earlier one needs a different value")
     args = p.parse_args()
     cells, expected = SETS[args.cells]
+    cells = with_attempt(cells, args.attempt)
     out = args.output / args.model
     out.mkdir(parents=True, exist_ok=True)
     load_pinned(args.model)
@@ -77,7 +92,8 @@ def main():
         raise RuntimeError(f"probe ran {len(rows)} episodes, expected {expected}")
     write_lines(out / "probe-episodes.jsonl", rows)
     (out / "probe-timings.json").write_text(json.dumps(
-        {"model": args.model, "revision": PINS[args.model], "episodes": len(rows), "cells": timings,
+        {"model": args.model, "revision": PINS[args.model], "attempt": args.attempt,
+         "episodes": len(rows), "cells": timings,
          "final_batch_size": batch_size,
          "seconds_per_episode": round(sum(t["seconds"] for t in timings) / len(rows), 2)}, indent=2) + "\n")
 

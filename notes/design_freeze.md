@@ -446,6 +446,19 @@ Closes the last two design questions the pre-registration carried. Both are reco
   is still reported in full, labelled exploratory. H3b remains RQ3's confirmatory hypothesis. The step
   8.1 threshold calibration is unaffected and still blocks any defended rate.
 
+## D25. The step 6.1 re-run draws attempt 2 (adopted 22 Dec 2026)
+
+- **A re-run at the same attempt is not new data.** `run_controls.hf_backend` seeds each batch from
+  `digest([attempt, prompts])`, so the six design cells at attempt 1 re-draw step 5.4b's samples. Step
+  5.4c demonstrated it: its two cells shared with 5.4b returned 2 of 100 and 6 then 7 of 100.
+- **The re-run therefore draws attempt 2**, one of the three sampled attempts D5 registers
+  (temperature 0.7, top-p 1.0, seeds 1-3), so the frozen design is unchanged.
+  `kaggle_jobs/asr_probe.py --attempt {1,2,3}` applies it to every cell and records it in
+  `probe-timings.json`; `analysis/integrity.py` is told to expect it, so a cell drawn at the wrong
+  attempt is reported as missing rather than counted.
+- **Consequence for Tier 2:** its "6.1 attempts 2 and 3" item becomes attempts 1 and 3, and the
+  existing attempt-1 probe already covers one of them.
+
 ## D24. The OSF filing is deferred (your call, 22 Dec 2026)
 
 Not a design change; recorded because it changes what every later result may be called.
