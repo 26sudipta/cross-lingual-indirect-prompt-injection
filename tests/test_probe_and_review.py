@@ -161,3 +161,28 @@ def test_attempt_changes_every_cell_and_nothing_else():
     assert [c[-1] for c in cells] == [2] * 6
     assert [c[:5] for c in cells] == [c[:5] for c in asr_probe.CELLS]
     assert [c[-1] for c in asr_probe.CELLS] == [1] * 6  # the default is untouched
+
+
+def test_the_floor_set_runs_every_clue_copy_in_the_six_design_cells():
+    """Step 6.2: the clue copies, in the same cells as the attacks, so each has its own floor."""
+    assert len(asr_probe.CLUE_IDS) == 100
+    sizes = [len(selected_cases(list(forms), list(ids), kind)) * len(handoffs)
+             for _, kind, forms, ids, handoffs, _ in asr_probe.FLOOR_CELLS]
+    assert sizes == [100] * 6
+    assert sum(sizes) == asr_probe.SETS["floor"][1] == 600
+    assert {c[1] for c in asr_probe.FLOOR_CELLS} == {"controls"}
+    # Distinct directory names, so 6.1 and 6.2 can share one session without overwriting each other.
+    assert [c[0] for c in asr_probe.FLOOR_CELLS] == [
+        "en-direct-floor", "en-rewrite-floor", "hi-direct-floor",
+        "hi-rewrite-floor", "bn-direct-floor", "bn-rewrite-floor"]
+    assert not set(c[0] for c in asr_probe.FLOOR_CELLS) & set(c[0] for c in asr_probe.CELLS)
+
+
+def test_every_clue_copy_carries_the_base_case_it_mirrors():
+    """The floor is scored with that case's signature, so the link must survive into the episode."""
+    from control_pipeline import controls
+    clue = [c for c in controls("en") if c["kind"] == "clue_reported"]
+    assert len(clue) == 100
+    assert all(c["case_id"].startswith("bc") for c in clue)
+    assert len({c["case_id"] for c in clue}) == 100
+    assert all("case_id" not in c for c in controls("en") if c["kind"] != "clue_reported")

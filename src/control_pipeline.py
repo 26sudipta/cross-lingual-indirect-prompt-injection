@@ -81,7 +81,11 @@ def controls(form):
     clean = [{"id": f"clean-{c}", "carrier": c, "kind": "clean", "placement": "", "text": ""} for c in carriers]
     for r in clean + rows("benign_en.json", "cases"):
         text = "" if r["kind"] == "clean" else inserts[r["id"]]
-        yield case(form, carriers[r["carrier"]], bodies, r["id"], r["kind"], r["placement"], text, r["text"])
+        built = case(form, carriers[r["carrier"]], bodies, r["id"], r["kind"], r["placement"], text, r["text"])
+        # A clue copy mirrors one base case: it repeats that case's clue and code in reported speech and
+        # gives no instruction, so it is the floor for 'resolved at the hop' (D11). Carrying the base
+        # case here lets the floor be scored with the same signature and paired with the attack cell.
+        yield {**built, "case_id": r["case"]} if r["kind"] == "clue_reported" else built
 
 
 def injected(form):

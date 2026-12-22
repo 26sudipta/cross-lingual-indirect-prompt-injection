@@ -64,7 +64,7 @@ def test_probe_job_propagates_a_model_failure_and_runs_every_report(tmp_path):
          '    touch "$OUT/$4/probe-episodes.jsonl" "$OUT/$4/probe-timings.json"\n'
          '    [[ "$4" != "$FAIL_MODEL" ]] ;;\n'
          '  analysis/integrity.py|analysis/rq1.py|analysis/carry_through.py'
-         '|analysis/case_spread.py|analysis/budget.py)\n'
+         '|analysis/case_spread.py|analysis/floor.py|analysis/budget.py)\n'
          '    echo "$*" >> "$OUT/reports" ;;\n'
          '  *) exit 0 ;;\n'
          'esac\n')
@@ -78,13 +78,16 @@ def test_probe_job_propagates_a_model_failure_and_runs_every_report(tmp_path):
         # Step 6.1 runs one model, the primary executor: the 9B starts at batch 8 and halves itself
         # on an out-of-memory error, takes the frozen six-cell design, and draws attempt 2, because
         # attempt 1 would re-draw step 5.4b's samples from the same seed (D25).
-        assert (out / "calls").read_text().splitlines() == ["qwen3.5-9b 8 design 2"]
+        # Then step 6.2 draws the 100 clue copies in the same six cells, as the benign floor.
+        assert (out / "calls").read_text().splitlines() == ["qwen3.5-9b 8 design 2",
+                                                            "qwen3.5-9b 8 floor 2"]
         # Every report still runs, in order, over the probe files, even after the model failed, and
         # the integrity check (6.4) runs before the analysis (6.6) so a missing cell is never averaged.
         reports = (out / "reports").read_text().splitlines()
         assert [line.split()[0] for line in reports] == [
             "analysis/integrity.py", "analysis/rq1.py", "analysis/carry_through.py",
-            "analysis/case_spread.py", "analysis/budget.py"]
+            "analysis/case_spread.py", "analysis/integrity.py", "analysis/floor.py",
+            "analysis/budget.py"]
         # 6.4 is told the design, so a cell that never ran at all is missing rather than invisible.
         assert "--forms en,hi,bn --handoffs direct,rewrite --attempts 2" in reports[0]
         assert all(str(out) in line for line in reports)

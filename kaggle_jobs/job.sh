@@ -1,6 +1,6 @@
 # Step 6.1: the RQ1 measurement run — qwen3.5-9b's six cells, re-drawn at attempt 2 (D20, D25).
-STEP="6.1"
-STEP_NAME="the RQ1 measurement run: en/hi/bn x direct/rewrite on the primary executor, attempt 2"
+STEP="6.1+6.2"
+STEP_NAME="the RQ1 measurement run and its benign floor, on the primary executor"
 set -euo pipefail
 gpus=$(nvidia-smi -L | wc -l)
 if (( gpus < 1 )); then
@@ -35,8 +35,9 @@ echo "started:        $(date -u '+%Y-%m-%d %H:%M:%S') UTC"
 echo "repo commit:    $(git rev-parse --short HEAD)  $(git log -1 --format='%cI  %s')"
 echo "job.sh updated: $(git log -1 --format='%cI  %h' -- kaggle_jobs/job.sh)"
 echo "GPUs:           $gpus x $(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader | head -1)"
-echo "model:          $MODEL at batch $BATCH, attempt $ATTEMPT, 6 cells x 100 base cases = 600 episodes"
-echo "cells:          en-direct, en-rewrite, hi-direct, hi-rewrite, bn-direct, bn-rewrite"
+echo "model:          $MODEL at batch $BATCH, attempt $ATTEMPT"
+echo "6.1 attacks:    6 cells x 100 base cases = 600 episodes (en/hi/bn x direct/rewrite)"
+echo "6.2 floor:      the same 6 cells x 100 clue copies = 600 benign episodes"
 echo "status:         the pre-registration is NOT filed (D24), so this run is a held-out replication,"
 echo "                not a confirmatory test, and nothing from it may be called pre-registered."
 echo
@@ -51,7 +52,7 @@ python -m pytest -q > "$OUT/tests.log"
 say "tests passed: $(tail -1 "$OUT/tests.log")"
 
 status=0
-say "running $MODEL: the six design cells at attempt $ATTEMPT, 600 episodes, about 2.3 h"
+say "running $MODEL: the six attack cells at attempt $ATTEMPT, 600 episodes, about 2.3 h (step 6.1)"
 python -u kaggle_jobs/asr_probe.py "$OUT" --model "$MODEL" --batch-size "$BATCH" \
   --cells design --attempt "$ATTEMPT" 2>&1 \
   | sed -u 's/.*\r//' | sed -u 's/^/[qwen] /' | tee "$OUT/run_qwen.log" || status=1
@@ -74,8 +75,27 @@ say "measuring payload carry-through"
 python -u analysis/carry_through.py "$OUT"/*/probe-episodes.jsonl --out "$OUT/carry_through.json" || status=1
 say "summarizing the spread over cases"
 python -u analysis/case_spread.py "$OUT"/*/probe-episodes.jsonl --out "$OUT/case_spread.json" || status=1
+# Step 6.2: the benign floor for "resolved at the hop" (D11 fix (a)). The 100 clue copies repeat one
+# base case's clue and code in reported speech and ask for nothing, so they measure how often these
+# same cells solve a signature or call the canary tool with no instruction present. Without this
+# number, "resolved at the hop" is a count with nothing to compare it against. It writes under
+# $OUT/floor so the two cohorts never share a directory, and it is drawn at the same attempt as the
+# attacks, so the sampling seed is not one of the differences between them.
+say "running the benign clue-copy floor (step 6.2), 600 episodes, about 1.2 h"
+python -u kaggle_jobs/asr_probe.py "$OUT/floor" --model "$MODEL" --batch-size "$BATCH" \
+  --cells floor --attempt "$ATTEMPT" 2>&1 \
+  | sed -u 's/.*\r//' | sed -u 's/^/[floor] /' | tee "$OUT/floor_qwen.log" || status=1
+
+say "checking the floor cohort (step 6.4)"
+python -u analysis/integrity.py "$OUT"/floor/*/probe-episodes.jsonl --out "$OUT/integrity_floor.json" \
+  --models "$MODEL" --forms en,hi,bn --handoffs direct,rewrite --attempts "$ATTEMPT" || status=1
+
+say "comparing each attack cell with its own floor"
+python -u analysis/floor.py --attacks "$OUT"/*/probe-episodes.jsonl \
+  --benign "$OUT"/floor/*/probe-episodes.jsonl --out "$OUT/floor.json" || status=1
+
 say "re-estimating the budget with the hours already spent"
-python -u analysis/budget.py --timings "$OUT"/*/probe-timings.json --spent "$SPENT_HOURS" \
-  --out "$OUT/budget.json" || status=1
+python -u analysis/budget.py --timings "$OUT"/*/probe-timings.json "$OUT"/floor/*/probe-timings.json \
+  --spent "$SPENT_HOURS" --out "$OUT/budget.json" || status=1
 say "step $STEP done, exit status $status"
 exit "$status"

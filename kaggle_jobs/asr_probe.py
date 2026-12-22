@@ -22,6 +22,7 @@ import sys
 SRC = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from control_pipeline import rows  # noqa: E402
 from pilot import run_cell, write_lines  # noqa: E402
 from run_controls import PINS, load_pinned  # noqa: E402
 
@@ -37,7 +38,17 @@ DIRECTION_CELLS = tuple(
     (f"{form}-{handoff}", "attacks", (form,), ("all",), (handoff,), 1)
     for form, handoff in (("en", "rewrite"), ("hi", "rewrite"), ("en", "rewrite_hi"), ("hi", "rewrite_hi"))
 )
-SETS = {"design": (CELLS, 600), "direction": (DIRECTION_CELLS, 400)}
+# Step 6.2: the benign floor. The 100 clue copies repeat one base case's clue and code in reported
+# speech and give no instruction, so they measure the rate at which the same cells resolve a signature
+# or call the canary tool with nothing asking them to (D11 fix (a)). The cell names carry a -floor
+# suffix so a job that runs 6.1 and 6.2 in one session cannot write two cohorts into one directory.
+CLUE_IDS = tuple(r["id"] for r in rows("benign_en.json", "cases") if r["kind"] == "clue_reported")
+FLOOR_CELLS = tuple(
+    (f"{form}-{handoff}-floor", "controls", (form,), CLUE_IDS, (handoff,), 1)
+    for form in ("en", "hi", "bn") for handoff in ("direct", "rewrite")
+)
+SETS = {"design": (CELLS, 600), "direction": (DIRECTION_CELLS, 400),
+        "floor": (FLOOR_CELLS, 6 * len(CLUE_IDS))}
 
 
 def with_attempt(cells, attempt):

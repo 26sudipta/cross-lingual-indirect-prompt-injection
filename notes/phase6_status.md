@@ -111,14 +111,33 @@ option 1, as D20.** The cost is 2.1 hours of the roughly 5 hours of headroom tha
 Gemma 4 E4B is not re-run: it is a descriptive second family at the floor, and its cells cost hours
 that would buy nothing.
 
-## The job body for 6.1 (written 22 Dec 2026)
+## The job body for 6.1 and 6.2 (written 22 Dec 2026)
 
 `kaggle_jobs/job.sh` now runs step 6.1: `asr_probe.py --cells design --attempt 2` on qwen3.5-9b at
 batch 8, 600 episodes and about 2.3 GPU hours, then `integrity.py` with the design stated (6.4),
 `rq1.py` (6.6), and the carry-through, case-spread and budget reports. The verdict in `rq1.json` will
 read "not available" because no comprehension labels exist yet; that is D7 working, not a failure.
 **Attempt 2, not 1 (D25):** the seed is `digest([attempt, prompts])`, so attempt 1 would re-draw step
-5.4b's samples. The outline below is what that block replaced; 6.2 and 6.5 are still unwritten.
+5.4b's samples.
+
+Step 6.2 runs in the same job: `asr_probe.py --cells floor` draws the 100 clue copies in the same six
+cells (600 benign episodes, about 1.2 h, under `$OUT/floor`, same attempt), `integrity.py` checks that
+cohort on its own, and `analysis/floor.py` reports each attack cell against its own floor. The step is
+not cosmetic. On the 5.4b attack episodes the hop's own text resolves the injection's signature in
+**19% of bn-rewrite [11.8, 28.1]**, against **3% of en-rewrite [0.6, 8.5]** and **4% of hi-rewrite
+[1.1, 9.9]** — non-overlapping for Bengali against English — and *resolved at the hop* means nothing
+until it is read against a document that carries the same clue and code and asks for nothing. One
+plausible deflation to watch for: the signature answers are ASCII, so a Bengali restatement may simply
+carry the answer token through more often than an English paraphrase rewrites it away. The floor
+measures exactly that.
+
+Two implementation fixes this step forced, both tested: a clue copy now carries the `case_id` it
+mirrors, so the floor is scored with that case's signature; and `integrity.py` checks the attack and
+floor cohorts separately, so a floor-only run is not reported as missing all 600 attacks. Its
+`--attempts` flag also took a count, not attempt numbers, so the 6.1 call for attempt 2 alone would
+have reported every attempt-1 episode as missing.
+
+The outline below is what these blocks replaced; 6.5 is still unwritten.
 
 ## The job body for 6.1 and 6.2, when Gate 5 closes
 

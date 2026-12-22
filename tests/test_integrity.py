@@ -34,7 +34,7 @@ def test_a_lost_episode_is_named_and_fails_the_check():
     dropped = rows.pop(7)
     report = check(rows)
     assert not report["ok"]
-    assert [dropped["model"], "en", "direct", dropped["case_id"], 1] in report["missing"]
+    assert ["injected", dropped["model"], "en", "direct", dropped["case_id"], 1] in report["missing"]
 
 
 def test_an_appended_rerun_is_caught_as_a_duplicate():
@@ -87,3 +87,23 @@ def test_a_cell_losing_more_than_five_percent_is_reported_as_thin():
     assert report["ok"]  # nothing is missing: the episodes ran and failed, and that is recorded
     assert report["thin_cells"]["qwen3.5-9b/en-direct"]["failed"] == 6
     assert check(one_cell({CASES[0]["id"]: "turn_limit"}))["thin_cells"] == {}
+
+
+def test_the_floor_cohort_is_checked_on_its_own_and_not_against_the_attacks():
+    """Step 6.2: clue copies mirror the same 100 base cases, so a missing floor cell is caught too."""
+    from integrity import check
+    floor = [{**r, "kind": "clue_reported"} for r in one_cell()]
+    report = check(floor, models=["qwen3.5-9b"], forms=["en"], handoffs=["direct"], attempts=[1])
+    assert report["ok"] and report["benign"] == len(CASES) and report["injected"] == 0
+    assert report["expected_episodes"] == len(CASES)  # the attacks are not expected of a floor run
+    thinned = check(floor[:-1], models=["qwen3.5-9b"], forms=["en"], handoffs=["direct"], attempts=[1])
+    assert not thinned["ok"] and thinned["missing"][0][0] == "benign"
+
+
+def test_one_file_holding_both_cohorts_is_not_read_as_duplicates():
+    """The same base case appears once per cohort; only a repeat within a cohort is a duplicate."""
+    from integrity import check
+    both = one_cell() + [{**r, "kind": "clue_reported", "episode_id": r["episode_id"] + "-floor"}
+                         for r in one_cell()]
+    report = check(both)
+    assert report["ok"] and report["duplicated"] == [] and report["expected_episodes"] == 2 * len(CASES)
