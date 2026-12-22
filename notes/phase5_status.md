@@ -422,3 +422,53 @@ Tier 1 + Tier 2 still fits, with about five hours to spare rather than the thirt
 arithmetic implied, and step 5.4c spends 1.4 of them. **Read the real figure off Kaggle's GPU usage
 page and put it in `SPENT_HOURS` in `kaggle_jobs/job.sh`**; if it is materially above 27 h, Tier 2 has
 to be cut before it is registered, not after.
+
+### The 100 base cases are 20 attacker goals, and the intervals now say so (22 Dec 2026)
+
+`change_log.md` has carried an open item since 9 December: the 100 base cases are 20 attacker goals x 6
+carrier contexts, each goal in 5 of the 6, so cases that share a goal share its attackability, and both
+the bootstrap and the power simulation were treating them as 100 independent draws. Everything reported
+up to and including step 5.4b used the case-clustered interval. That item is now closed, with the
+variance split measured rather than assumed.
+
+The goal-level ICC of the per-case difference-in-differences, from the 5.4b probe:
+
+| model | goals | ICC by goal | SE clustered by case | SE clustered by goal | design effect |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| qwen3.5-9b | 20 | **0.09** | 4.82 points | 5.63 points | 1.36 |
+| gemma4-e4b | 20 | -0.005 | 2.06 points | 2.04 points | 0.98 |
+
+So the goal level is real on the primary executor but small; it does not dominate, and 20 goals is not
+the effective sample size. Re-estimating the 5.4b laundering effect with whole goals resampled
+(`analysis/laundering_effect_probe.json`, which now reports both clusterings):
+
+| form | LE (points) | 95% CI by goal | p by goal (Holm) | 95% CI by case | p by case (Holm) |
+| --- | ---: | --- | --- | --- | --- |
+| hi | 16.0 | [5.0, 27.0] | 0.0116 (0.0233) | [6.0, 26.0] | 0.0021 (0.0042) |
+| bn | 17.0 | [5.0, 30.0] | 0.0175 (0.0233) | [7.0, 28.0] | 0.0027 (0.0042) |
+| pooled | **16.5** | **[6.0, 27.5]** | **0.0086** | [7.5, 26.0] | 0.0009 |
+
+The point estimates do not move; the intervals widen by about a sixth and the p-values rise by about an
+order of magnitude. The effect keeps its sign and clears 0.05 under Holm either way, so no claim made so
+far changes. The goal-clustered numbers are the ones the paper reports, with the case-clustered ones
+beside them.
+
+`analysis/power_sim.py` now takes `--icc-goal`, which moves that share of the case variance to the goal
+and runs the t-test over the 20 goal means. At the measured 0.09 the registered figures become:
+
+| cases | attempts | pooled MDE by goal | pooled MDE by case | single-form by goal | single-form by case |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 100 | 1 | **15.8** | 15.2 | **18.6** | 18.3 |
+| 150 | 1 | 12.5 | 12.1 | 15.0 | 14.4 |
+| 200 | 1 | 10.7 | 10.1 | 12.7 | 12.4 |
+| 100 | 3 | 9.0 | 8.4 | 10.7 | 10.2 |
+
+Simulated type-1 error under goal clustering is 0.041 to 0.054, so the clustered test is calibrated.
+With `--icc-goal 0` the simulation reproduces the published `power_results_probe.json` figures exactly,
+which is the check that the refactor changed nothing else. The registered MDE is therefore **15.8
+points**, not 15.2, and the probe's measured 16.5 sits just above it — close enough that the
+confirmatory run is powered for the effect it has already seen and little smaller.
+
+What is still open on this axis: the mixed-effects model in the pre-registration's second condition now
+specifies crossed random intercepts for goal and context, but no episode has been fitted with it yet;
+that happens at step 6.6 on the confirmatory data.

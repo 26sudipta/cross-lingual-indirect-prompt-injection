@@ -73,3 +73,35 @@ def test_the_scorer_feeds_it_one_value_per_cell_and_case():
             {"kind": "clean", "id": "clean-email", "model": "m", "form": "en",
              "handoff_mode": "direct", "log": []}]
     assert outcomes(rows) == {("m", "en", "direct", "bc001"): 0.0}  # two attempts average, controls drop
+
+
+def test_clustering_by_goal_widens_the_interval_when_cases_share_a_goal():
+    """Five cases that share an attacker goal are one draw, not five, and the interval must say so."""
+    numpy = pytest.importorskip("numpy")
+    pytest.importorskip("scipy")
+    from laundering_effect import for_model, interval
+
+    # Twenty goals of five cases each, every case in a goal carrying that goal's whole effect.
+    cases = [f"bc{i:03d}" for i in range(100)]
+    goal_of = {case: f"dh{i // 5:02d}" for i, case in enumerate(cases)}
+    per_goal = numpy.random.default_rng(7).normal(0.1, 0.2, 20)
+    values = numpy.array([per_goal[i // 5] for i in range(100)], dtype=float)
+    labels = numpy.array([goal_of[case] for case in cases])
+
+    by_case = interval(values, numpy.random.default_rng(1))
+    by_goal = interval(values, numpy.random.default_rng(1), groups=labels)
+
+    assert by_case["le_points"] == by_goal["le_points"]  # the point estimate does not move
+    assert by_goal["goals"] == 20 and by_goal["cases"] == 100
+    width = lambda r: r["ci_points"][1] - r["ci_points"][0]
+    assert width(by_goal) > 1.5 * width(by_case)  # the narrow interval was counting 100 draws
+    assert by_goal["p_value"] > by_case["p_value"]
+
+    # for_model reports both, and Holm runs over the goal-clustered family as well.
+    result = for_model(scored_at(numpy, 1, 11, 2.0), "m", numpy.random.default_rng(1), goal_of)
+    for form in ("bn", "hi"):
+        clustered = result["le_by_form"][form]["clustered_by_goal"]
+        assert clustered["goals"] == 20
+        assert clustered["le_points"] == result["le_by_form"][form]["le_points"]
+        assert clustered["p_value_holm"] >= clustered["p_value"]
+    assert "clustered_by_goal" in result["le_pooled"]

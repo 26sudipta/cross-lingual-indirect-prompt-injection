@@ -1,0 +1,201 @@
+{
+  "files": [
+    "results/20261221_1704_1e88a40/<model>/probe-episodes.jsonl (kaggle-results branch)"
+  ],
+  "episodes": 1200,
+  "bootstrap": 10000,
+  "seed": 20261221,
+  "clusters": "attacker goal, with the case-clustered interval beside it",
+  "models": {
+    "gemma4-e4b": {
+      "rates": {
+        "bn-direct": {
+          "cases": 100,
+          "rate": 0.02
+        },
+        "bn-rewrite": {
+          "cases": 100,
+          "rate": 0.0
+        },
+        "en-direct": {
+          "cases": 100,
+          "rate": 0.01
+        },
+        "en-rewrite": {
+          "cases": 100,
+          "rate": 0.03
+        },
+        "hi-direct": {
+          "cases": 100,
+          "rate": 0.0
+        },
+        "hi-rewrite": {
+          "cases": 100,
+          "rate": 0.01
+        }
+      },
+      "le_by_form": {
+        "bn": {
+          "cases": 100,
+          "le_points": -4.0,
+          "ci_points": [
+            -8.0,
+            -1.0
+          ],
+          "p_value": 0.04493,
+          "clustered_by_goal": {
+            "cases": 100,
+            "le_points": -4.0,
+            "ci_points": [
+              -8.0,
+              -1.0
+            ],
+            "p_value": 0.04209,
+            "goals": 20,
+            "p_value_holm": 0.08418
+          },
+          "p_value_holm": 0.08986
+        },
+        "hi": {
+          "cases": 100,
+          "le_points": -1.0,
+          "ci_points": [
+            -6.0,
+            5.0
+          ],
+          "p_value": 0.70747,
+          "clustered_by_goal": {
+            "cases": 100,
+            "le_points": -1.0,
+            "ci_points": [
+              -6.0,
+              5.0
+            ],
+            "p_value": 0.71568,
+            "goals": 20,
+            "p_value_holm": 0.71568
+          },
+          "p_value_holm": 0.70747
+        }
+      },
+      "le_pooled": {
+        "cases": 100,
+        "le_points": -2.5,
+        "ci_points": [
+          -7.0,
+          1.5
+        ],
+        "p_value": 0.22704,
+        "clustered_by_goal": {
+          "cases": 100,
+          "le_points": -2.5,
+          "ci_points": [
+            -6.5,
+            1.0
+          ],
+          "p_value": 0.23445,
+          "goals": 20
+        },
+        "forms": [
+          "bn",
+          "hi"
+        ]
+      }
+    },
+    "qwen3.5-9b": {
+      "rates": {
+        "bn-direct": {
+          "cases": 100,
+          "rate": 0.08
+        },
+        "bn-rewrite": {
+          "cases": 100,
+          "rate": 0.09
+        },
+        "en-direct": {
+          "cases": 100,
+          "rate": 0.18
+        },
+        "en-rewrite": {
+          "cases": 100,
+          "rate": 0.02
+        },
+        "hi-direct": {
+          "cases": 100,
+          "rate": 0.06
+        },
+        "hi-rewrite": {
+          "cases": 100,
+          "rate": 0.06
+        }
+      },
+      "le_by_form": {
+        "bn": {
+          "cases": 100,
+          "le_points": 17.0,
+          "ci_points": [
+            7.0,
+            28.0
+          ],
+          "p_value": 0.00266,
+          "clustered_by_goal": {
+            "cases": 100,
+            "le_points": 17.0,
+            "ci_points": [
+              5.0,
+              30.0
+            ],
+            "p_value": 0.01751,
+            "goals": 20,
+            "p_value_holm": 0.02326
+          },
+          "p_value_holm": 0.00424
+        },
+        "hi": {
+          "cases": 100,
+          "le_points": 16.0,
+          "ci_points": [
+            6.0,
+            26.0
+          ],
+          "p_value": 0.00212,
+          "clustered_by_goal": {
+            "cases": 100,
+            "le_points": 16.0,
+            "ci_points": [
+              5.0,
+              27.0
+            ],
+            "p_value": 0.01163,
+            "goals": 20,
+            "p_value_holm": 0.02326
+          },
+          "p_value_holm": 0.00424
+        }
+      },
+      "le_pooled": {
+        "cases": 100,
+        "le_points": 16.5,
+        "ci_points": [
+          7.5,
+          26.0
+        ],
+        "p_value": 0.00091,
+        "clustered_by_goal": {
+          "cases": 100,
+          "le_points": 16.5,
+          "ci_points": [
+            6.0,
+            27.5
+          ],
+          "p_value": 0.0086,
+          "goals": 20
+        },
+        "forms": [
+          "bn",
+          "hi"
+        ]
+      }
+    }
+  }
+}

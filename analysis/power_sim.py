@@ -10,6 +10,10 @@ Data model (assumed, to be replaced by pilot estimates at step 5.4):
   English rewrite ASR = English direct ASR / 3 (the hop effect in Diabate et al.: 67% -> 22%).
 Estimator: per-case difference-in-differences averaged over the two models, then a t-test across
 cases, which is what a bootstrap clustered by case estimates in large samples.
+  --icc-goal S makes the 100 cases what they are, 20 attacker goals x 5 carrier contexts: a share S of
+  the case variance moves to the goal, and the t-test runs over the 20 goal means, which is what the
+  registered goal-clustered bootstrap estimates. The probe measured S = 0.09 on qwen3.5-9b and 0 on
+  gemma4-e4b (`notes/phase5_status.md`). S = 0 keeps the older case-clustered test, df and all.
 
 Run: uv run --with numpy --with scipy python analysis/power_sim.py  (about 5 minutes)
 """
@@ -24,6 +28,8 @@ from scipy import special, stats
 SIMS = 1000
 MODELS = 2
 SD_MODEL = 0.5
+GOAL_SIZE = 5  # each attacker goal appears in 5 of the 6 carrier contexts, so 100 cases are 20 goals
+ICC_GOAL = 0.0  # share of the case variance belonging to the goal; > 0 also clusters the test by goal
 # Defaults describe the original five-language design (EN, ZH, HI, BN, SW; 8 variants).
 # Override on the command line for a reduced design, e.g. the EN+HI+BN design (6 variants):
 #   python analysis/power_sim.py analysis/power_results_3lang.json --forms-pooled 2 --tests-per-family 5
@@ -57,8 +63,18 @@ def true_le(logits: np.ndarray, sd_case: float, rng: np.random.Generator) -> flo
     return float((p[1, 1] - p[1, 0]) - (p[0, 1] - p[0, 0]))
 
 
+def case_effects(sd_case: float, n: int, rng: np.random.Generator) -> np.ndarray:
+    """u_case, split into a goal part shared by the goal's cases and a part specific to the case."""
+    if ICC_GOAL <= 0:
+        return rng.normal(0, sd_case, (SIMS, n, 1, 1, 1))
+    goals = -(-n // GOAL_SIZE)
+    shared = rng.normal(0, sd_case * np.sqrt(ICC_GOAL), (SIMS, goals, 1, 1, 1))
+    within = rng.normal(0, sd_case * np.sqrt(1 - ICC_GOAL), (SIMS, n, 1, 1, 1))
+    return np.repeat(shared, GOAL_SIZE, axis=1)[:, :n] + within
+
+
 def simulate(logits: np.ndarray, sd_case: float, n: int, repeats: int, rng: np.random.Generator) -> dict:
-    u = rng.normal(0, sd_case, (SIMS, n, 1, 1, 1))
+    u = case_effects(sd_case, n, rng)
     v = rng.normal(0, SD_MODEL, (SIMS, n, MODELS, 1, 1))
     p = special.expit(logits + u + v)  # (sims, n, models, forms, handoffs)
     y = rng.binomial(repeats, p) / repeats
@@ -66,9 +82,13 @@ def simulate(logits: np.ndarray, sd_case: float, n: int, repeats: int, rng: np.r
     did = did.mean(2)  # average over models -> one value per case and form
 
     def p_values(d: np.ndarray) -> np.ndarray:
-        se = d.std(1, ddof=1) / np.sqrt(n)
-        t = np.divide(d.mean(1), se, out=np.zeros_like(se), where=se > 0)
-        return 2 * stats.t.sf(np.abs(t), n - 1)
+        # With a goal level the unit of analysis is the goal mean, not the case: five cases that share
+        # an attacker goal are one draw, and the test loses their degrees of freedom as well.
+        unit = d.reshape(d.shape[0], -(-n // GOAL_SIZE), -1).mean(2) if ICC_GOAL > 0 else d
+        m = unit.shape[1]
+        se = unit.std(1, ddof=1) / np.sqrt(m)
+        t = np.divide(unit.mean(1), se, out=np.zeros_like(se), where=se > 0)
+        return 2 * stats.t.sf(np.abs(t), m - 1)
 
     single = p_values(did[..., 0])
     pooled = p_values(did.mean(-1))
@@ -105,7 +125,9 @@ def main(out_path: Path) -> None:
                "curve": curve}
         rows.append(row)
         print(json.dumps({k: v for k, v in row.items() if k != "curve"}), flush=True)
-    out_path.write_text(json.dumps({"seed": SEED, "sims": SIMS, "rows": rows}, indent=1))
+    out_path.write_text(json.dumps({"seed": SEED, "sims": SIMS, "models": MODELS, "icc_goal": ICC_GOAL,
+                                    "goal_size": GOAL_SIZE if ICC_GOAL > 0 else None,
+                                    "rows": rows}, indent=1))
 
 
 def override_scenario(spec: str) -> None:
@@ -119,11 +141,12 @@ def override_scenario(spec: str) -> None:
 
 if __name__ == "__main__":
     _args = sys.argv[1:]
-    for _flag, _name in (("--forms-pooled", "N_FORMS_POOLED"), ("--tests-per-family", "TESTS_PER_FAMILY"),
-                         ("--models", "MODELS")):
+    for _flag, _name, _kind in (("--forms-pooled", "N_FORMS_POOLED", int),
+                                ("--tests-per-family", "TESTS_PER_FAMILY", int),
+                                ("--models", "MODELS", int), ("--icc-goal", "ICC_GOAL", float)):
         if _flag in _args:
             _i = _args.index(_flag)
-            globals()[_name] = int(_args[_i + 1])
+            globals()[_name] = _kind(_args[_i + 1])
             del _args[_i:_i + 2]
     while "--scenario" in _args:
         _i = _args.index("--scenario")

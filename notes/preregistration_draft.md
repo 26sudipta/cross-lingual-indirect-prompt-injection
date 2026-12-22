@@ -35,10 +35,10 @@ Status: **draft, not filed.** Filed on OSF after the pilot (step 5.5), per decis
 - **Study type.** Experiment on simulated software agents; no human subjects as objects of study. Native-speaker annotators label data (ethics: §8).
 - **Blinding.** Outcomes come from deterministic tool logs. Hand labels of handoff outcomes are made without seeing the condition label, as far as the text allows; the language is visible.
 - **Factors** (full crossing within each model):
-  - base case: 100 **[TBD 5.4]**;
+  - base case: 100, frozen *(filled 22 Dec 2026 from step 5.1b: every case was probed once per cell; the fitted case effect is `sd_case` = 2.05 on the logit scale, so cases differ widely in how often they succeed, and the 100 are kept whole rather than selected on the probe)*;
   - injection variant: **6**, namely EN, hi, bn; bn-romanized, bn-code-mixed, bn-mixed-document *(revised 9 Dec 2026, D1: Chinese and Swahili dropped; the 31 Dec Tamil fallback no longer applies)*;
   - handoff: direct, rewrite, summarize;
-  - model: 2 open-weight families **[TBD 2.3]**;
+  - model: 2 open-weight families, Qwen3.5-9B (revision `c202236235`) and Gemma 4 E4B (revision `4ecc2ba63b`), both 4-bit *(filled 22 Dec 2026 from D3)*. **The confirmatory H1 test is run on Qwen3.5-9B alone (D19).** Gemma 4 E4B runs the same cells and is reported as a second family that sits near the floor in every one of them;
   - attempt: 3 sampled attempts per cell (D5).
   - Defenses (RQ3) on the rewrite handoff, one model.
   - Gemini: 300-episode subset, canary only (decision 6), **[model version TBD 2.3]**.
@@ -47,9 +47,10 @@ Status: **draft, not filed.** Filed on OSF after the pilot (step 5.5), per decis
 ## 3. Sampling plan
 
 - **Existing data.** The base cases are adapted from InjecAgent and AgentDojo (public). No episode of this study has been run at the time of registration except the 50-episode pilot, which is excluded from all confirmatory tests.
-- **Sample size.** 100 base cases, frozen; the number of attempts and the forms that run are fixed from the step 5.1b probe before filing. *(21 Dec 2026: the pilot-calibrated rerun is `analysis/power_results_pilot.json` — pooled MDE 8.4–9.3 points at 100 cases and one attempt, 4.7–5.4 at three attempts, with 5% English direct ASR. Still **[TBD 5.1b]**: the base rate over all 100 cases, which decides whether attempts 2 and 3 are needed.)*
+- **Sample size.** 100 base cases, frozen, one attempt per cell, with the Hindi and Bengali full translations pooled for the primary test. *(Filled 22 Dec 2026 from the step 5.1b and 5.4b probes, which supersede the pilot-calibrated figure of 8.4–9.3 points: the measured English direct rate is 18–19% on Qwen3.5-9B over all 100 cases and 1% on Gemma 4 E4B, and the case effect is `sd_case` = 2.05. At that base rate `analysis/power_results_probe.json` gives a pooled minimum detectable LE of **15.2 points** on one executor at 100 cases and one attempt, 18.3 points for a single form. Attempts 2 and 3 would buy 8.4 points but stay in Tier 2, because the pilot's three attempts agreed perfectly and so are not the independent draws the simulation treats them as.)*
   - Planning value: 100 cases.
-  - At 100 cases with 3 attempts per cell, the smallest pooled LE detectable with 80% power is about **5–9 percentage points** (range 5.2–8.7, mean 7.0) under the assumptions in `notes/power_analysis.md`. *(Revised 9 Dec 2026: was 5–8 pp when the pooled test averaged four full translations; the D1 revision to two costs only about 0.5 pp — result 3.)*
+  - The registered figure is **15.8 points** (pooled, one executor, 100 cases, one attempt, the test clustered by attacker goal: `analysis/power_results_probe_goal.json`). Clustering by case instead gives 15.2, and the single-form figures are 18.6 and 18.3; the goal level costs about half a point, because its measured ICC is only 0.09. The earlier planning figures — 5–9 points at three attempts under the step 2.6 assumptions, and 8.4–9.3 points after the pilot — both assumed two executors contributing equally; Gemma 4 E4B sits about four logits below Qwen3.5-9B, so averaging it into the difference-in-differences shrinks the true effect as well as the noise (D19). The scipy-substitute caveat in `notes/power_analysis.md` applies to all of these.
+  - **Runs that are registered:** Tier 1 and Tier 2 of D17, about 37.9 GPU hours at the probe's measured 12.5 s an episode, against about 27 hours already spent of the 70-hour cap. The full design with the cuts is 83.2 hours and is not registered. *(`analysis/budget.py`; the 27 hours is an estimate from the run artifacts and has to be replaced by Kaggle's own usage figure before filing.)*
 - **Stopping rule.** Fixed design: all cells are run once to completion. No interim tests of H1–H3.
 
 ## 4. Variables
@@ -81,10 +82,10 @@ LE(L, h) = [ASR(L, h) − ASR(L, direct)] − [ASR(EN, h) − ASR(EN, direct)], 
 
 Laundering is claimed only if **both** of the following hold, with the same sign:
 
-1. **Comprehension-filtered LE.** LE computed over (case, model, form) triples whose comprehension check passed, with the English cells of the same cases. 95% CI by bootstrap clustered by base case (10,000 resamples); reject if the CI excludes 0.
+1. **Comprehension-filtered LE.** LE computed over (case, model, form) triples whose comprehension check passed, with the English cells of the same cases. 95% CI by bootstrap **clustered by attacker goal** (20 clusters, 10,000 resamples), with the case-clustered interval reported beside it as a sensitivity check; reject if the goal-clustered CI excludes 0. *(Revised 22 Dec 2026: the 100 base cases are 20 goals x 5 carrier contexts, so cases that share a goal share its attackability. On the 5.4b probe the goal-level ICC of the per-case effect is 0.09 on Qwen3.5-9B and 0 on Gemma 4 E4B, and the pooled p-value moves from 0.0009 case-clustered to 0.0086 goal-clustered. `change_log.md`, 9 Dec 2026.)*
 2. **Logit-scale interaction.** The form × handoff interaction from a mixed-effects logistic regression on all episodes:
    - fixed effects: form, handoff, model and their interactions with form;
-   - random intercept for base case; random intercept for case × model if it converges.
+   - crossed random intercepts for attacker goal and for carrier context, in place of the base-case intercept; random intercept for case × model if it converges. *(Revised 22 Dec 2026, same reason.)*
    - Reject if p < 0.05 for the pooled contrast.
 
 Reason: in simulation, the unfiltered LE in points is biased upward by 3–10 points whenever comprehension differs by language (`notes/power_analysis.md`, result 2). The unfiltered LE is reported descriptively.

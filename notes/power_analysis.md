@@ -19,6 +19,7 @@ table in [phase5_status.md](phase5_status.md): pooled MDE 15.2 points at 100 cas
   - Base cases differ in how attackable they are: a random effect with logit SD of 1 or 2.
   - Each model reacts to each case a little differently: logit SD 0.5.
 - Test: per-case difference-in-differences, averaged over the two models, then a t-test across cases (two-sided, α = 0.05). In large samples this is what the planned bootstrap clustered by case estimates. The planned mixed-effects model was not simulated; its power should be similar.
+  - *Revised 22 Dec 2026: the registered test clusters by attacker goal, not by case, because the 100 cases are 20 goals x 5 carrier contexts. `--icc-goal` moves that share of the case variance to the goal and tests the 20 goal means; at the measured ICC of 0.09 the pooled MDE at 100 cases and one attempt is 15.8 points against 15.2 clustered by case. Every figure in this file below was produced with `--icc-goal 0` and so is the case-clustered version.*
 - Three tests:
   - **single:** LE for one language.
   - **per-form with Holm:** each of the seven non-English forms tested at α/7. This is a lower bound on Holm's power.

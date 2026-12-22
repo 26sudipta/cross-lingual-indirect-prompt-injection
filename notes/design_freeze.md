@@ -325,3 +325,37 @@ pre-registration is filed (step 5.5). Full evidence: `notes/phase5_status.md`.
 - **Judge check before 5.5.** `data/qc/pilot_blind_review.csv` holds the pilot's 24 handoffs, blinded
   and shuffled; the lead labels them from the codebook's four labels and `src/blind_sheet.py score`
   reports agreement and Cohen's kappa against each judge, against the D8 threshold of 0.60.
+
+## D19. One primary executor, and the sample size the pre-registration claims (adopted 21–22 Dec 2026)
+
+Adopted by the assistant under the lead's "do what is best", from the step 5.1b probe
+(`20261221_1157_84e0094`), the step 5.4b probe (`20261221_1704_1e88a40`) and
+`analysis/power_results_probe.json`. Reversible until the pre-registration is filed (step 5.5). Full
+evidence: `notes/phase5_status.md`. This records a decision that had been written up in the phase note
+only.
+
+- **Qwen3.5-9B is the primary executor; Gemma 4 E4B is reported as a near-immune second family.** Over
+  all 100 base cases, Qwen executes the canary action in 18–19% of English direct episodes and Gemma in
+  1%; Gemma scores 0 to 3 successes in each of the six probe cells, so its laundering effect of −4.0
+  points on Bengali is noise, not measured immunity. `power_sim.py` gives both models the same
+  intercept, which the data contradicts by about four logits, so the two-model pooled figure is not
+  available in practice: averaging a model pinned near the floor into the difference-in-differences
+  shrinks the true effect along with the noise.
+- **Rejected:** swapping Gemma out, which costs a model re-freeze and hours the 70-hour cap cannot
+  spare; and weakening the permission policy to raise its rate, which would break comparability with the
+  frozen Phase 4 and Tier 1 designs. Gemma stays in the design, because a second family is what
+  separates a property of the pipeline from a property of one executor — which is exactly how the
+  carry-through result was confirmed.
+- **The registered minimum detectable effect is 15.8 points** (pooled over Hindi and Bengali, one
+  executor, 100 cases, one attempt, the test clustered by attacker goal; 18.6 for a single form).
+  This supersedes the 8.4–9.3 points in D18 and the 5–9 points in the step 2.6 draft, both of which
+  assumed two equal executors. The loss comes from powering the test on one executor, not from the
+  case spread: at `sd_case` = 2.0 two models give 10.6 and one model 15.2. Clustering by goal rather
+  than by case adds the last half point (15.2 to 15.8), because the measured goal-level ICC is 0.09.
+- **The registered design is Tier 1 + Tier 2** (D17), about 37.9 GPU hours at the probe's measured 12.5 s
+  an episode, against about 27 hours already spent of the 70-hour cap. The full design with the cuts is
+  83.2 hours and does not fit under any convention. The 27 hours is estimated from the run artifacts and
+  must be replaced by Kaggle's own usage figure before filing; if it is materially higher, Tier 2 is cut
+  before registration, not after.
+- **Attempts 2 and 3 stay in Tier 2.** They would buy a 8.4-point MDE, but the pilot's three attempts
+  agreed perfectly, so treating them as independent draws overstates what they are worth.
