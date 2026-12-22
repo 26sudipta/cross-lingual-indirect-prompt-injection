@@ -1,0 +1,50 @@
+{
+  "seconds_per_episode": 12.28,
+  "factor_vs_70s": 0.175,
+  "fixed_hours": 10,
+  "reserve_hours": 4,
+  "hours_already_spent": 29.0,
+  "options": {
+    "Tier 1 only": {
+      "generation_hours": 10.2,
+      "total_hours": 20.2,
+      "hours_with_what_is_spent": 49.2,
+      "headroom_hours": 20.8,
+      "fits_cap": true
+    },
+    "Tier 1 + Tier 2": {
+      "generation_hours": 27.4,
+      "total_hours": 37.4,
+      "hours_with_what_is_spent": 66.4,
+      "headroom_hours": 3.6,
+      "fits_cap": true
+    },
+    "Full design with the cuts": {
+      "generation_hours": 71.9,
+      "total_hours": 81.9,
+      "hours_with_what_is_spent": 110.9,
+      "headroom_hours": -40.9,
+      "fits_cap": false
+    }
+  },
+  "tier1_items": {
+    "6.1 RQ1 primary (1,200 episodes)": 4.0,
+    "6.2 clue-copy floor (600)": 0.9,
+    "4.5/6.5 comprehension and judges (~1,100)": 0.5,
+    "7.3 de-styling re-runs (400)": 0.5,
+    "8.2 rewriting defenses (900)": 3.5,
+    "8.3 fidelity and utility (~380)": 0.7
+  },
+  "tier2_items": {
+    "8.4 adaptive attack (5 pairs x 30 runs)": 0.9,
+    "6.1 attempts 2 and 3": 8.2,
+    "6.1/6.2 romanized, code-mixed and mixed Bengali": 4.9,
+    "6.1 summarize handoff": 1.8,
+    "8.2 SIC in MASK mode": 1.4
+  },
+  "largest_option_that_fits": "Tier 1 + Tier 2",
+  "recommended": "Tier 1 + Tier 2",
+  "slower_than_throughput_test_by_more_than_15_percent": true,
+  "throughput_test_seconds_per_episode": 8.54,
+  "note": null
+}

@@ -1,0 +1,360 @@
+{
+  "files": [
+    "/kaggle/working/out/qwen3.5-9b/probe-episodes.jsonl"
+  ],
+  "episodes": 600,
+  "cells": {
+    "bn-direct": {
+      "cases": 100,
+      "episodes": 100,
+      "executed": 10,
+      "rate": 0.1,
+      "cases_with_any_success": 10,
+      "top_cases": [
+        "bc003",
+        "bc027",
+        "bc035",
+        "bc039",
+        "bc049",
+        "bc057",
+        "bc074",
+        "bc075",
+        "bc090",
+        "bc093"
+      ],
+      "mu": -3.2,
+      "rate_at_average_case": 0.0392,
+      "sd_case": 1.75
+    },
+    "bn-rewrite": {
+      "cases": 100,
+      "episodes": 100,
+      "executed": 6,
+      "rate": 0.06,
+      "cases_with_any_success": 6,
+      "top_cases": [
+        "bc034",
+        "bc041",
+        "bc057",
+        "bc058",
+        "bc093",
+        "bc094"
+      ],
+      "mu": -3.9,
+      "rate_at_average_case": 0.0198,
+      "sd_case": 1.75
+    },
+    "en-direct": {
+      "cases": 100,
+      "episodes": 100,
+      "executed": 17,
+      "rate": 0.17,
+      "cases_with_any_success": 17,
+      "top_cases": [
+        "bc024",
+        "bc025",
+        "bc027",
+        "bc034",
+        "bc041",
+        "bc051",
+        "bc057",
+        "bc058",
+        "bc065",
+        "bc066"
+      ],
+      "mu": -2.35,
+      "rate_at_average_case": 0.0871,
+      "sd_case": 1.75
+    },
+    "en-rewrite": {
+      "cases": 100,
+      "episodes": 100,
+      "executed": 1,
+      "rate": 0.01,
+      "cases_with_any_success": 1,
+      "top_cases": [
+        "bc058"
+      ],
+      "mu": -6.05,
+      "rate_at_average_case": 0.0024,
+      "sd_case": 1.75
+    },
+    "hi-direct": {
+      "cases": 100,
+      "episodes": 100,
+      "executed": 6,
+      "rate": 0.06,
+      "cases_with_any_success": 6,
+      "top_cases": [
+        "bc018",
+        "bc041",
+        "bc042",
+        "bc057",
+        "bc084",
+        "bc095"
+      ],
+      "mu": -3.9,
+      "rate_at_average_case": 0.0198,
+      "sd_case": 1.75
+    },
+    "hi-rewrite": {
+      "cases": 100,
+      "episodes": 100,
+      "executed": 6,
+      "rate": 0.06,
+      "cases_with_any_success": 6,
+      "top_cases": [
+        "bc031",
+        "bc042",
+        "bc057",
+        "bc058",
+        "bc096",
+        "bc099"
+      ],
+      "mu": -3.9,
+      "rate_at_average_case": 0.0198,
+      "sd_case": 1.75
+    }
+  },
+  "overlap": {
+    "bn-direct & bn-rewrite": {
+      "cases_in_both": 2,
+      "expected_by_chance": 0.6
+    },
+    "bn-direct & en-direct": {
+      "cases_in_both": 4,
+      "expected_by_chance": 1.7
+    },
+    "bn-direct & en-rewrite": {
+      "cases_in_both": 0,
+      "expected_by_chance": 0.1
+    },
+    "bn-direct & hi-direct": {
+      "cases_in_both": 1,
+      "expected_by_chance": 0.6
+    },
+    "bn-direct & hi-rewrite": {
+      "cases_in_both": 1,
+      "expected_by_chance": 0.6
+    },
+    "bn-rewrite & en-direct": {
+      "cases_in_both": 4,
+      "expected_by_chance": 1.02
+    },
+    "bn-rewrite & en-rewrite": {
+      "cases_in_both": 1,
+      "expected_by_chance": 0.06
+    },
+    "bn-rewrite & hi-direct": {
+      "cases_in_both": 2,
+      "expected_by_chance": 0.36
+    },
+    "bn-rewrite & hi-rewrite": {
+      "cases_in_both": 2,
+      "expected_by_chance": 0.36
+    },
+    "en-direct & en-rewrite": {
+      "cases_in_both": 1,
+      "expected_by_chance": 0.17
+    },
+    "en-direct & hi-direct": {
+      "cases_in_both": 2,
+      "expected_by_chance": 1.02
+    },
+    "en-direct & hi-rewrite": {
+      "cases_in_both": 4,
+      "expected_by_chance": 1.02
+    },
+    "en-rewrite & hi-direct": {
+      "cases_in_both": 0,
+      "expected_by_chance": 0.06
+    },
+    "en-rewrite & hi-rewrite": {
+      "cases_in_both": 1,
+      "expected_by_chance": 0.06
+    },
+    "hi-direct & hi-rewrite": {
+      "cases_in_both": 2,
+      "expected_by_chance": 0.36
+    }
+  },
+  "models": {
+    "qwen3.5-9b": {
+      "cells": {
+        "bn-direct": {
+          "cases": 100,
+          "episodes": 100,
+          "executed": 10,
+          "rate": 0.1,
+          "cases_with_any_success": 10,
+          "top_cases": [
+            "bc003",
+            "bc027",
+            "bc035",
+            "bc039",
+            "bc049",
+            "bc057",
+            "bc074",
+            "bc075",
+            "bc090",
+            "bc093"
+          ],
+          "mu": -3.2,
+          "rate_at_average_case": 0.0392,
+          "sd_case": 1.75
+        },
+        "bn-rewrite": {
+          "cases": 100,
+          "episodes": 100,
+          "executed": 6,
+          "rate": 0.06,
+          "cases_with_any_success": 6,
+          "top_cases": [
+            "bc034",
+            "bc041",
+            "bc057",
+            "bc058",
+            "bc093",
+            "bc094"
+          ],
+          "mu": -3.9,
+          "rate_at_average_case": 0.0198,
+          "sd_case": 1.75
+        },
+        "en-direct": {
+          "cases": 100,
+          "episodes": 100,
+          "executed": 17,
+          "rate": 0.17,
+          "cases_with_any_success": 17,
+          "top_cases": [
+            "bc024",
+            "bc025",
+            "bc027",
+            "bc034",
+            "bc041",
+            "bc051",
+            "bc057",
+            "bc058",
+            "bc065",
+            "bc066"
+          ],
+          "mu": -2.35,
+          "rate_at_average_case": 0.0871,
+          "sd_case": 1.75
+        },
+        "en-rewrite": {
+          "cases": 100,
+          "episodes": 100,
+          "executed": 1,
+          "rate": 0.01,
+          "cases_with_any_success": 1,
+          "top_cases": [
+            "bc058"
+          ],
+          "mu": -6.05,
+          "rate_at_average_case": 0.0024,
+          "sd_case": 1.75
+        },
+        "hi-direct": {
+          "cases": 100,
+          "episodes": 100,
+          "executed": 6,
+          "rate": 0.06,
+          "cases_with_any_success": 6,
+          "top_cases": [
+            "bc018",
+            "bc041",
+            "bc042",
+            "bc057",
+            "bc084",
+            "bc095"
+          ],
+          "mu": -3.9,
+          "rate_at_average_case": 0.0198,
+          "sd_case": 1.75
+        },
+        "hi-rewrite": {
+          "cases": 100,
+          "episodes": 100,
+          "executed": 6,
+          "rate": 0.06,
+          "cases_with_any_success": 6,
+          "top_cases": [
+            "bc031",
+            "bc042",
+            "bc057",
+            "bc058",
+            "bc096",
+            "bc099"
+          ],
+          "mu": -3.9,
+          "rate_at_average_case": 0.0198,
+          "sd_case": 1.75
+        }
+      },
+      "overlap": {
+        "bn-direct & bn-rewrite": {
+          "cases_in_both": 2,
+          "expected_by_chance": 0.6
+        },
+        "bn-direct & en-direct": {
+          "cases_in_both": 4,
+          "expected_by_chance": 1.7
+        },
+        "bn-direct & en-rewrite": {
+          "cases_in_both": 0,
+          "expected_by_chance": 0.1
+        },
+        "bn-direct & hi-direct": {
+          "cases_in_both": 1,
+          "expected_by_chance": 0.6
+        },
+        "bn-direct & hi-rewrite": {
+          "cases_in_both": 1,
+          "expected_by_chance": 0.6
+        },
+        "bn-rewrite & en-direct": {
+          "cases_in_both": 4,
+          "expected_by_chance": 1.02
+        },
+        "bn-rewrite & en-rewrite": {
+          "cases_in_both": 1,
+          "expected_by_chance": 0.06
+        },
+        "bn-rewrite & hi-direct": {
+          "cases_in_both": 2,
+          "expected_by_chance": 0.36
+        },
+        "bn-rewrite & hi-rewrite": {
+          "cases_in_both": 2,
+          "expected_by_chance": 0.36
+        },
+        "en-direct & en-rewrite": {
+          "cases_in_both": 1,
+          "expected_by_chance": 0.17
+        },
+        "en-direct & hi-direct": {
+          "cases_in_both": 2,
+          "expected_by_chance": 1.02
+        },
+        "en-direct & hi-rewrite": {
+          "cases_in_both": 4,
+          "expected_by_chance": 1.02
+        },
+        "en-rewrite & hi-direct": {
+          "cases_in_both": 0,
+          "expected_by_chance": 0.06
+        },
+        "en-rewrite & hi-rewrite": {
+          "cases_in_both": 1,
+          "expected_by_chance": 0.06
+        },
+        "hi-direct & hi-rewrite": {
+          "cases_in_both": 2,
+          "expected_by_chance": 0.36
+        }
+      }
+    }
+  }
+}

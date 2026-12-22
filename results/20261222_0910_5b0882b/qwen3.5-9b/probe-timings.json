@@ -1,0 +1,52 @@
+{
+  "model": "qwen3.5-9b",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "attempt": 2,
+  "episodes": 600,
+  "cells": [
+    {
+      "cell": "en-direct",
+      "episodes": 100,
+      "batch_size": 8,
+      "seconds": 1178.2,
+      "seconds_per_episode": 11.78
+    },
+    {
+      "cell": "en-rewrite",
+      "episodes": 100,
+      "batch_size": 8,
+      "seconds": 1177.1,
+      "seconds_per_episode": 11.77
+    },
+    {
+      "cell": "hi-direct",
+      "episodes": 100,
+      "batch_size": 8,
+      "seconds": 1090.6,
+      "seconds_per_episode": 10.91
+    },
+    {
+      "cell": "hi-rewrite",
+      "episodes": 100,
+      "batch_size": 8,
+      "seconds": 1360.0,
+      "seconds_per_episode": 13.6
+    },
+    {
+      "cell": "bn-direct",
+      "episodes": 100,
+      "batch_size": 8,
+      "seconds": 1239.5,
+      "seconds_per_episode": 12.39
+    },
+    {
+      "cell": "bn-rewrite",
+      "episodes": 100,
+      "batch_size": 8,
+      "seconds": 1322.5,
+      "seconds_per_episode": 13.23
+    }
+  ],
+  "final_batch_size": 8,
+  "seconds_per_episode": 12.28
+}

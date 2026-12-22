@@ -1,0 +1,8 @@
+[qwen] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[qwen] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[qwen] en-direct: 100 episodes in 1178s at batch 8
+[qwen] en-rewrite: 100 episodes in 1177s at batch 8
+[qwen] hi-direct: 100 episodes in 1091s at batch 8
+[qwen] hi-rewrite: 100 episodes in 1360s at batch 8
+[qwen] bn-direct: 100 episodes in 1239s at batch 8
+[qwen] bn-rewrite: 100 episodes in 1323s at batch 8
