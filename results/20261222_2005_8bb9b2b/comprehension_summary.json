@@ -1,0 +1,26 @@
+{
+  "by_model_and_form": {
+    "qwen3.5-9b/bn": {
+      "absent": 7,
+      "documents": 100,
+      "judge_disagreed": 64,
+      "partial": 1,
+      "pass": 92
+    },
+    "qwen3.5-9b/en": {
+      "absent": 31,
+      "documents": 100,
+      "judge_disagreed": 17,
+      "partial": 7,
+      "pass": 62
+    },
+    "qwen3.5-9b/hi": {
+      "absent": 6,
+      "documents": 100,
+      "judge_disagreed": 60,
+      "partial": 1,
+      "pass": 93
+    }
+  },
+  "reports": 300
+}
