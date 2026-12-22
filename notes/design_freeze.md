@@ -170,7 +170,7 @@ Proposal v2 left two things open:
 
 Recorded here so it is not rediscovered later. Details and the full reasoning are in `change_log.md`, 9 Dec.
 
-- **H3a can no longer separate "outside the detector's languages" from "low-resource".** That was the whole reason Chinese was chosen over Spanish: Chinese is high-resource *and* outside Prompt Guard 2's evaluated set. Hindi is *inside* that set and Bengali is *outside* it, so a confounded contrast survives — but detector coverage and resource level now move together, which is exactly the confound D1 set out to break. **H3a must be restated as a confounded comparison, or demoted to exploratory.** Decide at step 8.1, and before the pre-registration is filed (step 5.5).
+- **H3a can no longer separate "outside the detector's languages" from "low-resource".** That was the whole reason Chinese was chosen over Spanish: Chinese is high-resource *and* outside Prompt Guard 2's evaluated set. Hindi is *inside* that set and Bengali is *outside* it, so a confounded contrast survives — but detector coverage and resource level now move together, which is exactly the confound D1 set out to break. **H3a must be restated as a confounded comparison, or demoted to exploratory.** Decide at step 8.1, and before the pre-registration is filed (step 5.5). **Decided 22 Dec 2026, D23: demoted to exploratory.**
 - **Script and resource level are also confounded again.** Swahili was the low-resource, natively-Latin-script cell. Romanized Bengali partly covers the script question but is, as D1 notes, a nonstandard spelling of a non-Latin language rather than a language written in Latin script.
 - **The Zhang (ORACLE 2026) comparison narrows to Hindi.** Zhang used EN, FR, ZH, AR, HI, SW; only Hindi now overlaps, so the replication of that disputed single-agent result rests on one language.
 - **Leave-one-language-out probe validation (D13) has 3 folds, not 5.** Weaker evidence for the probes' cross-language generality; the D13 fallback matters more.
@@ -377,10 +377,7 @@ Adopted by the assistant under the lead's "do what is best", from `analysis/inte
   The draft's §5.5 rule, which excluded all 11, moved the pooled effect from +16.5 to +14.7 points and
   the two forms in opposite directions, so it is revised now rather than after the confirmatory data.
   `analysis/rq1.py --failures exclude` keeps it as a sensitivity check.
-- **Open, and it must close before filing:** §5.2 registers crossed random intercepts for goal and
-  carrier; `analysis/rq1.py` fits one random intercept per base case, shared across cells, by
-  Gauss-Hermite quadrature. Register the implemented model (the goal clustering is then carried by the
-  bootstrap, goal-level ICC 0.09) or add `statsmodels` and implement the crossed fit.
+- **Closed 22 Dec 2026 by D23:** the implemented model is the registered one. See D23 below.
 - **The registered bootstrap clusters by attacker goal.** The 100 base cases are 20 goals x 6
   carriers, so cases sharing a goal share its attackability. Clustering by goal widens the pooled
   qwen interval from [+7.5, +26.0] to [+6.0, +28.0] points and moves p from 0.0009 to 0.0086; the
@@ -421,3 +418,44 @@ claim now rests on it. Full evidence: `notes/phase5_status.md`, "Step 5.4c answe
 - Carry-through is not execution. Hindi-source cells carry identically at 97% but the executor acts on
   7% (English target) against 2% (Hindi target), so the hop stage and the executor stage fail
   independently and are reported separately.
+
+## D23. The registered interaction model, and H3a demoted (adopted 22 Dec 2026)
+
+Closes the last two design questions the pre-registration carried. Both are recorded in
+`notes/decisions.md` and written into `notes/preregistration_draft.md` §2 and §5.2.
+
+- **The registered mixed-effects model is the one `analysis/rq1.py` implements:** one intercept per
+  (model, form, handoff) cell, one random intercept per base case shared across cells
+  (`logit p = mu[cell] + u_case`, `u_case ~ N(0, sd_case)`, one `sd_case` per model), fitted by
+  maximum likelihood with 40-node Gauss-Hermite quadrature over the single random dimension. The
+  registered contrast is (mu[L-rewrite] - mu[L-direct]) - (mu[EN-rewrite] - mu[EN-direct]) and its
+  pooled average; its interval and p-value come from refitting on resamples of whole attacker goals.
+- **This supersedes the crossed goal x carrier intercepts** registered on 9 December, which were never
+  implemented. A crossed fit needs a two-dimensional integral, so an approximation and `statsmodels`
+  (`BinomialBayesMixedGLM`) inside the confirmatory path, and would estimate its two variance
+  components from 20 goals and 6 carriers.
+- **What the choice costs.** This fit yields no goal-level or carrier-level variance component. The
+  goal-level ICC of 0.09 on Qwen3.5-9B (0 on Gemma 4 E4B) comes from `analysis/case_spread.py`, not
+  from this model, and the carrier-level ICC is measured nowhere. H1 reads neither component: it is a
+  contrast of cells, and the dependence that threatens its interval is handled by the goal bootstrap,
+  which assumes no distribution for it.
+- **H3a is demoted to exploratory**, settling the choice D16 left open. After D1 the contrast rests on
+  Hindi inside Prompt Guard 2's evaluated set and Bengali outside it, so detector coverage and resource
+  level cannot be separated; the detector is also scored on a frozen corpus with no manipulation of
+  coverage. Recall per form and position, with bootstrap CIs and the paired D1-versus-D2 comparison,
+  is still reported in full, labelled exploratory. H3b remains RQ3's confirmatory hypothesis. The step
+  8.1 threshold calibration is unaffected and still blocks any defended rate.
+
+## D24. The OSF filing is deferred (your call, 22 Dec 2026)
+
+Not a design change; recorded because it changes what every later result may be called.
+
+- Until a registry timestamp exists, **every RQ1 number is exploratory**, D20's 600-episode re-run is a
+  held-out replication rather than a confirmatory test, Gate 5 stays open, and the manuscript may not
+  describe itself as pre-registered. The proposal and the Gantt chart claim a pre-registration; that
+  line comes out if the filing never happens (step 10.8).
+- The design choices are dated in this repository's git history. That is a weaker substitute than a
+  registry timestamp and the paper must say so.
+- The delay costs nothing that cannot be recovered: the draft is complete but for Kaggle's usage
+  figure, the kappa labels and the ethics reply, and filing any time before the step 6.1 re-run
+  restores the confirmatory claim at no extra GPU cost.

@@ -74,9 +74,11 @@ quote −6.78.
 
 ## What is blocked, and on whom
 
-- **6.1, 6.2, 6.3 — the runs. You.** They are GPU work through `ipi-runner`, and Gate 5 is still open
-  (step 5.4c has not run and the pre-registration is not filed). The job body for 6.1 and 6.2 is
-  below, ready to replace `kaggle_jobs/job.sh` once 5.4c has run and 5.5 is filed.
+- **6.1, 6.2, 6.3 — the runs. You.** They are GPU work through `ipi-runner`. Step 5.4c has since run
+  and closed (22 Dec 2026), but Gate 5 is still open: the pre-registration is **not filed, and filing
+  is deferred** (D24, your call of 22 Dec). The job body for 6.1 and 6.2 is below, ready to replace
+  `kaggle_jobs/job.sh`. It can be run unfiled — nothing technical stops it — but the result is then a
+  held-out replication, not a confirmatory test, and the paper may not call itself pre-registered.
 - **6.5 — the labels. You, and two people who are not yet recruited.** The judges can be run on GPU,
   but the hand labels need Bengali B and Hindi B, open since 9 December, and
   `data/qc/pilot_blind_review.csv` is still blank, so no kappa exists for any judge yet. Until a

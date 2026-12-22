@@ -22,7 +22,10 @@ Three things, because D7 claims laundering only when two estimators on different
 2. **LE, on the probability scale**, from `laundering_effect.py`: the per-case difference in
    differences, with a percentile bootstrap clustered by attacker goal and Holm across the forms.
 3. **The interaction, on the logit scale**, from the random-intercept model the power simulation
-   assumes: logit p = mu[cell] + u_case, u_case ~ N(0, sd_case), one u_case shared by every cell.
+   assumes, which D23 registers as the model of the pre-registration's §5.2: logit p = mu[cell] +
+   u_case, u_case ~ N(0, sd_case), one u_case shared by every cell, one sd_case per model, fitted by
+   40-node Gauss-Hermite quadrature. The crossed goal x carrier intercepts §5.2 carried until 22
+   December are not fitted; the goal level is carried by the bootstrap below instead.
    The contrast is (mu[L,rewrite] - mu[L,direct]) - (mu[EN,rewrite] - mu[EN,direct]). Its interval is
    a bootstrap over goals that refits the model on each resample, so it carries the same clustering as
    the LE interval. A cell with no successes at all leaves the contrast unbounded below; the fit is
