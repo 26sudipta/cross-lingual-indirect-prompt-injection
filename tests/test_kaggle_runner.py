@@ -97,3 +97,21 @@ def test_runner_keeps_failed_job_exit_after_collecting_logs(tmp_path, monkeypatc
     monkeypatch.setattr(runner, "push_results", lambda dest, *_: saved.append((dest / "exit_code").read_text()))
     assert runner.main() == 7
     assert saved == ["7\n"] and (out / "job.log").read_text() == "stopped\n"
+
+
+def test_runner_stops_before_the_job_when_the_push_token_is_missing(tmp_path, monkeypatch):
+    """A job that cannot be pushed is not worth running: the old check came after it, hours too late."""
+    import pytest
+
+    repo = tmp_path / "repo"
+    (repo / "kaggle_jobs").mkdir(parents=True)
+    (repo / "kaggle_jobs/job.sh").write_text("touch ran\n")
+    monkeypatch.setattr(runner, "REPO", repo)
+    monkeypatch.setattr(runner, "OUT", tmp_path / "out")
+    monkeypatch.setattr(runner, "get_secret", lambda _: None)
+    monkeypatch.setattr(runner, "push_results", lambda *_: pytest.fail("pushed without a token"))
+
+    with pytest.raises(SystemExit) as stopped:
+        runner.main()
+    assert "GITHUB_TOKEN is not attached" in str(stopped.value)
+    assert not (repo / "ran").exists()  # the job never started

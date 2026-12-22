@@ -78,6 +78,12 @@ def push_results(out: Path, name: str, token: str, url: str = f"https://github.c
 
 
 def main() -> int:
+    # Read the push token before the job, not after it: a missing secret used to surface only when the
+    # run was already over, which on a two-hour job meant two hours to learn that nothing could be pushed.
+    token = get_secret("GITHUB_TOKEN")
+    if not token:
+        sys.exit("GITHUB_TOKEN is not attached (Add-ons -> Secrets): attach it and run again. "
+                 "Stopping before the job, which would otherwise run and have nowhere to push.")
     OUT.mkdir(parents=True, exist_ok=True)
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO,
                             capture_output=True, text=True).stdout.strip()
@@ -86,9 +92,6 @@ def main() -> int:
     job = subprocess.run(["bash", "-o", "pipefail", "-c", f'bash kaggle_jobs/job.sh 2>&1 | tee "{OUT}/job.log"'],
                          cwd=REPO, env={**os.environ, "OUT": str(OUT)})
     (OUT / "exit_code").write_text(f"{job.returncode}\n")
-    token = get_secret("GITHUB_TOKEN")
-    if not token:
-        sys.exit("GITHUB_TOKEN is not attached (Add-ons -> Secrets): the results are only in /kaggle/working/out")
     push_results(OUT, name, token)
     print(f"\nPushed results/{name} to the {BRANCH} branch on GitHub. Job exit code: {job.returncode}")
     return job.returncode
