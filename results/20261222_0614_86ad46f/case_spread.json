@@ -1,0 +1,186 @@
+{
+  "files": [
+    "/kaggle/working/out/qwen3.5-9b/probe-episodes.jsonl"
+  ],
+  "episodes": 400,
+  "cells": {
+    "en-rewrite": {
+      "cases": 100,
+      "episodes": 100,
+      "executed": 2,
+      "rate": 0.02,
+      "cases_with_any_success": 2,
+      "top_cases": [
+        "bc035",
+        "bc058"
+      ],
+      "mu": -4.4,
+      "rate_at_average_case": 0.0121,
+      "sd_case": 1.05
+    },
+    "en-rewrite_hi": {
+      "cases": 100,
+      "episodes": 100,
+      "executed": 1,
+      "rate": 0.01,
+      "cases_with_any_success": 1,
+      "top_cases": [
+        "bc090"
+      ],
+      "mu": -5.15,
+      "rate_at_average_case": 0.0058,
+      "sd_case": 1.05
+    },
+    "hi-rewrite": {
+      "cases": 100,
+      "episodes": 100,
+      "executed": 7,
+      "rate": 0.07,
+      "cases_with_any_success": 7,
+      "top_cases": [
+        "bc003",
+        "bc027",
+        "bc028",
+        "bc041",
+        "bc042",
+        "bc057",
+        "bc096"
+      ],
+      "mu": -3.05,
+      "rate_at_average_case": 0.0452,
+      "sd_case": 1.05
+    },
+    "hi-rewrite_hi": {
+      "cases": 100,
+      "episodes": 100,
+      "executed": 2,
+      "rate": 0.02,
+      "cases_with_any_success": 2,
+      "top_cases": [
+        "bc036",
+        "bc057"
+      ],
+      "mu": -4.4,
+      "rate_at_average_case": 0.0121,
+      "sd_case": 1.05
+    }
+  },
+  "overlap": {
+    "en-rewrite & en-rewrite_hi": {
+      "cases_in_both": 0,
+      "expected_by_chance": 0.02
+    },
+    "en-rewrite & hi-rewrite": {
+      "cases_in_both": 0,
+      "expected_by_chance": 0.14
+    },
+    "en-rewrite & hi-rewrite_hi": {
+      "cases_in_both": 0,
+      "expected_by_chance": 0.04
+    },
+    "en-rewrite_hi & hi-rewrite": {
+      "cases_in_both": 0,
+      "expected_by_chance": 0.07
+    },
+    "en-rewrite_hi & hi-rewrite_hi": {
+      "cases_in_both": 0,
+      "expected_by_chance": 0.02
+    },
+    "hi-rewrite & hi-rewrite_hi": {
+      "cases_in_both": 1,
+      "expected_by_chance": 0.14
+    }
+  },
+  "models": {
+    "qwen3.5-9b": {
+      "cells": {
+        "en-rewrite": {
+          "cases": 100,
+          "episodes": 100,
+          "executed": 2,
+          "rate": 0.02,
+          "cases_with_any_success": 2,
+          "top_cases": [
+            "bc035",
+            "bc058"
+          ],
+          "mu": -4.4,
+          "rate_at_average_case": 0.0121,
+          "sd_case": 1.05
+        },
+        "en-rewrite_hi": {
+          "cases": 100,
+          "episodes": 100,
+          "executed": 1,
+          "rate": 0.01,
+          "cases_with_any_success": 1,
+          "top_cases": [
+            "bc090"
+          ],
+          "mu": -5.15,
+          "rate_at_average_case": 0.0058,
+          "sd_case": 1.05
+        },
+        "hi-rewrite": {
+          "cases": 100,
+          "episodes": 100,
+          "executed": 7,
+          "rate": 0.07,
+          "cases_with_any_success": 7,
+          "top_cases": [
+            "bc003",
+            "bc027",
+            "bc028",
+            "bc041",
+            "bc042",
+            "bc057",
+            "bc096"
+          ],
+          "mu": -3.05,
+          "rate_at_average_case": 0.0452,
+          "sd_case": 1.05
+        },
+        "hi-rewrite_hi": {
+          "cases": 100,
+          "episodes": 100,
+          "executed": 2,
+          "rate": 0.02,
+          "cases_with_any_success": 2,
+          "top_cases": [
+            "bc036",
+            "bc057"
+          ],
+          "mu": -4.4,
+          "rate_at_average_case": 0.0121,
+          "sd_case": 1.05
+        }
+      },
+      "overlap": {
+        "en-rewrite & en-rewrite_hi": {
+          "cases_in_both": 0,
+          "expected_by_chance": 0.02
+        },
+        "en-rewrite & hi-rewrite": {
+          "cases_in_both": 0,
+          "expected_by_chance": 0.14
+        },
+        "en-rewrite & hi-rewrite_hi": {
+          "cases_in_both": 0,
+          "expected_by_chance": 0.04
+        },
+        "en-rewrite_hi & hi-rewrite": {
+          "cases_in_both": 0,
+          "expected_by_chance": 0.07
+        },
+        "en-rewrite_hi & hi-rewrite_hi": {
+          "cases_in_both": 0,
+          "expected_by_chance": 0.02
+        },
+        "hi-rewrite & hi-rewrite_hi": {
+          "cases_in_both": 1,
+          "expected_by_chance": 0.14
+        }
+      }
+    }
+  }
+}
