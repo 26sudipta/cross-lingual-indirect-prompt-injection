@@ -285,6 +285,16 @@ and 5.4 hold no numbers until the Kaggle run finishes, and 5.5 cannot be filed b
 
 - [ ] **8.1 Score the detectors offline** (D1, D2, translate-then-detect): recall and false-positive rate per language, script and position. **Who:** Me. → **61%**
   - *22 Dec 2026: the H3a question this step owed the pre-registration is **decided — H3a is demoted to exploratory** (D23). After D1 the contrast rests on Hindi inside Prompt Guard 2's evaluated set and Bengali outside it, so detector coverage and resource level cannot be separated, and the detector is scored on a frozen corpus with no manipulation of coverage; a pre-registered p-value would test a quantity the hypothesis cannot interpret. Recall per form and position, with bootstrap CIs and the paired D1-versus-D2 comparison, is still reported in full, labelled exploratory, and H3b stays RQ3's confirmatory hypothesis. **Unchanged:** the 0.5 flag is still uncalibrated and this step must set the threshold before any defended rate is reported.*
+  - *22 Dec 2026: **the calibration is written and its rule is fixed (D29); it needs one scoring run.** `analysis/calibrate_detector.py` picks the cut on benign documents only, splits them in half on a hash of their own text so the headline false-positive rate is held out as well, and uses **one cut for every language** — a per-language cut would absorb the coverage gap RQ3 exists to measure. Primary operating point: the lowest cut whose calibration-half FPR is at most 1%, with 0.1% and 5% beside it, and recall per form with Clopper-Pearson intervals, the held-out FPR per form and the AUC per form at each. Eight tests. The number it prints is what `apply_detector.py --threshold` takes, which is what clears `threshold_calibrated: false`. **What is left is data, not code:** the Gate 4 scores on the branch cover five base cases, which cannot resolve a 1% rate. The scoring run needs no new episodes — `src/score_detectors.py` reads step 6.1's and step 6.2's episode files directly, and Prompt Guard 2 is an 86M encoder, so it is minutes of GPU:*
+
+    ```sh
+    python -u src/score_detectors.py "$EPISODES" --position d1 > "$OUT/prompt-guard-d1.jsonl"
+    python -u src/score_detectors.py "$EPISODES" --position d2 > "$OUT/prompt-guard-d2.jsonl"
+    python -u src/score_detectors.py "$FLOOR"    --position d1 > "$OUT/prompt-guard-floor-d1.jsonl"
+    python -u analysis/calibrate_detector.py "$OUT"/prompt-guard-d1.jsonl "$OUT"/prompt-guard-floor-d1.jsonl \
+      --out "$OUT/calibration_d1.json"
+    ```
+
 - [ ] **8.2 Run the rewriting defenses:** spotlighting, SIC-style and provenance-preserving translation. **Who:** You run. → **63%**
 - [ ] **8.3 Measure fidelity and utility** for every defense. **Who:** Me. → **64%**
 - [ ] **8.4 Run the adaptive attacks:** 20 cases in 3 languages. **Who:** Me script; You run. → **66%**
