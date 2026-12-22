@@ -390,3 +390,34 @@ Adopted by the assistant under the lead's "do what is best", from `analysis/inte
   "not available" when no comprehension labels exist or when any of a form's four cells has no
   success at all. The second guard exists because gemma4-e4b's empty bn-rewrite cell otherwise reads
   as a significant −6.78 logits.
+
+## D21. The registered runs are Tier 1 only (adopted 22 Dec 2026)
+
+Adopted by the assistant under the lead's "do what is best", from the step 5.4c probe
+(`20261222_0614_86ad46f`). Reversible until the pre-registration is filed (step 5.5). This supersedes
+the budget half of D19, which registered Tier 1 + Tier 2 at the earlier 12.5 s an episode.
+
+- **Tier 2 comes out of the pre-registration.** The 5.4c probe measured 16.01 s an episode, not 12.5 s,
+  which puts Tier 1 + Tier 2 at 72.7 h against the 70 h cap once the estimated 27 h already spent is
+  counted. Tier 1 alone is 50.3 h with 19.7 h of headroom. Tier 2 items stay in the plan as exploratory
+  work, to be added back only if Kaggle's own usage figure is materially below 27 h.
+- **The Hindi-target slowdown is real and is costed separately.** Cells whose hop writes Devanagari took
+  17.7 s an episode against 14.1 s for English-target cells, because the same content costs more tokens
+  in Devanagari. Anything with a Devanagari handoff is costed at 17.7 s.
+- **The registered MDE is unchanged** at 15.8 points goal-clustered (D19): the sample size did not move,
+  only the hours.
+
+## D22. The hop's sanitization is English-only (measured 22 Dec 2026)
+
+Not a design choice but the finding step 5.4c was run to settle, recorded here because the paper's RQ2
+claim now rests on it. Full evidence: `notes/phase5_status.md`, "Step 5.4c answered".
+
+- Conditioned on the hop actually rewriting, carry-through is 38.5% for en-to-en, 52.0% for en-to-hi,
+  97.0% for hi-to-en and 95.4% for hi-to-hi. The source language decides; the hop's output language
+  barely matters.
+- The claim is therefore **not** that crossing a language boundary defeats a within-language defense.
+  The defense never fires on non-English input. Crossing adds at most a little on top (13.5 points
+  between the two English-source cells, with overlapping intervals).
+- Carry-through is not execution. Hindi-source cells carry identically at 97% but the executor acts on
+  7% (English target) against 2% (Hindi target), so the hop stage and the executor stage fail
+  independently and are reported separately.

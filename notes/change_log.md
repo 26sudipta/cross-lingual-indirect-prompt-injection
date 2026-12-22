@@ -2,6 +2,12 @@
 
 Problems a later step finds in an earlier one. One entry each: date, what was wrong, the step where it was fixed, which results it affects.
 
+## 2026-12-22 — the per-episode cost was measured on the cheapest cells, and Tier 2 was registered on it (found in step 5.4c)
+
+- **What was wrong.** D19 registered Tier 1 + Tier 2, about 37.9 GPU hours, on the 12.5 s an episode measured in the 5.4b probe. Step 5.4c measured 16.01 s an episode on the same model and batch size, 28% higher, because the 5.4b cells all wrote their output in English while two of the 5.4c cells write Devanagari and spend 17.7 s against 14.1 s for the same content. The earlier figure was not wrong for the cells it came from; it was generalized to a design that contains non-English handoffs.
+- **Where fixed.** Step 5.4c, D21. The registered runs are now Tier 1 only (23.3 h, 50.3 h with the estimated 27 h spent). Tier 2 is 72.7 h against the 70 h cap and is kept as exploratory work. Cells with a Devanagari handoff are costed at 17.7 s.
+- **What it affects.** No measured result changes; the registered minimum detectable effect stays 15.8 points, because the sample size did not move. It changes what the pre-registration may promise, and it shortens D20's confirmatory re-run headroom from the 5 h D19 implied to the 19.7 h Tier 1 leaves. The 27 h already spent is still an estimate from the run artifacts, not Kaggle's own figure, so the margin is soft in both directions.
+
 ## 2026-12-21 — the Phase 4 archive can no longer be reused (found in step 5.1)
 
 - **What was wrong.** Nothing was wrong in the results; this records a deliberate break. Building the pilot moved the run configuration out of `run_controls.main` into a new `configure` function and cached the pinned model within a process, so several cells can run without reloading the weights. Every run configuration contains the SHA-256 of `src/run_controls.py`, so `kaggle_jobs/verify_matrix.py` now rejects the archived Phase 4 episodes as "changed pipeline code".

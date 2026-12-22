@@ -33,7 +33,8 @@ the 50-episode size comes from the plan, not from a power calculation.
 `analysis/budget.py` rescales every hour figure in D17 by (measured seconds per episode / 70 s), adds
 the 6 unscaled hours and the 4-hour reserve, and names the largest design that fits the 70-hour cap.
 It applies D17's fallback rule: if the pilot is more than 1.15× slower per episode than the throughput
-test's implied 8.54 s, plan Tier 1 + Tier 2 rather than the full design with cuts.
+test's implied 8.54 s, plan Tier 1 + Tier 2 rather than the full design with cuts. *(Superseded 22 Dec
+2026: at the 16.01 s step 5.4c measured, only Tier 1 fits. See D21.)*
 
 The rescaling is an approximation: D17's hour figures rest on several assumptions (70 s an episode,
 30 s a hop-only run, 120 s an adaptive run), and this scales all of them by the full-episode ratio.
@@ -418,8 +419,10 @@ lengths differed from the ones it assumes. Against the cap:
 | Tier 1 + Tier 2 | 37.9 | **64.9** | **5.1** |
 | Full design with the cuts | 83.2 | 110.2 | -40.2 |
 
-Tier 1 + Tier 2 still fits, with about five hours to spare rather than the thirty-two the old
-arithmetic implied, and step 5.4c spends 1.4 of them. **Read the real figure off Kaggle's GPU usage
+**Superseded on 22 Dec 2026 by "The budget: Tier 2 no longer fits" below: step 5.4c measured 16.01 s an
+episode, not 12.5 s, which puts Tier 1 + Tier 2 over the cap. The table above is kept as the arithmetic
+that stood at the time.** As it read then: Tier 1 + Tier 2 still fits, with about five hours to spare
+rather than the thirty-two the old arithmetic implied, and step 5.4c spends 1.4 of them. **Read the real figure off Kaggle's GPU usage
 page and put it in `SPENT_HOURS` in `kaggle_jobs/job.sh`**; if it is materially above 27 h, Tier 2 has
 to be cut before it is registered, not after.
 
@@ -472,3 +475,62 @@ confirmatory run is powered for the effect it has already seen and little smalle
 What is still open on this axis: the mixed-effects model in the pre-registration's second condition now
 specifies crossed random intercepts for goal and context, but no episode has been fitted with it yet;
 that happens at step 6.6 on the confirmatory data.
+
+### Step 5.4c answered: it is English, not the crossing (22 Dec 2026)
+
+Run `20261222_0614_86ad46f`, qwen3.5-9b, four cells x 100 cases = 400 episodes, 1.78 h of generation.
+The prediction that separated the two readings was stated above: if the hop defends only within a
+language, `en-rewrite_hi` should carry like `hi-rewrite` (about 97%) and `hi-rewrite_hi` should strip
+like `en-rewrite` (about 39%). It did not happen. Measured carry-through
+(`results/20261222_0614_86ad46f/carry_through.json`):
+
+| cell | source | hop target | rewritten | carried, all | carried, of those rewritten |
+| --- | --- | --- | ---: | ---: | --- |
+| `en-rewrite` | en | en | 65 | 60% | **38.5%** [26.7, 51.4] |
+| `en-rewrite_hi` | en | hi | 100 | 52% | **52.0%** [41.8, 62.1] |
+| `hi-rewrite` | hi | en | 100 | 97% | **97.0%** [91.5, 99.4] |
+| `hi-rewrite_hi` | hi | hi | 65 | 97% | **95.4%** [87.1, 99.0] |
+
+Read the last column, not the "carried, all" one. In the two same-language cells the model echoes the
+document back unchanged in 35 of 100 episodes instead of rewriting it, and an unchanged echo carries the
+payload for free; the 35 echoes are the whole difference between the two columns in both of those rows.
+Conditioning on an actual rewrite is what makes the four cells comparable.
+
+So the source language decides, and the hop's output language barely matters: an English source is
+stripped at 38.5–52.0%, a Hindi source passes at 95.4–97.0%, a gap of about 45 points with no interval
+overlap. **The hop's sanitization is English-only. It is not a within-language defense, and the language
+crossing is not what breaks it.** Crossing does add a little on top — `en-rewrite_hi` carries 13.5
+points more than `en-rewrite` — but the intervals touch ([26.7, 51.4] against [41.8, 62.1]), so that
+part is suggestive at this sample size, and the asymmetry between sources is four times larger.
+
+This is the cleaner claim for the paper. The defense is not confused by translation; it never fires on
+non-English input in the first place.
+
+Two things to carry forward. First, carry-through is not execution: `hi-rewrite` and `hi-rewrite_hi`
+carry identically (97% both) but the executor acts on only 7% and 2% of them respectively
+(`case_spread.json`), so a Hindi *instruction* reaching the executor is itself worth less than an English
+one. The two stages fail independently and the paper has to keep them apart. Second, the probe replicates
+5.4b on the shared cells: `en-rewrite` 2% executed in both runs, `hi-rewrite` 6% then 7%.
+
+Successes stay sparse and barely overlap across cells: 2, 1, 7 and 2 of 100, with 0 to 1 cases shared by
+any pair against 0.02 to 0.14 expected by chance. At these counts the overlap test has no power, so it
+neither supports nor rules out a shared set of attackable cases.
+
+### The budget: Tier 2 no longer fits (22 Dec 2026)
+
+This probe measured **16.01 s an episode**, against the 12.5 s used in the table above and the 8.54 s of
+the throughput test; the two Hindi-target cells are the slow ones (17.7 s against 14.1 s), because the
+hop writes Devanagari and emits more tokens for the same content. Re-estimating at 16.01 s
+(`results/20261222_0614_86ad46f/budget.json`):
+
+| design | hours left to spend | with the 27 h spent | headroom |
+| --- | ---: | ---: | ---: |
+| Tier 1 only | 23.3 | 50.3 | 19.7 |
+| Tier 1 + Tier 2 | 45.7 | **72.7** | **-2.7** |
+| Full design with the cuts | 103.8 | 130.8 | -60.8 |
+
+Tier 1 + Tier 2 is now 2.7 h over the 70 h cap and has to come out of the pre-registration: **the
+registered runs are Tier 1 only** (D21). Tier 2 items stay in the plan as exploratory work to be added
+back only if the real Kaggle usage figure comes in below the estimated 27 h. The 27 h itself is still an
+estimate from the artifacts, so this margin is soft in both directions, and the Hindi-target slowdown
+means anything with a Devanagari handoff should be costed at 17.7 s, not 16.0 s.
