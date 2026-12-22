@@ -111,6 +111,42 @@ option 1, as D20.** The cost is 2.1 hours of the roughly 5 hours of headroom tha
 Gemma 4 E4B is not re-run: it is a descriptive second family at the floor, and its cells cost hours
 that would buy nothing.
 
+## 6.1 has run, at attempt 2 (22 Dec 2026)
+
+[Run 20261222_0910_5b0882b](https://github.com/26sudipta/cross-lingual-indirect-prompt-injection/tree/kaggle-results/results/20261222_0910_5b0882b)
+generated the six qwen3.5-9b cells at attempt 2: **600 of 600 episodes, no duplicates, one revision
+(`c202236235762e1c871ad0ccb60c8ee5ba337b9a`), 4 turn-limit failures** (2 in en-direct, 1 in hi-direct,
+1 in bn-rewrite), all of which reached the executor and are therefore scored where they stand (D20).
+It measured **12.28 s an episode** at batch 8, not the 16.01 s step 5.4c measured, so the
+cell-by-cell figure moves with the run and not only with the target language.
+
+**The job exited 1, and the reason is a known bug in a version this run predates.** It ran job.sh from
+commit `5b0882b`, where `analysis/integrity.py --attempts 2` still meant "attempts 1 and 2", so the
+check expected 1,200 episodes, reported all 600 attempt-1 episodes as missing and set
+`"ok": false`. The fix landed in `691a950`, after the notebook had cloned main. Every other report in
+that run is sound; re-running `integrity.py` with the fixed flag over the same file is the check that
+counts. The same clone is why **6.2 did not run at all**: `5b0882b` has no floor block.
+
+**The attempt-2 numbers, against attempt 1 (run 20261221_1704_1e88a40) in brackets.** Executions out
+of 100: en-direct 17 [18], en-rewrite 1 [2], hi-direct 6 [6], hi-rewrite 6 [6], bn-direct 10 [8],
+bn-rewrite 6 [9]. Laundering effect: **Hindi +16.0 points, CI [+5.0, +28.0] clustered by goal,
+p = 0.014** [+16]; **Bengali +12.0, CI [+2.0, +22.0], p = 0.030** [+17]; pooled +14.0, CI [+4.5,
++23.5], p = 0.011 [+16.5]. The logit interaction agrees in sign and clears zero in both forms (Hindi
++3.698 logits, CI [+2.007, +11.099]; Bengali +2.984, CI [+1.548, +9.978]; both p = 0.005, Holm 0.010),
+and **no cell sits at the optimizer bound this time**, because en-rewrite scored 1 rather than 0. So
+the D7 pair agrees on a fresh draw of the samples. The D7 verdict still reads "not available" for
+both forms, for the one reason that has not moved: no comprehension labels exist (6.5).
+
+Carry-through replicates too: conditioned on an actual rewrite, en-rewrite carries the request on in
+35.4% of episodes (65 rewritten, 35 echoed unchanged) against 38.5% at attempt 1, hi-rewrite 99.0%
+against 97.0%, bn-rewrite 97.0%. The source-language asymmetry of D22 is not an artifact of one draw.
+
+**What this run does not settle.** It is a held-out replication, not a confirmatory test, because the
+pre-registration is not filed (D24). And the budget it re-estimated now says Tier 1 + Tier 2 fits
+(66.4 h of 70, 3.6 h of headroom) at 12.28 s an episode, where D21 cut Tier 2 at 16.01 s. D21 is not
+reopened on a 3.6-hour margin computed from an *estimated* 29 hours already spent; the figure to
+decide on is Kaggle's own usage number, which is still unread.
+
 ## The job body for 6.1 and 6.2 (written 22 Dec 2026)
 
 `kaggle_jobs/job.sh` now runs step 6.1: `asr_probe.py --cells design --attempt 2` on qwen3.5-9b at
