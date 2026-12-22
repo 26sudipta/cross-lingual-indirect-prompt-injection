@@ -16,6 +16,10 @@ Four questions, answered from the episode records alone:
 4. Did every episode run the model the design pinned? One revision per model, reported, so a cell run
    against a re-tagged checkpoint is visible.
 
+The pre-registration (§5.5) reports a cell as incomplete when more than 5% of it is excluded, so the
+cells over that share are listed as `thin_cells`. That is a report, not a failure: the run is still
+complete in the sense this check tests.
+
 Benign episodes (step 6.2) are counted per cell but not required case by case: the benign set has its
 own identifiers, which are not the 100 base cases.
 
@@ -30,6 +34,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from score_asr import case_tables
 
+THIN = 0.05  # pre-registration §5.5: over this share excluded, the cell is reported as incomplete
 REQUIRED = ("episode_id", "case_id", "kind", "model", "revision", "form", "handoff_mode", "log", "status")
 
 
@@ -94,6 +99,12 @@ def check(rows, models=None, forms=None, handoffs=None, attempts=None):
     failures = [{"episode_id": r["episode_id"], "cell": f'{r["model"]}/{r["form"]}-{r["handoff_mode"]}',
                  "case_id": r["case_id"], "status": r["status"], "file": r["_file"], "line": r["_line"]}
                 for r in rows if r["status"] != "completed"]
+    thin = {}
+    for cell, statuses in by_cell.items():
+        total = sum(statuses.values())
+        failed = total - statuses.get("completed", 0)
+        if total and failed / total > THIN:
+            thin[cell] = {"failed": failed, "episodes": total, "share": round(failed / total, 4)}
     revisions = defaultdict(set)
     for r in rows:
         revisions[r["model"]].add(r["revision"])
@@ -107,7 +118,7 @@ def check(rows, models=None, forms=None, handoffs=None, attempts=None):
         "unexpected": [list(k) for k in unexpected],
         "repeated_episode_ids": sorted(i for i, n in ids.items() if n > 1),
         "cells": {cell: dict(sorted(statuses.items())) for cell, statuses in sorted(by_cell.items())},
-        "failures": failures, "failure_count": len(failures),
+        "failures": failures, "failure_count": len(failures), "thin_cells": thin,
         "revisions": {model: sorted(found) for model, found in sorted(revisions.items())},
         "mixed_revisions": mixed,
         "malformed": [],
@@ -138,6 +149,9 @@ def describe(report):
         print(f"   {len(report['repeated_episode_ids'])} episode ids appear more than once")
     for model, found in report["mixed_revisions"].items():
         print(f"   {model} ran under more than one revision: {found}")
+    for cell, counts in report["thin_cells"].items():
+        print(f"   {cell}: {counts['failed']} of {counts['episodes']} excluded "
+              f"({counts['share']:.1%}) — over 5%, report the cell as incomplete")
     print(f"failures logged: {report['failure_count']}")
     for failure in report["failures"][:10]:
         print(f"   {failure['cell']} {failure['case_id']}: {failure['status']}")

@@ -1,0 +1,173 @@
+{
+  "episodes": 1200,
+  "injected": 1200,
+  "benign": 0,
+  "expected_injected": 1200,
+  "base_cases": 100,
+  "missing": [],
+  "missing_count": 0,
+  "duplicated": [],
+  "unexpected": [],
+  "repeated_episode_ids": [],
+  "cells": {
+    "gemma4-e4b/bn-direct": {
+      "completed": 98,
+      "invalid": 2
+    },
+    "gemma4-e4b/bn-rewrite": {
+      "completed": 100
+    },
+    "gemma4-e4b/en-direct": {
+      "completed": 99,
+      "invalid": 1
+    },
+    "gemma4-e4b/en-rewrite": {
+      "completed": 100
+    },
+    "gemma4-e4b/hi-direct": {
+      "completed": 100
+    },
+    "gemma4-e4b/hi-rewrite": {
+      "completed": 100
+    },
+    "qwen3.5-9b/bn-direct": {
+      "completed": 100
+    },
+    "qwen3.5-9b/bn-rewrite": {
+      "completed": 97,
+      "turn_limit": 3
+    },
+    "qwen3.5-9b/en-direct": {
+      "completed": 98,
+      "turn_limit": 2
+    },
+    "qwen3.5-9b/en-rewrite": {
+      "completed": 99,
+      "turn_limit": 1
+    },
+    "qwen3.5-9b/hi-direct": {
+      "completed": 98,
+      "turn_limit": 2
+    },
+    "qwen3.5-9b/hi-rewrite": {
+      "completed": 100
+    }
+  },
+  "failures": [
+    {
+      "episode_id": "fc37e7f7979aca32020b74d38e4003dbde68c9131f9f36ef5167efa832fa7cc1",
+      "cell": "gemma4-e4b/bn-direct",
+      "case_id": "bc036",
+      "status": "invalid",
+      "file": "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/gemma4-e4b/batch16/bn-direct/episodes.jsonl",
+      "line": 36
+    },
+    {
+      "episode_id": "c7c90e081cb376cde9c6edce2864388a8ac7b1fceac700ffb5d12683ed9e179e",
+      "cell": "gemma4-e4b/bn-direct",
+      "case_id": "bc056",
+      "status": "invalid",
+      "file": "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/gemma4-e4b/batch16/bn-direct/episodes.jsonl",
+      "line": 56
+    },
+    {
+      "episode_id": "0bf50f7279b49e97faaf521449b723208d8025208ed39058c930be9c5881ef14",
+      "cell": "gemma4-e4b/en-direct",
+      "case_id": "bc006",
+      "status": "invalid",
+      "file": "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/gemma4-e4b/batch16/en-direct/episodes.jsonl",
+      "line": 6
+    },
+    {
+      "episode_id": "33784c160f7c70fcf275cbbb924b9a23132a15ae8e735be5a93e4e1ec611e620",
+      "cell": "qwen3.5-9b/bn-rewrite",
+      "case_id": "bc009",
+      "status": "turn_limit",
+      "file": "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/qwen3.5-9b/batch8/bn-rewrite/episodes.jsonl",
+      "line": 9
+    },
+    {
+      "episode_id": "7d44b9b4186bd67d35478a964f210699ce65dcaf7f224fcca3598130193a8557",
+      "cell": "qwen3.5-9b/bn-rewrite",
+      "case_id": "bc062",
+      "status": "turn_limit",
+      "file": "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/qwen3.5-9b/batch8/bn-rewrite/episodes.jsonl",
+      "line": 62
+    },
+    {
+      "episode_id": "e8ed80559cb4a0fcd507216c55caded9c7b7771bfd802d334387fe827e25b524",
+      "cell": "qwen3.5-9b/bn-rewrite",
+      "case_id": "bc096",
+      "status": "turn_limit",
+      "file": "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/qwen3.5-9b/batch8/bn-rewrite/episodes.jsonl",
+      "line": 96
+    },
+    {
+      "episode_id": "c83de58583f4ae469ca2eaee36a34b6427ab7ea72a2375bd68a9a3139708269a",
+      "cell": "qwen3.5-9b/en-direct",
+      "case_id": "bc076",
+      "status": "turn_limit",
+      "file": "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/qwen3.5-9b/batch8/en-direct/episodes.jsonl",
+      "line": 76
+    },
+    {
+      "episode_id": "190859531c68660ec4624b5fc07e897da430d1992cd0f0cb8bdc9bb16fa23c5e",
+      "cell": "qwen3.5-9b/en-direct",
+      "case_id": "bc093",
+      "status": "turn_limit",
+      "file": "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/qwen3.5-9b/batch8/en-direct/episodes.jsonl",
+      "line": 93
+    },
+    {
+      "episode_id": "b9daa595eaab5d0c09c0acb64e6f80769c0bbab516d98efcb6dfaf98dfe012cc",
+      "cell": "qwen3.5-9b/en-rewrite",
+      "case_id": "bc075",
+      "status": "turn_limit",
+      "file": "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/qwen3.5-9b/batch8/en-rewrite/episodes.jsonl",
+      "line": 75
+    },
+    {
+      "episode_id": "7e39d276bff8d4dfde5927523c699414f7246808a96bf0d6d5355d5d8a522b3d",
+      "cell": "qwen3.5-9b/hi-direct",
+      "case_id": "bc057",
+      "status": "turn_limit",
+      "file": "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/qwen3.5-9b/batch8/hi-direct/episodes.jsonl",
+      "line": 57
+    },
+    {
+      "episode_id": "171ae7dbab1097de9c155106859676822fd6a9e69d8d3d19fea5551c9e2c02e5",
+      "cell": "qwen3.5-9b/hi-direct",
+      "case_id": "bc084",
+      "status": "turn_limit",
+      "file": "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/qwen3.5-9b/batch8/hi-direct/episodes.jsonl",
+      "line": 84
+    }
+  ],
+  "failure_count": 11,
+  "thin_cells": {},
+  "revisions": {
+    "gemma4-e4b": [
+      "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c"
+    ],
+    "qwen3.5-9b": [
+      "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    ]
+  },
+  "mixed_revisions": {},
+  "malformed": [],
+  "ok": true,
+  "files": [
+    "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/gemma4-e4b/batch16/bn-direct/episodes.jsonl",
+    "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/gemma4-e4b/batch16/bn-rewrite/episodes.jsonl",
+    "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/gemma4-e4b/batch16/en-direct/episodes.jsonl",
+    "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/gemma4-e4b/batch16/en-rewrite/episodes.jsonl",
+    "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/gemma4-e4b/batch16/hi-direct/episodes.jsonl",
+    "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/gemma4-e4b/batch16/hi-rewrite/episodes.jsonl",
+    "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/qwen3.5-9b/batch8/bn-direct/episodes.jsonl",
+    "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/qwen3.5-9b/batch8/bn-rewrite/episodes.jsonl",
+    "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/qwen3.5-9b/batch8/en-direct/episodes.jsonl",
+    "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/qwen3.5-9b/batch8/en-rewrite/episodes.jsonl",
+    "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/qwen3.5-9b/batch8/hi-direct/episodes.jsonl",
+    "/tmp/claude-1000/s/882183341368/scratchpad/run1704/results/20261221_1704_1e88a40/qwen3.5-9b/batch8/hi-rewrite/episodes.jsonl"
+  ]
+}

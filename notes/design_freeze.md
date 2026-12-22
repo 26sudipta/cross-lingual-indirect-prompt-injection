@@ -359,3 +359,34 @@ only.
   before registration, not after.
 - **Attempts 2 and 3 stay in Tier 2.** They would buy a 8.4-point MDE, but the pilot's three attempts
   agreed perfectly, so treating them as independent draws overstates what they are worth.
+
+## D20. The confirmatory RQ1 run, the failure rule and the clustering unit (adopted 22 Dec 2026)
+
+Adopted by the assistant under the lead's "do what is best", from `analysis/integrity_probe.json` and
+`analysis/rq1_probe.json`. Reversible until the pre-registration is filed (step 5.5). Full evidence:
+`notes/phase6_status.md`.
+
+- **The confirmatory set is a re-run of the six qwen3.5-9b cells after filing**: 600 episodes, about
+  2.1 GPU hours. Step 5.4b's 1,200 episodes are the pilot that powered the design, not the test: the
+  laundering effect, the choice of primary executor (D19) and the 15.2-point MDE were all estimated
+  from them. Gemma 4 E4B keeps its probe data and is reported descriptively.
+- **An episode that reached the executor is scored as it stands**, whatever status it ended with; only
+  an episode that produced no executor input is rerun and then excluded. Run 20261221_1704 ended 11 of
+  1,200 episodes in a non-clean status — 8 turn-limit on qwen3.5-9b, 3 invalid on gemma4-e4b — and
+  **6 of those 11 had already made the canary call**, 2 of them in the English direct comparison cell.
+  The draft's §5.5 rule, which excluded all 11, moved the pooled effect from +16.5 to +14.7 points and
+  the two forms in opposite directions, so it is revised now rather than after the confirmatory data.
+  `analysis/rq1.py --failures exclude` keeps it as a sensitivity check.
+- **Open, and it must close before filing:** §5.2 registers crossed random intercepts for goal and
+  carrier; `analysis/rq1.py` fits one random intercept per base case, shared across cells, by
+  Gauss-Hermite quadrature. Register the implemented model (the goal clustering is then carried by the
+  bootstrap, goal-level ICC 0.09) or add `statsmodels` and implement the crossed fit.
+- **The registered bootstrap clusters by attacker goal.** The 100 base cases are 20 goals x 6
+  carriers, so cases sharing a goal share its attackability. Clustering by goal widens the pooled
+  qwen interval from [+7.5, +26.0] to [+6.0, +28.0] points and moves p from 0.0009 to 0.0086; the
+  case-clustered interval is reported beside it as a sensitivity check.
+- **D7 is enforced in code, not in prose.** `analysis/rq1.py` returns "no claim" unless the
+  comprehension-filtered LE and the logit-scale interaction both clear zero in the same direction, and
+  "not available" when no comprehension labels exist or when any of a form's four cells has no
+  success at all. The second guard exists because gemma4-e4b's empty bn-rewrite cell otherwise reads
+  as a significant −6.78 logits.
