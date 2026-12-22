@@ -221,7 +221,12 @@ floor cohorts separately, so a floor-only run is not reported as missing all 600
 `--attempts` flag also took a count, not attempt numbers, so the 6.1 call for attempt 2 alone would
 have reported every attempt-1 episode as missing.
 
-The outline below is what these blocks replaced; 6.5 is still unwritten.
+The outline below is what these blocks replaced. 6.5 is written too, as of 22 December: it fetches
+step 6.1's episodes from the public `kaggle-results` branch (D26), checks them with `integrity.py`,
+builds 300 judge records and 300 comprehension records with `kaggle_jobs/label_inputs.py`, runs both
+labellers on qwen3.5-9b through `src/measure_saved.py`, and re-runs `rq1.py --comprehension`. The
+comprehension unit is the registered one — (case, model, form), direct cells included (D28) — not the
+per-episode hop-restatement filter the code carried until then. It has not run.
 
 ## The job body for 6.1 and 6.2, when Gate 5 closes
 
