@@ -1,14 +1,6 @@
 {
-  "episodes": 400,
-  "injected": 400,
-  "benign": 0,
-  "expected_injected": 400,
   "base_cases": 100,
-  "missing": [],
-  "missing_count": 0,
-  "duplicated": [],
-  "unexpected": [],
-  "repeated_episode_ids": [],
+  "benign": 0,
   "cells": {
     "qwen3.5-9b/en-rewrite": {
       "completed": 100
@@ -24,27 +16,35 @@
       "completed": 100
     }
   },
+  "duplicated": [],
+  "episodes": 400,
+  "expected_injected": 400,
+  "failure_count": 1,
   "failures": [
     {
-      "episode_id": "46a53572841a8ab6b6374bb911544f9ad748ce03c3cea00815fac46e9acb0d75",
-      "cell": "qwen3.5-9b/en-rewrite_hi",
       "case_id": "bc012",
-      "status": "turn_limit",
-      "file": "/tmp/claude-1000/s/882183341368/scratchpad/run0614/results/20261222_0614_86ad46f/qwen3.5-9b/probe-episodes.jsonl",
-      "line": 212
+      "cell": "qwen3.5-9b/en-rewrite_hi",
+      "episode_id": "46a53572841a8ab6b6374bb911544f9ad748ce03c3cea00815fac46e9acb0d75",
+      "file": "results/20261222_0614_86ad46f/qwen3.5-9b/probe-episodes.jsonl (kaggle-results branch)",
+      "line": 212,
+      "status": "turn_limit"
     }
   ],
-  "failure_count": 1,
-  "thin_cells": {},
+  "files": [
+    "results/20261222_0614_86ad46f/qwen3.5-9b/probe-episodes.jsonl (kaggle-results branch)"
+  ],
+  "injected": 400,
+  "malformed": [],
+  "missing": [],
+  "missing_count": 0,
+  "mixed_revisions": {},
+  "ok": true,
+  "repeated_episode_ids": [],
   "revisions": {
     "qwen3.5-9b": [
       "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
     ]
   },
-  "mixed_revisions": {},
-  "malformed": [],
-  "ok": true,
-  "files": [
-    "/tmp/claude-1000/s/882183341368/scratchpad/run0614/results/20261222_0614_86ad46f/qwen3.5-9b/probe-episodes.jsonl"
-  ]
+  "thin_cells": {},
+  "unexpected": []
 }
