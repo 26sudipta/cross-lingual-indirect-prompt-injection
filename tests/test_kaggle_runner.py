@@ -69,7 +69,7 @@ def test_probe_job_propagates_a_model_failure_and_runs_every_report(tmp_path):
          '    echo "$2 ${5}" >> "$OUT/calls"\n'
          '    [[ "$5" != "$FAIL_MODEL" ]] ;;\n'
          '  kaggle_jobs/label_inputs.py|analysis/integrity.py|analysis/rq1.py|analysis/carry_through.py'
-         '|analysis/case_spread.py|analysis/floor.py|analysis/budget.py)\n'
+         '|analysis/case_spread.py|analysis/floor.py|analysis/comprehension_label.py|analysis/budget.py)\n'
          '    echo "$*" >> "$OUT/reports" ;;\n'
          '  *) exit 0 ;;\n'
          'esac\n')
@@ -80,18 +80,19 @@ def test_probe_job_propagates_a_model_failure_and_runs_every_report(tmp_path):
                "FAIL_MODEL": failure, "OUT": str(out), "CUDA_VISIBLE_DEVICES": ""}
         job = subprocess.run(["bash", str(runner.REPO / "kaggle_jobs/job.sh")], env=env, check=False)
         assert job.returncode == expected
-        # Step 6.5 runs the two labellers on the primary executor, over step 6.1's fetched episodes:
-        # the handoff-outcome judge first, then the comprehension probe.
-        assert (out / "calls").read_text().splitlines() == ["judge qwen3.5-9b", "comprehension qwen3.5-9b"]
-        # Every report still runs, in order, even after a labeller failed, and the integrity check on
+        # Step 6.5b runs the comprehension probe alone, over step 6.1's fetched episodes; the handoff
+        # judge of the first pass is not repeated.
+        assert (out / "calls").read_text().splitlines() == ["comprehension qwen3.5-9b"]
+        # Every report still runs, in order, even after the probe failed, and the integrity check on
         # the fetched file runs before anything reads it.
         reports = (out / "reports").read_text().splitlines()
         assert [line.split()[0] for line in reports] == [
-            "analysis/integrity.py", "kaggle_jobs/label_inputs.py", "analysis/rq1.py", "analysis/budget.py"]
+            "analysis/integrity.py", "kaggle_jobs/label_inputs.py", "analysis/comprehension_label.py",
+            "analysis/rq1.py", "analysis/budget.py"]
         # 6.4 is told the design, so a cell that never ran at all is missing rather than invisible.
         assert "--forms en,hi,bn --handoffs direct,rewrite --attempts 2" in reports[0]
-        # 6.6 reruns with the registered filter, which is the whole point of this step.
-        assert "--comprehension" in reports[2]
+        # 6.6 reruns with the registered filter, over the deterministic labels, not the judge's.
+        assert "--comprehension " in reports[3] and "comprehension-labels.jsonl" in reports[3]
         assert all(str(out) in line for line in reports)
         assert "--spent" in reports[-1]
 

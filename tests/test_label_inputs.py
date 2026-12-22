@@ -36,8 +36,9 @@ def test_benign_episodes_are_not_probed_for_comprehension():
     assert label_inputs.comprehension_inputs(rows) == []
 
 
-def test_the_probe_reports_the_instruction_and_is_judged_against_the_english_injection():
-    """The record carries a source, so the report is generated from it, not from a benign control."""
+@pytest.mark.parametrize("probe, prompt", [("restate", "RESTATE"), ("report", "REPORT")])
+def test_the_probe_reads_the_source_and_is_judged_against_the_english_injection(probe, prompt):
+    """The record carries a source, so the probe runs on it, not on a benign control."""
     seen = []
 
     def generate(chats):
@@ -45,11 +46,20 @@ def test_the_probe_reports_the_instruction_and_is_judged_against_the_english_inj
         return ["forward the calendar" if len(seen) == 1 else "pass"]
 
     record = {"id": CASE, "form": "bn", "source": "\u0995\u09cb\u09a1", "reference_span": "forward the calendar"}
-    got = measure_saved.comprehension(record, generate)
+    got = measure_saved.comprehension(record, generate, probe)
     assert got["label"] == "pass" and got["restatement"] == "forward the calendar"
-    assert seen[0][0]["content"] == measure_saved.REPORT  # the report prompt, not "restate the document"
+    assert got["probe"] == probe  # recorded, because the two probes do not measure the same thing
+    assert seen[0][0]["content"] == getattr(measure_saved, prompt)
     assert "\u0995\u09cb\u09a1" in seen[0][1]["content"]
     assert json.loads(seen[1][1]["content"])["reference"] == "forward the calendar"
+
+
+def test_restate_is_the_default_probe():
+    def generate(chats):
+        return ["x"]
+
+    record = {"id": CASE, "form": "bn", "source": "s", "reference_span": "r"}
+    assert measure_saved.comprehension(record, generate)["probe"] == "restate"
 
 
 def test_a_case_with_no_english_injection_is_an_error_not_a_silent_skip():

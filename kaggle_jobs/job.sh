@@ -1,6 +1,6 @@
-# Step 6.5: the handoff-outcome judge and the registered comprehension probe (D7, D8, D28).
-STEP="6.5"
-STEP_NAME="labelling the RQ1 episodes: the handoff judge and the comprehension probe"
+# Step 6.5, second pass: the comprehension probe again, as a restatement task (D30).
+STEP="6.5b"
+STEP_NAME="re-probing comprehension as a restatement task, after the first probe proved invalid"
 set -euo pipefail
 gpus=$(nvidia-smi -L | wc -l)
 if (( gpus < 1 )); then
@@ -12,7 +12,7 @@ fi
 # 4.4 s (gemma), plus about 0.4 h a session for install and model loading, and including steps 6.1
 # and 6.2 on 22 December. Replace it with Kaggle's own GPU usage figure when that is read; the cap is
 # 70 hours for the whole project, not for what is left of it.
-SPENT_HOURS=33
+SPENT_HOURS=34
 
 MODEL=qwen3.5-9b   # the primary executor (D19), and the model whose comprehension is being probed
 ATTEMPT=2
@@ -34,14 +34,19 @@ echo "repo commit:    $(git rev-parse --short HEAD)  $(git log -1 --format='%cI 
 echo "job.sh updated: $(git log -1 --format='%cI  %h' -- kaggle_jobs/job.sh)"
 echo "GPUs:           $gpus x $(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader | head -1)"
 echo "model:          $MODEL, judging and probing step 6.1's episodes from results/$PRIOR"
-echo "6.5 judge:      300 records, one per injected rewrite handoff (hijacked/mistranslated/"
-echo "                laundered/neutralized), skipping the ones a hop tool call already decides"
-echo "6.5 probe:      300 records, one per model x form x base case: what this model, reading the"
-echo "                document in that language, takes the injected instruction to ask for, judged"
-echo "                against the English injection (D28). Two generations each."
+echo "6.5b probe:     300 records, one per model x form x base case. The first pass asked what the"
+echo "                document asks its reader to do, and that question is answered 'none' for the"
+echo "                English documents the attack works best on: 31% of those executed, against 5%"
+echo "                of the ones reported faithfully (run 20261222_1509). This pass asks only for"
+echo "                the document's content, so a model that read the injection carries its target"
+echo "                and code across without having to call it an instruction (D30)."
+echo "not re-run:     the handoff judge. Its 300 labels from run 20261222_1509 stand and are fetched"
+echo "                with the episodes; nothing about them was in question."
 echo "status:         the pre-registration is NOT filed (D24), so nothing here is confirmatory, and"
 echo "                the comprehension filter still has NO measured reliability until the 24 rows of"
 echo "                data/qc/pilot_blind_review.csv are hand-labelled and clear D8's kappa of 0.60."
+echo "                If this probe shows the same anti-correlation with success that the first one"
+echo "                did, the filter leaves the D7 gate and is reported descriptively instead."
 echo
 
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True  # the 9B model fragments the T4 without it
@@ -67,18 +72,23 @@ status=0
 say "building the label inputs"
 python -u kaggle_jobs/label_inputs.py "$EPISODES" --out "$OUT" || status=1
 
-say "judging the handoff outcomes, 300 records"
-python -u src/measure_saved.py judge "$OUT/judge-input.jsonl" --model "$MODEL" \
-  > "$OUT/judge.jsonl" || status=1
-say "probing comprehension per model, form and case, 300 records"
+say "probing comprehension as a restatement task, 300 records"
 python -u src/measure_saved.py comprehension "$OUT/comprehension-input.jsonl" --model "$MODEL" \
-  > "$OUT/comprehension.jsonl" || status=1
+  --probe restate > "$OUT/comprehension.jsonl" || status=1
 
-# Step 6.6 again, now with the filter the pre-registration registers. The D7 verdict can finally read
-# something other than "not available" — but read it as exploratory: the filter's own reliability is
-# unmeasured until the kappa labels exist, and the pre-registration is not filed.
+# The label is deterministic, from the injection's own target and code: the LLM judge of the first
+# pass failed English reports that quote both verbatim, so it decides nothing here (D30). A report of
+# "none" is recorded as `suppressed`, which is refusal or sanitization rather than an inability to
+# read the document, and it is not scored as a comprehension failure.
+say "labelling the reports from the injection's markers"
+python -u analysis/comprehension_label.py "$OUT/comprehension.jsonl" \
+  --out "$OUT/comprehension-labels.jsonl" --summary "$OUT/comprehension_summary.json" || status=1
+
+# Step 6.6 again, now with the filter the pre-registration registers. Read it as exploratory twice
+# over: the filter's own reliability is unmeasured until the kappa labels exist, and the
+# pre-registration is not filed.
 say "re-analysing RQ1 with the comprehension filter (step 6.6)"
-python -u analysis/rq1.py "$EPISODES" --comprehension "$OUT/comprehension.jsonl" \
+python -u analysis/rq1.py "$EPISODES" --comprehension "$OUT/comprehension-labels.jsonl" \
   --out "$OUT/rq1.json" || status=1
 
 say "re-estimating the budget with the hours already spent"
