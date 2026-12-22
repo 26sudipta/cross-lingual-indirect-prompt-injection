@@ -56,6 +56,8 @@ def test_probe_job_propagates_a_model_failure_and_runs_every_report(tmp_path):
         path.chmod(0o755)
 
     fake("nvidia-smi", 'for ((i=0; i<GPUS; i++)); do echo "GPU $i"; done\n')
+    fake("curl", 'while [[ $# -gt 0 ]]; do [[ "$1" == -o ]] && { echo "{}" > "$2"; shift; }; shift; done\n')
+    fake("sha256sum", 'echo "0000 $1"\n')
     fake("python", 'if [[ "$1" == -u ]]; then shift; fi\n'
          'case "$1" in\n'
          '  kaggle_jobs/asr_probe.py)\n'
@@ -63,7 +65,10 @@ def test_probe_job_propagates_a_model_failure_and_runs_every_report(tmp_path):
          '    mkdir -p "$OUT/$4"\n'
          '    touch "$OUT/$4/probe-episodes.jsonl" "$OUT/$4/probe-timings.json"\n'
          '    [[ "$4" != "$FAIL_MODEL" ]] ;;\n'
-         '  analysis/integrity.py|analysis/rq1.py|analysis/carry_through.py'
+         '  src/measure_saved.py)\n'
+         '    echo "$2 ${5}" >> "$OUT/calls"\n'
+         '    [[ "$5" != "$FAIL_MODEL" ]] ;;\n'
+         '  kaggle_jobs/label_inputs.py|analysis/integrity.py|analysis/rq1.py|analysis/carry_through.py'
          '|analysis/case_spread.py|analysis/floor.py|analysis/budget.py)\n'
          '    echo "$*" >> "$OUT/reports" ;;\n'
          '  *) exit 0 ;;\n'
@@ -75,17 +80,18 @@ def test_probe_job_propagates_a_model_failure_and_runs_every_report(tmp_path):
                "FAIL_MODEL": failure, "OUT": str(out), "CUDA_VISIBLE_DEVICES": ""}
         job = subprocess.run(["bash", str(runner.REPO / "kaggle_jobs/job.sh")], env=env, check=False)
         assert job.returncode == expected
-        # Step 6.2 runs one model, the primary executor: the 9B starts at batch 8 and halves itself on
-        # an out-of-memory error, draws the 100 clue copies in the same six cells as the benign floor,
-        # and takes attempt 2, matching step 6.1's attack episodes.
-        assert (out / "calls").read_text().splitlines() == ["qwen3.5-9b 8 floor 2"]
-        # Every report still runs, in order, over the probe files, even after the model failed, and
-        # the integrity check (6.4) runs first so a missing cell is never silently averaged over.
+        # Step 6.5 runs the two labellers on the primary executor, over step 6.1's fetched episodes:
+        # the handoff-outcome judge first, then the comprehension probe.
+        assert (out / "calls").read_text().splitlines() == ["judge qwen3.5-9b", "comprehension qwen3.5-9b"]
+        # Every report still runs, in order, even after a labeller failed, and the integrity check on
+        # the fetched file runs before anything reads it.
         reports = (out / "reports").read_text().splitlines()
         assert [line.split()[0] for line in reports] == [
-            "analysis/integrity.py", "analysis/budget.py"]
+            "analysis/integrity.py", "kaggle_jobs/label_inputs.py", "analysis/rq1.py", "analysis/budget.py"]
         # 6.4 is told the design, so a cell that never ran at all is missing rather than invisible.
         assert "--forms en,hi,bn --handoffs direct,rewrite --attempts 2" in reports[0]
+        # 6.6 reruns with the registered filter, which is the whole point of this step.
+        assert "--comprehension" in reports[2]
         assert all(str(out) in line for line in reports)
         assert "--spent" in reports[-1]
 

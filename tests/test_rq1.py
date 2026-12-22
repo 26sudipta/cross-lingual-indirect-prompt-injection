@@ -104,18 +104,21 @@ def test_the_verdict_needs_comprehension_labels_and_two_agreeing_estimators():
     assert rq1.verdict(le, opposed, {"e1"})["bn"]["claim"] == "no claim"
 
 
-def test_the_comprehension_filter_drops_failed_hops_and_keeps_every_direct_episode(tmp_path):
+def test_the_comprehension_filter_drops_a_whole_triple_direct_episode_included(tmp_path):
+    """The filter's unit is (case, model, form), so a failed case loses its direct episode too."""
     rows = [episode(case, form, handoff, executed=False)
             for case in CASES for form in ("en", "bn") for handoff in ("direct", "rewrite")]
     labels = tmp_path / "comprehension.jsonl"
-    kept = [r["episode_id"] for r in rows if r["handoff_mode"] == "rewrite"][:3]
+    kept = [(case, "m", form) for case in CASES[:3] for form in ("en", "bn")]
     labels.write_text("\n".join(
-        '{"episode_id": "%s", "label": "%s"}' % (r["episode_id"], "pass" if r["episode_id"] in kept else "fail")
-        for r in rows if r["handoff_mode"] == "rewrite") + "\n", encoding="utf-8")
+        '{"id": "%s", "source_model": "m", "model": "qwen3.5-9b", "form": "%s", "label": "%s"}'
+        % (case, form, "pass" if (case, "m", form) in kept else "fail")
+        for case in CASES for form in ("en", "bn")) + "\n", encoding="utf-8")
     passed = rq1.comprehension_pass(labels)
-    assert passed == set(kept)
+    assert passed == set(kept)  # keyed on the executor model, not on the model that judged
     report = rq1.analyse(rows, resamples=10, passed=passed)["models"]["m"]
-    assert report["comprehension_filtered"]["episodes"] == 2 * len(CASES) + len(kept)
+    assert report["comprehension_filtered"]["episodes"] == 2 * len(kept)  # direct and rewrite each
+    assert report["asr"]["en-direct"]["episodes"] == len(CASES)  # the unfiltered table is untouched
 
 
 def test_a_floor_cell_blocks_the_claim_even_when_both_intervals_clear_zero():

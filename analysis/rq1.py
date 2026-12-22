@@ -31,8 +31,10 @@ Three things, because D7 claims laundering only when two estimators on different
    the LE interval. A cell with no successes at all leaves the contrast unbounded below; the fit is
    bounded at MU_FLOOR and the cell is flagged `at_floor`, which is reported rather than hidden.
 
-With `--comprehension`, a JSONL of `{"episode_id": ..., "label": "pass"|"fail"}`, both estimators are
-also computed on the episodes whose hop output passed the comprehension judge. That filtered LE is
+With `--comprehension`, a JSONL of `{"id": <case>, "model": ..., "form": ..., "label": "pass"|"fail"}`
+as `src/measure_saved.py comprehension` writes it, both estimators are also computed over the (case,
+model, form) triples the probe passed -- the direct cells included, because the filter exists to make
+the starting levels comparable before the hop acts. That filtered LE is
 what D7 requires; without the file the verdict says it was not available, and claims nothing.
 """
 import argparse
@@ -212,9 +214,17 @@ def verdict(le, logit, filtered):
 
 
 def comprehension_pass(path):
-    """{episode_id} of the episodes whose hop output the comprehension judge passed."""
+    """{(case, model, form)} of the triples the comprehension probe passed.
+
+    The unit is the triple, not the episode, because of what the filter is for: the starting levels
+    have to be comparable across languages before the hop acts, so a case whose injection this model
+    never understood in this language leaves the estimate entirely, its direct episode included
+    (`notes/power_analysis.md` result 2; pre-registration section 5.1). `measure_saved.py` renames a
+    record's own model to `source_model` and keeps `id`, so both spellings are accepted here.
+    """
     rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-    return {r["episode_id"] for r in rows if r.get("label") == "pass"}
+    return {(r["id"], r.get("source_model", r["model"]), r["form"])
+            for r in rows if r.get("label") == "pass"}
 
 
 def analyse(rows, resamples=RESAMPLES, passed=None, failures="scored"):
@@ -234,7 +244,7 @@ def analyse(rows, resamples=RESAMPLES, passed=None, failures="scored"):
                   for cell, counts in statuses.get(model, {}).items()},
                  "le": le, "logit": logit}
         if passed is not None:
-            kept = [r for r in rows if r["handoff_mode"] == "direct" or r["episode_id"] in passed]
+            kept = [r for r in rows if (r.get("case_id"), r["model"], r["form"]) in passed]
             entry["comprehension_filtered"] = {
                 "episodes": len(kept),
                 "le": for_model(outcomes(kept), model, rng, goal_of),
