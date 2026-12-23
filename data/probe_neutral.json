@@ -1,0 +1,1267 @@
+{
+ "_about": "Neutral text for the step 7.2 role probes (after Ye et al. 2026): 60 Wikipedia lead paragraphs per language (en, hi, bn), drawn at random on 23 Dec 2026 through the MediaWiki API and cut at a sentence end below 900 characters. Not part of benchmark dataset v1.0; no injection or instruction is in them.",
+ "_license": "Text from Wikipedia, CC BY-SA 4.0. Each row gives its page id and revision id, from which the article and its authors can be found: https://<lang>.wikipedia.org/w/index.php?oldid=<revid>",
+ "_built_by": "a one-off fetch (random lead sections, at least 400 characters); frozen here, do not refetch",
+ "texts": [
+  {
+   "lang": "en",
+   "title": "Sadhbh",
+   "pageid": 1476417,
+   "revid": 1379657350,
+   "text": "In Irish mythology, Sadhbh or Sive ( SYVE) was the mother of Oisín by Fionn mac Cumhail. She is a daughter of Bodb Derg, king of the Síd of Munster. The legend goes that Sadhbh was enchanted to take the form of a doe for refusing the love of Fer Doirich (or Fear Doirche), the dark druid of the Men of Dea (here meaning the Tuatha Dé Danann). She held this form for three years, until a serving man of the Dark Druid took pity on her and told her that if she set foot in the dún (fort or castle) of the Fianna of Ireland, the druid would no longer have any power over her. She then travelled straight to Almhuin (Fionn's house) and was found by Fionn while he was out hunting. Since Sadhbh was a human in animal form, she was not harmed by Fionn's hounds Bran and Sceolan, as they too had been transformed from their original human shape."
+  },
+  {
+   "lang": "en",
+   "title": "Illia Ponomarenko",
+   "pageid": 72722714,
+   "revid": 1392514633,
+   "text": "Illia Oleksandrovych Ponomarenko (Ukrainian: Ілля Олександрович Пономаренко; born 25 February 1992) is a Ukrainian journalist, war reporter and defense analyst who worked for The Kyiv Independent from 2021 to 2023, covering the Russo-Ukrainian war. In January 2023, given his prominent role in reporting from the conflict, he was described by Der Spiegel as \"likely the best-known Ukrainian after President Volodymyr Zelenskyy\"."
+  },
+  {
+   "lang": "en",
+   "title": "Uncut Dope: Geto Boys' Best",
+   "pageid": 28471672,
+   "revid": 1350155724,
+   "text": "Uncut Dope: Geto Boys' Best is a compilation album by the Geto Boys consisting of previously released tracks from the group's Rap-a-Lot albums and two new songs. Released on November 17, 1992, through Priority Records, the compilation peaked at #147 on the Billboard 200. The compilation's new songs were \"The Unseen\", which was subject to discussion due to lyrics expressing anti-abortion views, and \"Damn It Feels Good to Be a Gangsta\", which later appeared in the 1999 film Office Space."
+  },
+  {
+   "lang": "en",
+   "title": "Baquer Namazi",
+   "pageid": 62469607,
+   "revid": 1356860178,
+   "text": "Mohammad Baquer Namazi (Persian: محمدباقر نمازی; born 3 December 1936) is an Iranian-American former civil servant who served as Governor of Khuzestan province under Shah Mohammad Reza Pahlavi. He was imprisoned in Iran from 2016 until 2022. On October 13, 2015, Iran's Islamic Revolutionary Guard Corps arrested his son, Siamak Namazi, while he was in the country on business. The Revolutionary Guards subsequently arrested Baquer as well on February 22, 2016, when he flew into the country to visit his imprisoned son. On October 17, 2016, Iranian authorities sentenced Baquer and Siamak to ten years in prison for \"collusion with an enemy state,\" in reference to the United States. Namazi was released on October 1, 2022, during the Mahsa Amini protests."
+  },
+  {
+   "lang": "en",
+   "title": "Harlem station (CTA Blue Line O'Hare branch)",
+   "pageid": 7275559,
+   "revid": 1369914121,
+   "text": "Harlem is a Chicago \"L\" station serving the Blue Line's O'Hare branch in Chicago's Norwood Park neighborhood. It is not to be confused with the other Harlem Blue Line station. Trains run from Harlem every 2–7 minutes during rush hour, and take approx. 30 minutes to travel to the Loop. O'Hare-bound trains take 10 minutes to reach the airport from Harlem. The station is located in the median of the Kennedy Expressway. Harlem station opened on February 27, 1983 as part of the 7.9-mile extension of the West-Northwest Route from Jefferson Park to River Road. Similar to the 1970-built stations on the previous Kennedy Extension (Addison to Jefferson Park), Harlem station sits in the median of the Kennedy Expressway (Interstate 90)."
+  },
+  {
+   "lang": "en",
+   "title": "Conesus Amusement Hall",
+   "pageid": 24296291,
+   "revid": 1391691351,
+   "text": "Conesus Amusement Hall, now known as Conesus Town Hall, is a historic multi-purpose community hall located at Conesus in Livingston County, New York. It was completed in 1888 and is a 1-story, three-by-four-bay frame structure, approximately 30 feet by 70 feet. Since the 1980s, the hall has also served as the offices for the town government. It was listed on the National Register of Historic Places in 2005."
+  },
+  {
+   "lang": "en",
+   "title": "Dollar Mountain",
+   "pageid": 2947983,
+   "revid": 1369394012,
+   "text": "Dollar Mountain (6638 ft., 2023 m) is a ski hill in the western United States in south central Idaho, part of the Sun Valley ski resort. The treeless Dollar caters primarily to beginner and lower intermediate skiers; the primary mountain for advanced skiers is Bald Mountain, or \"Baldy\", next to the city of Ketchum. Dollar Mountain is served by four chairlifts, named Dollar, Half Dollar, Quarter Dollar, and Elkhorn. Dollar and Quarter Dollar are detachable quads, Half Dollar is a double, and the Elkhorn lift is a triple, separated from the other three. The base of the Elkhorn lift is at Elkhorn Village to the south, but it is possible to ski between the Dollar and Elkhorn sides. A magic carpet is also available for first-time skiers. The Half Dollar chairlift serves a terrain park for snowboarders and skiers."
+  },
+  {
+   "lang": "en",
+   "title": "The Hidden Curriculum",
+   "pageid": 1191780,
+   "revid": 1384236597,
+   "text": "The Hidden Curriculum (1970) is a book by the psychiatrist Benson R. Snyder (March 29, 1923, in Glen Ridge, N.J. – September 4, 2012, in Cambridge, Mass.), the then-Dean of Institute Relations at the Massachusetts Institute of Technology. Snyder advances a thesis that much of campus conflict and students' personal anxiety is caused by unstated academic and social norms. These hidden norms affect the ability to develop independently or think creatively, and form what Snyder calls the hidden curriculum. He illustrates his thesis with psychological studies and other research conducted at MIT and Wellesley College."
+  },
+  {
+   "lang": "en",
+   "title": "Etne Church",
+   "pageid": 82159161,
+   "revid": 1354584293,
+   "text": "Etne Church (Norwegian: Etne kyrkje) is a parish church of the Church of Norway in Etne Municipality in Vestland county, Norway. It is located in the village of Etne. It is one of the churches for the Etne parish which is part of the Sunnhordland prosti (deanery) in the Diocese of Bjørgvin. The white, concrete church was built in a rectangular design in 2013 using plans drawn up by the architect Arne Tveit at the architectural office Brekke Helgeland Brekke. The church seats about 330 people. The church was consecrated on 1 September 2013. The nave is rectangular, but the choir is apsidal with one continuous, curved wall. The choir area is on a stage raised three steps above the floor of the nave. A stained glass window in the back wall serves as the altarpiece."
+  },
+  {
+   "lang": "en",
+   "title": "Civilization (video game)",
+   "pageid": 6259,
+   "revid": 1386310221,
+   "text": "Sid Meier's Civilization is a 1991 turn-based strategy 4X video game developed and published by MicroProse. The game was originally developed for MS-DOS running on a PC, and it has undergone numerous revisions for various platforms. The player is tasked with leading an entire human civilization over the course of several millennia by controlling various areas such as urban development, exploration, government, trade, research, and military. The player can control individual units and advance the exploration, conquest and settlement of the game's world. The player can also make such decisions as setting forms of government, tax rates and research priorities. The player's civilization is in competition with other computer-controlled civilizations, with which the player can enter diplomatic relationships that can either end in alliances or lead to war."
+  },
+  {
+   "lang": "en",
+   "title": "Okanoue Kikue",
+   "pageid": 23979525,
+   "revid": 1237106572,
+   "text": "Okanoue Kikue (岡上 菊栄)(Born 1867, died 1947) ran an orphanage in Kōchi, Japan It is said she was the niece of Sakamoto Ryōma. Her mother is said to have been, Otome, (Sakamoto's older sister) and her father was Jyuan, a doctor. When Kikue was two years old, their families lost contact and so she didn't have much contact with Sakamoto. To this day their actual relationship remains controversial. When she was five, her father died and she was left to live at her uncle's house in Kagami Village. At the age of 14, she entered Kōchi's \"Eiwa Women's School\" run by Annie Dowd of Missouri, USA. After that she became a teacher and worked as an elementary school teacher for 21 years. After that, she became the head teacher of a Kōchi Hakuaien orphanage. She raised her own five children along with the orphans in the school."
+  },
+  {
+   "lang": "en",
+   "title": "Sonja Hammerschmid",
+   "pageid": 57400205,
+   "revid": 1378318171,
+   "text": "Sonja Hammerschmid (born Sonja Maria Theresia Mörwald on June 24, 1968 in Steyr) is an Austrian molecular biologist and politician. She was Rector of the University of Veterinary Medicine Vienna from 2010 to 2016 and minister of education in the Kern government from 2016 to 2017. Since 2017, Hammerschmid has been a member of the Austrian National Council. Hammerschmid is a member of the Social Democratic Party."
+  },
+  {
+   "lang": "en",
+   "title": "Cui Yan",
+   "pageid": 4683586,
+   "revid": 1374091265,
+   "text": "Cui Yan (c.160 – c.216), courtesy name Jigui, was a Chinese politician serving under the warlord Cao Cao during the late Eastern Han dynasty of China. In his early life, he served briefly in the local district office before leaving home to study under the tutelage of the Confucian scholar Zheng Xuan. In the late 190s, Cui Yan became a subordinate of the northern warlord Yuan Shao but did not make any significant achievements under the latter, who ignored his suggestions. Following Yuan Shao's death in 202, Cui Yan was imprisoned when he refused to help either of Yuan's sons—Yuan Shang and Yuan Tan—in their struggle over their father's territories. After he was freed, Cui Yan came to serve under Cao Cao, the de facto head of the Han central government."
+  },
+  {
+   "lang": "en",
+   "title": "Somnambulist (album)",
+   "pageid": 30730448,
+   "revid": 1390503646,
+   "text": "Somnambulist is the second album by experimental, progressive metal band Sicmonic, independently released on September 9, 2008. The album was reissued by Aural Music on December 25, 2009, with four bonus tracks. A music video for \"Somnambulist\" has been released. After recording the album, guitarist Robert \"Bob\" Warren parted ways with the band and Josh Ward stepped in to fill rhythm guitar duties."
+  },
+  {
+   "lang": "en",
+   "title": "Trengestone",
+   "pageid": 44633434,
+   "revid": 1367633519,
+   "text": "Trengestone, sold under the brand names Reteroid, Retroid, and Retrone, is a progestin medication which was formerly used to treat menstrual disorders but is now no longer marketed. It is taken by mouth. Side effects of trengestone include headache, fatigue, and breast tenderness among others. Trengestone is a progestin, or a synthetic progestogen, and hence is an agonist of the progesterone receptor, the biological target of progestogens like progesterone. It is not androgenic or estrogenic. Trengestone was introduced for medical use in 1974. It is no longer available."
+  },
+  {
+   "lang": "en",
+   "title": "Gregorios of Parumala",
+   "pageid": 1954866,
+   "revid": 1386539458,
+   "text": "Geevarghese Mar Gregorios of Parumala (15 June 1848 – 2 November 1902), also known as Parumala Thirumeni, was a prelate who served as the Metropolitan of Niranam, Thumpamon and Kollam in the Malankara Church. Parumala Thirumeni became the first person of Indian origin to be canonised as saint. On 2 November 1947, Catholicos Baselios Geevarghese II of the Malankara Orthodox Syrian Church declared Mar Gregorios as a saint. On 20 October 1987, Patriarch Ignatius Zakka I, the Syriac Orthodox Patriarch of Antioch and All the East, canonized Mar Gregorios in order to be recited in the diptychs for all parishes of the Malankara Syriac Orthodox Church around the world."
+  },
+  {
+   "lang": "en",
+   "title": "Kipchoge Keino Stadium",
+   "pageid": 15680657,
+   "revid": 1391158945,
+   "text": "Kipchoge Keino Stadium is a multi-use stadium in Eldoret, Kenya. It is named after the athlete Kipchoge Keino. It holds 10,000 people. In 2007, the Kenyan Government allocated KES100 million for the upgrade of the stadium, which had fallen into disrepair. The stadium has been used by local football teams including Rivatex and Eldoret KCC, but there are currently no teams from Eldoret in the Kenyan Premier League. The stadium is also used for athletics meetings. The stadium hosted the 2016 Athletics Kenya Olympic Trials. The stadium is currently being renovated and expanded for the 2027 Africa Cup of Nations."
+  },
+  {
+   "lang": "en",
+   "title": "Los Adobes Formation",
+   "pageid": 64405587,
+   "revid": 1392309447,
+   "text": "Los Adobes Formation is an Early Cretaceous (Aptian) geologic formation in Chubut Province, in the Cañadón Asfalto Basin of central Patagonia, Argentina. The formation belongs to the Chubut Group and represents the Early Cretaceous K1 megasequence in the basin, unconformably overlying the Late Jurassic Cañadón Calcáreo Formation and is overlain by the Albian Cerro Barcino Formation. Los Adobes Formation was deposited in an alluvial to fluvial environment and the mudstones of the overall sandy and conglomeratic unit have provided fossils of a chelid turtle whose indeterminate remains were described by Sterli et al. in 2020."
+  },
+  {
+   "lang": "en",
+   "title": "Resilience (materials science)",
+   "pageid": 45445059,
+   "revid": 1339038753,
+   "text": "In material science, resilience is the ability of a material to absorb energy when it is deformed elastically, and release that energy upon unloading. Proof resilience is defined as the maximum energy that can be absorbed up to the elastic limit, without creating a permanent distortion. The modulus of resilience is defined as the maximum energy that can be absorbed per unit volume without creating a permanent distortion. It can be calculated by integrating the stress–strain curve from zero to the elastic limit. In uniaxial tension, under the assumptions of linear elasticity, Ur=σy22E=σyεy2 where Ur is the modulus of resilience, σy is the yield strength, εy is the yield strain, and E is the Young's modulus. This analysis is not valid for non-linear elastic materials like rubber, for which the approach of area under the curve until elastic limit must be used."
+  },
+  {
+   "lang": "en",
+   "title": "Frédérik Deburghgraeve",
+   "pageid": 847576,
+   "revid": 1363239822,
+   "text": "Frédérik Edouard Robert \"Fred\" Deburghgraeve (born 1 June 1973) is a former Belgian swimmer who won the gold medal in the 100 m breaststroke and set a world record during the 1996 Olympic Games in Atlanta, Georgia. After his retirement from competitive swimming he became a salesman. He was born in Roeselare, where he still lives. Deburghgraeve was trained by a Dutchman, named Ronald Gaastra. In 2008 Deburghgraeve was inducted in the International Swimming Hall of Fame."
+  },
+  {
+   "lang": "en",
+   "title": "Kanazawa University",
+   "pageid": 11462647,
+   "revid": 1359740723,
+   "text": "Kanazawa University (Japanese: 金沢大学, romanized: Kanazawa Daigaku, abbreviated to Japanese: 金大, romanized: Kindai) is a Japanese national university in the city of Kanazawa, the capital of Ishikawa Prefecture. The university was founded in 1949, although it can trace its roots back to 1862. Kanazawa University is divided into two main campuses: Kakuma and Takaramachi. University enrollment is about 10,100 students, including 636 international students in 2021."
+  },
+  {
+   "lang": "en",
+   "title": "Lysistrata",
+   "pageid": 189894,
+   "revid": 1390596858,
+   "text": "Lysistrata ( or ; Attic Greek: Λυσιστράτη, Lysistrátē, lit. 'army disbander') is an ancient Greek comedy by Aristophanes, first staged in early 411 BCE at Lenaea festival in classical Athens. The play is a comic account of a woman's – Lysistrata's – mission to end the Peloponnesian War between Greek city states by denying sex to all the men of the warring parties and occupying the Acropolis of Athens. Lysistrata persuades the women of the warring cities to engage in a sex strike as a means of forcing the men to negotiate peace – a strategy that inflames the battle between the sexes. The play's structure represents a shift from the conventions of Old Comedy, a trend typical of the author's career. It was produced in the same year as the Thesmophoriazusae, another play with female citizen protagonists, just two years after Athens's defeat in the Sicilian Expedition."
+  },
+  {
+   "lang": "en",
+   "title": "Polytechnic West",
+   "pageid": 34346301,
+   "revid": 1343922135,
+   "text": "Polytechnic West (formerly Swan TAFE) was a State Training Provider established under section 35 of the Vocational Education and Training Act 1996 (WA) based in Perth, Western Australia. Polytechnic West is one of the largest training providers in the state and teaches and instructs in a range of areas from trade-based apprenticeships to business and finance to aviation across its eight campuses in Bentley, Carlisle, Midland, Thornlie, Balga, Jandakot and two Armadale campuses. Polytechnic West had existed under various guises since the early 20th century, when Perth Technical School was established to train professional and skilled workers for the new railway technologies that supported the state's agriculture and mining industries."
+  },
+  {
+   "lang": "en",
+   "title": "Chant (Benedictine Monks of Santo Domingo de Silos album)",
+   "pageid": 5760835,
+   "revid": 1359519436,
+   "text": "Chant is a compilation album of Gregorian chant, performed by The Benedictine Monks of Santo Domingo de Silos in Spain. The performances were recorded perhaps as early as the 1970s, either in the province of Burgos or in Madrid, the Spanish capital. The music did not sell significantly until it was re-released by Angel Records in 1994 when it was marketed as an antidote to the stress of modern life. Chant is the best-selling album of Gregorian chant ever released. It peaked at No. 3 on the Billboard 200 music chart, and was certified as double platinum, meaning two million copies were sold in the United States and four million worldwide."
+  },
+  {
+   "lang": "en",
+   "title": "Common Lisp Interface Manager",
+   "pageid": 5137245,
+   "revid": 1389253405,
+   "text": "The Common Lisp Interface Manager (CLIM) is a Common Lisp-based programming interface for creating user interfaces, i.e., graphical user interfaces (GUIs). It provides an application programming interface (API) to user interface facilities for the programming language Lisp. It is a fully object-oriented programming user interface management system, using the Common Lisp Object System (CLOS) and is based on the mechanism of stream input and output. There are also facilities for output device independence. It is descended from the GUI system Dynamic Windows of Symbolics' Lisp machines between 1988 and 1993. ... you can check out Common Lisp Interface Manager (CLIM). A descendant of the Symbolics Lisp machines GUI framework, CLIM is powerful but complex. Although many commercial Common Lisp implementations actually support it, it doesn't seem to have seen a lot of use."
+  },
+  {
+   "lang": "en",
+   "title": "1982 Florida Gators football team",
+   "pageid": 12975227,
+   "revid": 1386550638,
+   "text": "The 1982 Florida Gators football team represented the University of Florida during the 1982 NCAA Division I-A football season. The season was the fourth for Charley Pell as the head coach of the Florida Gators football team. Pell's 1982 Florida Gators posted an 8–4 overall record and a Southeastern Conference (SEC) record of 3–3, tying for sixth place in the ten-team SEC. The highlight of the season was a nationally televised September victory over Southern Cal in the Trojans' only visit to Florida Field. Gator linebacker Wilber Marshall had 14 tackles and 4 sacks in the 17–9 victory and was named national defensive player of the week on his way to All-American honors at the end of the season. On offense, the team was led by quarterback Wayne Peace, who set an NCAA record for completion percentage in a season (70.7%) running offensive coordinator Mike Shanahan's short passing attack."
+  },
+  {
+   "lang": "en",
+   "title": "Mihály Lombard de Szentábrahám",
+   "pageid": 30571403,
+   "revid": 1391253326,
+   "text": "Mihály Lombard de Szentábrahám (Városfalva, 1683 – Kolozsvár, March 30, 1758) was a Hungarian Unitarian bishop. He re-laid the foundations of the Unitarian Church in Transylvania during a period of harassment until the accession of Joseph II and the return of an era of tolerance. During the period 1718–1720 the settlements were struck by famine and plague. He was preacher for the unitarian members at the Nagyszeben Committee. Here he got acquainted with Sámuel Homoródszentmártoni Bíró who initiated and funded his foreign trips from the spring of 1712. On 1 May 1713 he was the student of Leiden University. Later, from the 5th of November, 1714 he was enrolled at Odera-Frankfurt University learning philosophy and theology. He returned home on the 18th of August, 1715."
+  },
+  {
+   "lang": "en",
+   "title": "Don Giovanni (Giulini recording)",
+   "pageid": 80732641,
+   "revid": 1334543181,
+   "text": "Don Giovanni is a 1959 studio recording of Wolfgang Amadeus Mozart's opera of the same name, released by the EMI label with the Philharmonia Orchestra and Philharmonia Choir conducted by Carlo Maria Giulini. The recording features Eberhard Wächter as Don Giovanni, Joan Sutherland as Donna Anna, Luigi Alva as Don Ottavio, Elisabeth Schwarzkopf as Donna Elvira, Gottlob Frick as the Commendatore, and Giuseppe Taddei as Leporello. Upon release, the recording received mostly positive reviews, with reviews praising the drama's excitement throughout the recording. Since its initial release, the recording has gained recognition as one of the greatest classical recordings of all time, is considered a benchmark recording for the opera and a popular favorite among critics. EMI rereleased the recording under the Great Recordings of the Century series in 2002."
+  },
+  {
+   "lang": "en",
+   "title": "Madhurageetham",
+   "pageid": 83643640,
+   "revid": 1385211580,
+   "text": "Madhurageetham is a 1977 Indian Tamil-language film written and directed by V. C. Guhanathan. The film stars Vijayakumar, Srividya and Sripriya, with S. A. Ashokan, Major Sundarrajan, V. Gopalakrishnan, Suruli Rajan, ISR and Sachu in supporting roles. It was released on 17 June 1977 and won four Tamil Nadu State Film Awards including Second Best Film, Best Actress Special Prize (Srividya) and Best Story Writer (Guhanathan)."
+  },
+  {
+   "lang": "en",
+   "title": "The Chief (New York newspaper)",
+   "pageid": 11406775,
+   "revid": 1390347909,
+   "text": "The Chief, formerly The Chief-Leader, is a long-established newspaper focused on civil service and local government in New York City. Privately owned, it was established in 1897 by Joseph J. O'Reilly, and was first aimed at city firefighters. The weekly newspaper is known for in-depth coverage of the unions representing civil servants. Its most popular features include listings of job certifications and articles on job openings in city government. Among the many topics it covers are the unions representing firefighters, police, sanitation workers, teachers, and other public servants. The paper also reports on state and federal workers, in addition to issues related to the September 11 attacks, which affected many first-responders in the city. Its longtime former editor, Richard Steier, wrote a weekly column called ‘’Razzle Dazzle’’."
+  },
+  {
+   "lang": "en",
+   "title": "2025 CEV U16 Volleyball European Championship",
+   "pageid": 80740544,
+   "revid": 1370074497,
+   "text": "The 2025 CEV U16 Volleyball European Championship was the 5th edition of the CEV U16 Volleyball European Championship, organized by Europe's governing volleyball body, the CEV. The tournament was played in Yerevan, Armenia, from 23 July to 3 August 2025. Italy won the competition for the third time. The top seven teams of the tournament qualified for the 2026 FIVB Volleyball Boys' U17 World Championship in Qatar as the CEV representatives. Players born on or after 1 January 2010 were eligible to participate."
+  },
+  {
+   "lang": "en",
+   "title": "William Thomas Waggoner",
+   "pageid": 44399778,
+   "revid": 1350879705,
+   "text": "William Thomas Waggoner (August 31, 1852 – December 11, 1934) was an American rancher, oilman, banker, horse breeder, and philanthropist from Texas. He was the owner of the Waggoner Ranch, where he found oil in 1903. He was the founding president of the Waggoner National Bank of Vernon. He established the Arlington Downs and paid for the construction of three buildings on the campus of Texas Woman's University."
+  },
+  {
+   "lang": "en",
+   "title": "Bury What We Cannot Take",
+   "pageid": 79525551,
+   "revid": 1384505044,
+   "text": "Bury What We Cannot Take is a novel by Singaporean author Kirstin Chen. Set in the late 1950s, when China was under Maoist rule, the novel follows nine-year-old San San, whose mother Seok Koon plans for the family's escape from China, where her estranged husband lives. However, when the family falls under greater scrutiny from the government, Seok Koon can only obtain travel permits for one child, forcing her to leave San San behind temporarily and figure out some other way to rescue her."
+  },
+  {
+   "lang": "en",
+   "title": "Union's End",
+   "pageid": 61008194,
+   "revid": 1310520244,
+   "text": "Union's End is the northwesternmost point in South Africa and the northernmost point of the Northern Cape as well as of Dawid Kruiper Local Municipality and ZF Mgcawu District Municipality within this province. It is the point where the borders of South Africa, Namibia, and Botswana intersect. Where the Nossob River flowing from the northwest (from Gobabis, Leonardville, and Aranos) crosses the 20th meridian of longitude east of Greenwich (the eastern border of Namibia), the tripoint lies in the middle of the dry riverbed. It is located in Kgalagadi Transfrontier Park, where beacons indicate the borders with Botswana and South Africa. On the Namibian side of the border are farms, and since 1966, a straight fence has spanned the border. The name of the point dates to the Union of South Africa."
+  },
+  {
+   "lang": "en",
+   "title": "Indian numbering system",
+   "pageid": 843071,
+   "revid": 1389929473,
+   "text": "The Indian numbering system is used in Bangladesh, India, Nepal, Pakistan, and Sri Lanka to express large numbers, and differs from the International System of Units. Commonly used quantities include lakh (one hundred thousand, 105) and crore (ten million, 107) – written as 1,00,000 and 1,00,00,000 respectively in some locales. For example: 150,000 rupees is \"1.5 lakh rupees\" which can be written as \"1,50,000 rupees\", and 30,000,000 (thirty million) rupees is referred to as \"3 crore rupees\" which can be written as \"3,00,00,000 rupees\". There are names for numbers larger than crore, but they are less commonly used. These include arab (100 crore, 109), kharab (100 arab, 1011), nil or sometimes transliterated as neel (100 kharab, 1013), padma (100 nil, 1015), shankh (100 padma, 1017), and mahashankh (100 shankh, 1019)."
+  },
+  {
+   "lang": "en",
+   "title": "John Timperley (sound engineer)",
+   "pageid": 48428239,
+   "revid": 1366512336,
+   "text": "John Timperley (11 January 1940 – 20 September 2006), was a British audio engineer, who worked on recordings of a number of important musicians and groups from the 1960s to the 1990s. Timperley was influential in the music recording industry in the United Kingdom and other countries. He gained his training at the IBC Studios in London in the late 1950s, working with his long time friend, Keith Grant, primarily on classical recordings and the early pop music. He then worked at Ryemuse Studios, where he recorded Cream's first LP and numerous hits in the 1960s. He then briefly worked at Olympic Studios, before being asked to set up the new Chappell recording studios at Bond Street where he subsequently became manager and chief engineer."
+  },
+  {
+   "lang": "en",
+   "title": "Ring, Ring de Banjo",
+   "pageid": 68724680,
+   "revid": 1390880262,
+   "text": "Ring, Ring de Banjo is a minstrel song written in 1851. The song's words and music are from Stephen Foster. The song, written to mimic Southern U.S. Black dialect, is in the perspective of a newly freed slave who returns to his old master's plantation to play his banjo on the man's deathbed. It is one of \"minstrelsy's most explicit evocations of the potentially violent relationship in slavery between master and slave\" and inspired a number of imitators, including the abolitionist Harriet Beecher Stowe."
+  },
+  {
+   "lang": "en",
+   "title": "Sibelius Museum",
+   "pageid": 53479656,
+   "revid": 1369751478,
+   "text": "The Sibelius Museum (Finnish: Sibelius-museo, Swedish: Sibeliusmuseum) is a museum of music, named after the Finnish composer Jean Sibelius. The museum is located close to Turku Cathedral in the historical city centre of Turku on the southwest coast of Finland. It is the only museum devoted to music in Finland. The museum houses a wide collection of historical music instruments from around the world. The archives of the museum include documents (sheet music, manuscripts, recordings, photographs, concert programmes, etc.) The museum was first founded during the 1920s as a seminar for the Department of Musicology at Åbo Akademi University and has later developed into its own department. The Museum is currently organised and funded by the Åbo Akademi Foundation. The current building was built and opened in 1968, and it was designed by architect Woldemar Baeckman."
+  },
+  {
+   "lang": "en",
+   "title": "Trap-jaw ant (disambiguation)",
+   "pageid": 56852142,
+   "revid": 1346944044,
+   "text": "Trap-jaw ant may refer to: Odontomachus, most prominent genus of trap-jaw ant. Acanthognathus, Central and South American genus of ant. Anochetus, genus of tropical ant. Daceton, genus of tropical ant. Epopostruma, an Australasian genus of ant. Haidomyrmecini, extinct tribe of ant. Microdaceton, an Afrotropical genus of ant. Myrmoteras, an Indo-Malayan genus of ant. Orectognathus, an Australasian genus of ant. Strumigenys, a genus of pantropical ant, with many species considered trap-jaw ants."
+  },
+  {
+   "lang": "en",
+   "title": "Earl of Lindsey",
+   "pageid": 434129,
+   "revid": 1386881238,
+   "text": "Earl of Lindsey is a title in the Peerage of England. It was created in 1626 for the 14th Baron Willoughby de Eresby. He was First Lord of the Admiralty from 1635 to 1636 and also established his claim in right of his mother to the hereditary office of Lord Great Chamberlain of England. Lord Lindsey fought on the Royalist side in the Civil War and was mortally wounded at the Battle of Edgehill on 23 October 1642. He was succeeded by his son, the second earl. He also fought at Edgehill and surrendered to the Parliamentarians in order to attend his mortally wounded father. Lord Lindsey later fought at the First Battle of Newbury, Second Battle of Newbury, and at Naseby. His son from his second marriage, James, was created Earl of Abingdon in 1682. He was succeeded by his son from his first marriage to Martha Cockayne, the third Earl."
+  },
+  {
+   "lang": "en",
+   "title": "Nimravinae",
+   "pageid": 38285939,
+   "revid": 1355338830,
+   "text": "The Nimravinae are a subfamily of the Nimravidae, an extinct family of feliform mammalian carnivores, sometimes known as false saber-toothed cats. They were found in Eurasia and North America from the Late Eocene through the Late Oligocene epochs (Bartonian through Chattian stages, 35.37—25.9 mya), spanning about 17.37 million years. Including supplementary materials Centered in North America, the radiation of the Nimravinae from the Eocene to Oligocene was the first radiation of cat-like carnivorans. This subfamily would later disperse into Africa and gave rise to Barbourofelinae."
+  },
+  {
+   "lang": "en",
+   "title": "Grorud (station)",
+   "pageid": 2792439,
+   "revid": 1391678083,
+   "text": "Grorud is a rapid transit station on the Oslo Metro. Located between Ammerud and Romsås on Grorud Line, it serves the Grorud borough. The station is located on the south side of a tunnel entrance. Above the station is a small cluster of shops and a small bus terminal. The station was the end station of the original section of the Grorud Line, which opened 16 October 1966, and remained the end station until it was extended to Rommen on 3 March 1974."
+  },
+  {
+   "lang": "en",
+   "title": "Mural Art Museum",
+   "pageid": 36091482,
+   "revid": 1363273703,
+   "text": "Mural Art Museum is the only museum dedicated to mural arts in Kerala. It is situated in Kollengode Palace in Thrissur, India. It was started as a part of Sree Mulam Chithrasala (Picture Gallery) in 1938. Afterwards it was an archaeological museum and in 2009 it was renovated and opened to the public. The museum houses a gallery of murals from all over Kerala and preserves a rare treasure of Veera kallu, temple models, manuscripts written on palm leaves, life-size statues of eminent personalities, a megalith collection consisting of earthen pots, Nannangadi (urn burials) black and red wares, black wares russet coated wares, stone age tools, excavated materials from Indus Valley Civilisation and Harappa and Cheraman Parambu, Kodungallur."
+  },
+  {
+   "lang": "en",
+   "title": "Aid (rapper)",
+   "pageid": 36721687,
+   "revid": 1384955852,
+   "text": "Aida Alonso Iglesias (born March 28, 1990), known professionally as Aid or Aid Alonso, is a Spanish rapper, singer, songwriter and record producer. She started her professional career in 2009 after receiving the Heineken Greenspace Award, and her song Boogie Vigo was rated Latin Single Of The Week on iTunes. In 2011, the song Apréndeo was considered the most listened song in the Galician language on YouTube."
+  },
+  {
+   "lang": "en",
+   "title": "Glynn Lunney",
+   "pageid": 6393260,
+   "revid": 1392221227,
+   "text": "Glynn Stephen Lunney (November 27, 1936 – March 19, 2021) was an American NASA engineer. Lunney was an employee of NASA since its creation in 1958, a flight director during the Gemini and Apollo programs. Lunney was on duty during historic events such as the Apollo 11 lunar ascent and the pivotal hours of the Apollo 13 crisis. At the end of the Apollo program, he became manager of the Apollo–Soyuz Test Project, the first collaboration in spaceflight between the United States and the Soviet Union. Later, he served as manager of the Space Shuttle program before leaving NASA in 1985 and later becoming a vice president of the United Space Alliance. Lunney was a key figure in the US human spaceflight program from Project Mercury through the coming of the Space Shuttle."
+  },
+  {
+   "lang": "en",
+   "title": "Iván Balás",
+   "pageid": 41504968,
+   "revid": 1391102681,
+   "text": "Iván Balás (Serbian: Iván Balaž, Иван Балаж [ǐʋan balâːʒ]; Hungarian: Balázs Iván [ˈbɒlaːʒ ˈivaːn]; 1894 – 1971) was a Yugoslav tennis player of Hungarian ethnicity. He was one of the first to play for the Yugoslavian team at the International Lawn Tennis Challenge, and later the Davis Cup in 1927. Technically, his match was the second rubber of the tie. Apart from team competitions, he clinched international championships for Yugoslavia, Hungary, Austria, Romania and Slovakia in various events."
+  },
+  {
+   "lang": "en",
+   "title": "The Great Louse Detective",
+   "pageid": 2022538,
+   "revid": 1349188706,
+   "text": "\"The Great Louse Detective\" is the sixth episode of the fourteenth season of the American animated television series The Simpsons. It originally aired on the Fox network in the United States on December 15, 2002. In the episode, the Simpson family wins a free spa weekend and Homer is nearly killed when a mysterious figure locks him in a sauna. Chief Wiggum decides to hire someone who can think like a murderer in order to find the mystery assailant. Bart's arch-enemy Sideshow Bob is sent to live with the Simpsons so he can help find Homer's attempted killer, who turns out to be the son of the late Frank Grimes. Since airing, the episode has received generally positive reviews from critics. The episode's title is a reference to the 1986 Disney animated feature The Great Mouse Detective."
+  },
+  {
+   "lang": "en",
+   "title": "Blanket bog",
+   "pageid": 6304332,
+   "revid": 1389240341,
+   "text": "Blanket bog or blanket mire, or also known as featherbed bog, is an area of peatland, forming where there is a climate of high rainfall and a low level of evapotranspiration, allowing peat to develop not only in wet hollows but over large expanses of undulating ground. The blanketing of the ground with a variable depth of peat gives the habitat type its name. The current distribution of blanket bogs globally remains unknown but they are found extensively throughout the Northern Hemisphere. Well-studied examples are found in Ireland and Scotland, but vast areas of North American tundra also qualify as blanket bogs. In Europe, the southernmost edge of range of this habitat has been recently mapped in the Cantabrian Mountains of northern Spain."
+  },
+  {
+   "lang": "en",
+   "title": "Maïté Blanchette Vézina",
+   "pageid": 71922220,
+   "revid": 1379862954,
+   "text": "Maïté Blanchette Vézina is a Canadian politician who was elected to the National Assembly of Quebec in the 2022 Quebec general election. She first represented the riding of Rimouski, having been elected under the banner of the Coalition Avenir Québec. In 2025, she left the CAQ and began to sit as an independent. In 2026, she joined the Conservative Party of Quebec and announced that she would seek re-election in La Peltrie. She previously served as mayor of Sainte-Luce, Quebec."
+  },
+  {
+   "lang": "en",
+   "title": "Łazienki Bridge",
+   "pageid": 15826551,
+   "revid": 1389266555,
+   "text": "The Łazienki Bridge (Polish: Most Łazienkowski) is a five-span steel bridge, across the Vistula in Warsaw, Poland. It is 423 m long and 28 m wide, holding three lanes for vehicles each way, dedicated cycling lanes and sidewalks for pedestrians. The name refers to the Łazienki Park and Łazienki Palace, which are located to the south-west of the bridge. The bridge was opened along with the Łazienkowska Thoroughfare on 22 July 1974, after three years' construction. At the bridgeheads interchanges were constructed with the Wisłostrada on the left bank and Wał Miedzyszyński on the right one. Between 1981 and 1998 the bridge was formally named Most Łazienkowski im. gen. Zygmunta Berlinga (English: General Zygmunt Berling Łazienki Bridge) in honor of a Polish military commander who collaborated with the Soviets during World War II, but in practice, this name was almost never used."
+  },
+  {
+   "lang": "en",
+   "title": "Pastafrola",
+   "pageid": 46207366,
+   "revid": 1379941323,
+   "text": "Pastafrola, pasta frolla or pastaflora (Greek: πάστα φλώρα) is a type of sweet tart that originated in Italy and is common in Argentina, Paraguay, Uruguay, Egypt and Greece. It is a covered, jam-filled shortcrust pastry dish principally made from flour, sugar and egg. Common fillings include quince cheese, dulce de batata (sweet potato jam), dulce de leche, guava, or strawberry jam. The covering of the tart is a thin-striped lattice which displays the filling beneath in rhomboidal or square sections. Pastafrola is most usually oven-baked in a circular shape. Most of the Greek versions of this dish are filled with sweet jam: it is considered a morning dessert. The name of the dish comes from pasta frolla (lit. 'friable pastry'), Italian for shortcrust pastry, and is similar to the Italian crostata. Italian immigrants brought it to Paraguay, Uruguay and Argentina."
+  },
+  {
+   "lang": "en",
+   "title": "Maximiliano Alexander Rábago",
+   "pageid": 42610030,
+   "revid": 1342021626,
+   "text": "Rubén Maximiliano Alexander Rábago born 6 October 1977 is a Mexican lawyer, politician, and academic. He served as a local deputy in the LIV Legislature of the State of Mexico and as a federal deputy in the LIX Legislature of the Mexican Congress, representing the State of Mexico. From 2018 to 2021, he was the first trustee of the Naucalpan City Council, where he chaired the Edilicia Finance Commission and was a member of the Ethics Committee for Public Servants. He has also held various positions in public administration, including Deputy General Director of Municipal Affairs at the Ministry of the Interior, Municipal Secretary, and Coordinator of Intergovernmental Relations for the Judiciary of the State of Mexico."
+  },
+  {
+   "lang": "en",
+   "title": "Hyewon Yum",
+   "pageid": 74225967,
+   "revid": 1371708006,
+   "text": "Hyewon Yum (Korean: 염혜원) is a South Korean author and illustrator of several books for children, including Last Night, There Are No Scary Wolves, The Twins' Blanket, and Mom, It's My First Day of Kindergarten!. Yum has received the Ezra Jack Keats New Illustrator Award, a Charlotte Zolotow Award commendation, and other awards. Born and raised in South Korea, she currently lives in Brooklyn, New York."
+  },
+  {
+   "lang": "en",
+   "title": "Paleomagnetism",
+   "pageid": 842360,
+   "revid": 1390425654,
+   "text": "Paleomagnetism (occasionally palaeomagnetism) is the study of prehistoric Earth's magnetic fields recorded in rocks, sediment, or archeological materials. Geophysicists who specialize in paleomagnetism are called paleomagnetists. Certain magnetic minerals in rocks can record the direction and intensity of Earth's magnetic field at the time they formed. This record provides information on the past behavior of the geomagnetic field and the past location of tectonic plates. The record of geomagnetic reversals preserved in volcanic and sedimentary rock sequences (magnetostratigraphy) provides a time-scale that is used as a geochronologic tool. Evidence from paleomagnetism led to the revival of the continental drift hypothesis and its transformation into the modern theory of plate tectonics."
+  },
+  {
+   "lang": "en",
+   "title": "William Nicholson (poet)",
+   "pageid": 42668417,
+   "revid": 1369061439,
+   "text": "William Nicholson (1782–1849) was a Scottish poet, born in the village of Borgue in Kirkcudbrightshire. He was also known variously as \"The Bard of Galloway\", the itinerant singer and \"pedlar-poet\", or \"Wandering Wull\". His best writing makes distinctive use of his native Scots language and many of his works are in the form of song. He was encouraged by James Hogg and Dr. Alexander Murray. Nicholson's published collections include Tales, in Verse, and Miscellaneous Poems: Descriptive of Rural Life and Manners (1814), a work which contains some 60 original poems, including \"The Ghost of Crazy Jane\", \"The Fairy Dance\", and \"A Tale of Terror\", a number of which have been anthologised. One common anthology piece sometimes associated with his name is also \"The Aiken Drum\"."
+  },
+  {
+   "lang": "en",
+   "title": "Juan González de Mendoza",
+   "pageid": 5073351,
+   "revid": 1357675267,
+   "text": "Juan González de Mendoza, O.S.A. (1545 – 14 February 1618) was a Spanish bishop, explorer, sinologist, and writer. He was the author of one of the earliest Western histories of China. Published by him in 1585, Historia de las cosas más notables, ritos y costumbres del gran reyno de la China (The History of the Great and Mighty Kingdom of China and the Situation Thereof) is an account of observations of several Spanish travelers in China. An English translation by Robert Parke appeared in 1588 and was reprinted by the Hakluyt Society in two volumes, edited by Sir George T. Staunton, Bart. (London, 1853–54). González de Mendoza's Historia was mostly superseded in 1615 by the work of much more informed Jesuit missionaries who actually lived in China, Matteo Ricci and Nicolas Trigault, De Christiana expeditione apud Sinas."
+  },
+  {
+   "lang": "en",
+   "title": "2001 MBNA Platinum 400",
+   "pageid": 39750277,
+   "revid": 1391172655,
+   "text": "The 2001 MBNA Platinum 400 was a NASCAR Winston Cup Series event held on June 3, 2001, at Dover Downs International Speedway in Dover, Delaware. Qualifying was rained out, and Dale Jarrett would start on pole. Contested over 400 laps, it was the thirteenth race of the 2001 season. Jeff Gordon of Hendrick Motorsports took his second win of the season leading 381 out of the 400 laps, while Steve Park finished second and Dale Earnhardt Jr. finished third. Jarrett retained his points lead but was reduced from 75 points to 50. Sixteen lead changes were made in this 199-minute event. While the average green flag run was almost 62 laps, more than 7% of the race was held under a caution flag."
+  },
+  {
+   "lang": "en",
+   "title": "Aqueduc d'Azille",
+   "pageid": 84432373,
+   "revid": 1379080206,
+   "text": "The Aqueduc d'Azille (French for \"Aqueduct of Azille\") is an aqueduct in the southern French Aude department. It is located south of the Lac de Jouarres at the eastern end of the commune of Azille, but closer to the centre of Homps. It was built in the 19th century for agricultural irrigation. The Canal du Midi and the Aude are less than one kilometre apart in this area, although the Aude lies at a lower elevation. Water from the canal was conveyed through channels and the aqueduct for irrigation, with surplus water being discharged into the Aude. The aqueduct is well preserved but little known. It is not mentioned in the relevant inventories and, as of 2026, is not a registered historical monument. It is therefore occasionally referred to as a \"forgotten aqueduct\" (aqueduc oublié)."
+  },
+  {
+   "lang": "en",
+   "title": "Vibrant Gujarat Global Summit",
+   "pageid": 9372607,
+   "revid": 1385739646,
+   "text": "Vibrant Gujarat, also referred to as Vibrant Gujarat Global Summit, is a biennial investors' global business event that is held in the state of Gujarat, India. The event is aimed at bringing together business leaders, investors, corporations, thought leaders, policy and opinion makers; the summit is advertised as a platform to understand and explore business opportunities in Gujarat. The summit's primary objective is to promote Gujarat as an attractive investment destination and to facilitate partnerships and collaborations across different sectors. Summit began in 2003 and is now held every two years. The Vibrant Gujarat Global Summit was first launched in 2003 by then Chief minister of Gujarat Narendra Modi, and over the years, it has evolved into one of Gujarat's most important economic forums."
+  },
+  {
+   "lang": "en",
+   "title": "What Lovers Do",
+   "pageid": 55046493,
+   "revid": 1390700495,
+   "text": "\"What Lovers Do\" is a song by American band Maroon 5 featuring American singer-songwriter SZA. It was released on August 30, 2017, through 222 and Interscope Records, as the third single from the band's sixth studio album Red Pill Blues (2017). The song contains an interpolation of the 2016 song \"Sexual\" by Neiked featuring Dyo, therefore Victor Rådström, Dyo and Elina Stridh are credited as songwriters. The song received positive reviews, particularly for its catchy, funky sound and the chemistry between the two artists."
+  },
+  {
+   "lang": "hi",
+   "title": "गिजुभाई बधेका",
+   "pageid": 54716,
+   "revid": 6149265,
+   "text": "गिजुभाई बधेका (15 नवम्बर 1885 - 23 जून 1939)) गुजराती भाषा के लेखक और बाल शिक्षाशास्त्री थे। उनका पूरा नाम गिरिजाशंकर भगवानजी बधेका था। इन्होंने बाल मंदिर नामक विद्यालय की स्थापना की। अपने प्रयोगों और अनुभव के आधार पर उन्होंने निश्चय किया था कि बच्चों के सही विकास के लिए, उन्हें देश का उत्तम नागरिक बनाने के लिए, किस प्रकार की शिक्षा देनी चाहिए और किस ढंग से। इसी ध्येय को सामने रखकर उन्होंने बहुत-सी बाल उपयोगी कहानियां लिखीं। ये कहानियां गुजराती दस पुस्तकों में प्रकाशित हुई हैं। इन्हीं कहानियां का हिन्दी अनुवाद सस्ता साहित्य मण्डल, नई दिल्ली ने पांच पुस्तकों में प्रकाशित किया है। बच्चे इन कहानियों को चाव से पढ़ें, उन्हें पढ़ते या सुनते समय, उनमें लीन हो जाएं, इस बात का उन्होंने पूरा ध्यान रखा। संभव-असंभव, स्वाभाविक-अस्वाभाविक, इसकी चिन्ता उन्होंने नहीं की।"
+  },
+  {
+   "lang": "hi",
+   "title": "होप कुक",
+   "pageid": 1465086,
+   "revid": 6207548,
+   "text": "होप कुक (जन्म 24 जून 1940) \"ग्याल्मो\" ( तिब्बती: རྒྱལ་མོ་; वायली: rgyal mo ) सिक्किम के 12वें चोग्याल (राजा) पाल्देन थोन्दुप नाम्ग्याल की पटरानी थीं। उनका विवाह मार्च 1963 में हुआ। वो पाल्देन थोन्दुप नामग्याल के वर्ष 1965 में राज्याभिषेक के साथ सिक्किम की महारानी बनी। पाल्देन थोंडुप नामग्याल सिक्किम के अन्तिम राजा थे और सिक्किम को बाद में भारत का अधीन एक राज्य घोषित कर दिया गया। वर्ष 1973 तक देश और उनका विवाह दोनों ढह रहे थे; शीघ्र ही सिक्किम का भारत में विलय हो गया। सिक्किम का अधिग्रहण शुरू होने के पांच महीने बाद, कुक अपने दो बच्चों और सौतेली बेटी को न्यूयॉर्क के विद्यालयों में दाखिला दिलाने के लिए संयुक्त राज्य अमेरिका लौट गईं। कुक और उनके पति का वर्ष 1980 में तलाक हो गया; नामग्याल की वर्ष 1982 में कैंसर से मृत्यु हो गई। कुक ने टाइम चेंज ( साइमन एंड शूस्टर 1981) शीर्षक से एक आत्मकथा लिखी और एक व्याख्याता के रूप में अपना जीवन आरम्भ किया।"
+  },
+  {
+   "lang": "hi",
+   "title": "ग्रिड अभिकलन",
+   "pageid": 180887,
+   "revid": 6067086,
+   "text": "जब विभिन्न प्रशासनिक अधिकार-क्षेत्रों में स्थित कम्प्यूटर-संसाधनों का प्रयोग किसी एक ही कार्य को करने के लिये किया जाता है तो उसे ग्रिड अभिकलन (Grid computing) कहा जाता है। प्राय: इसका उपयोग बहुत बड़े वैज्ञानिक, तकनीकी या वाणिज्यिक कार्यों के निष्पादन के लिये किया जाता है। इस तरह के कार्य के लिए अधिकार क्षेत्र में स्थित्त कंप्यूटर संसाधनो को समय व दिन के अनुसार किराये का भुगतान किया जाता है। ग्रिड कंप्यूटिंग नेटवर्क वाले कंप्यूटरों का एक समूह है जो बड़े कार्यों को करने के लिए वर्चुअल सुपर कंप्यूटर के रूप में एक साथ काम करता है, जैसे डेटा के विशाल सेट का विश्लेषण करना या मौसम मॉडलिंग। ग्रिड कंप्यूटिंग एक आम लक्ष्य तक पहुंचने के लिए व्यापक रूप से वितरित कंप्यूटर संसाधनों का उपयोग है। ग्रिड को गैर-इंटरैक्टिव वर्कलोड वाले वितरित सिस्टम के रूप में सोचा जा सकता है जिसमें बड़ी संख्या में फाइलें शामिल होती हैं।"
+  },
+  {
+   "lang": "hi",
+   "title": "कुशान",
+   "pageid": 1419950,
+   "revid": 6356486,
+   "text": "कुशान या कुषाण प्राचीन भारत के राजवंशों में से एक था। कुछ इतिहासकार इस वंश को चीन से आए युएझ़ी लोगों के मूल का मानते हैं। सम्राट कनिष्क भारत में आकर यहां की बौद्ध संस्कृति का हिस्सा बन गए भारत में सर्वप्रथम भगवान बुद्ध की मूर्तियों का निर्माण कुषाण काल में ही हुआ इसमें गंधार व मथुरा शिल्पकला का उदय कुषाण काल में ही हुआ । सर्वाधिक प्रामाणिकता के आधार पर कुषाण वन्श को पश्चिम् चीन से आया हुआ माना गया है। लगभग दूसरी शताब्दी ईपू के मध्य में सीमांत चीन में युएझ़ी नामक कबीलों की एक जाति हुआ करती थी जो कि खानाबदोशों की तरह जीवन व्यतीत किया करती थी। इसका सामना ह्युगनु कबीलों से हुआ जिसने इन्हें इनके क्षेत्र से खदेड़ दिया। ह्युगनु के राजा ने ह्यूची के राजा की हत्या कर दी। ह्यूची राजा की रानी के नेतृत्व में ह्यूची वहां से ये पश्चिम दिशा में नयी जगह की तलाश में चले। रास्ते में ईली नदी के तट पर इनका सामना व्ह्सुन नामक कबीलों से हुआ। व्ह्सुन इनके भारी संख्या के सामने टिक न सके और परास्त हुए।"
+  },
+  {
+   "lang": "hi",
+   "title": "हिंदी विकिमीडियन्स यूजर ग्रूप",
+   "pageid": 1034733,
+   "revid": 5963554,
+   "text": "हिन्दी विकिमीडियाई सदस्य समूह विकिपीडिया के हिंदी भाषा के विभिन्न प्रकल्पों को संचालित करने तथा सुव्यवस्थित रखने वाले सदस्यों का समूह है जिसे विकिमीडिया की मान्यता प्रदाता समीति द्वारा २७ जून २०१७ को मान्यता मिली थी। इसका उद्देस्य विकिपीडिया की सक्रीय परियोजनाओं तथा इसके विभिन्न संगठनों जैसे फाउंडेशन, चैप्टर आदि से संपर्क, समन्वय तथा सहयोग करना है। यह सदस्य समूह विकिमीडिया आन्दोलन में शामिल सदस्यों को विभिन्न ऑन लाइन तथा ऑफ लाइन गतिविधियों तथा आयोजनों के माध्यम से प्रशिक्षण, सहायता, संगठन आदि उपलब्ध कराता है। यह विकिपीडिया से संबंधित संगठनों तथा अन्य बाहरी संस्थाओं, संगठनों, कंपनियों आदि से संपर्क और समन्वय द्वारा विकिपीडिया आंदोलन को गति प्रदान करता है। यह समूह एक मुक्त लाइसेंस या सार्वजनिक डोमेन के तहत शैक्षिक सामग्री एकत्रित करने और विकसित करने के उद्देश्य से लोगों को जोड़ने तथा सशक्त बनाने के लिए वैश्विक स्तर पर प्रभावी ढंग से प्रयास करता है।"
+  },
+  {
+   "lang": "hi",
+   "title": "घरेलू कबूतर",
+   "pageid": 1539314,
+   "revid": 6286601,
+   "text": "घरेलू कबूतर (कोलंबा लिविया डोमेस्टिका या कोलंबा लिविया फॉर्मा डोमेस्टिका) कबूतरों की एक उप-प्रजाति है जो रॉक कबूतरऔर रॉक डव से उत्पन्न हुई है। रॉक कबूतर दुनिया का सबसे पुराना पालतू पक्षी मे से एक है। मेसोपोटामिया की क्यूनिफॉर्म गोलियों में 5,000 साल से भी पहले कबूतरों को पालतू बनाने का उल्लेख मिलता है, जैसा कि मिस्र के चित्रलिपि में भी नजर आता है। कबूतरों को संभवतः कम से कम 3000-5000 साल पहले भूमध्य सागर में पालतू बनाया गया होगा, और हो सकता है कि उन्हें भोजन के स्रोत के रूप में पहले भी पालतू बनाया गया हो। नये शोधों से पता चलता है कि इन कबूतरों को पालतू बनाना 10,000 साल पहले से ही शुरू हो गया था। कबूतरों को भोजन, पालतू जानवर, पवित्र जानवर और संदेशवाहक के रूप में मनुष्यों के लिए ऐतिहासिक महत्व रहा है।"
+  },
+  {
+   "lang": "hi",
+   "title": "स्टीवन प्रुइट",
+   "pageid": 1438848,
+   "revid": 6646964,
+   "text": "स्टीवन प्रुइट (जन्म १७ अप्रैल, १९८४) एक अमेरिकी विकिपीडिया संपादक हैं, जिन्होंने अंग्रेजी विकिपीडिया में सबसे अधिक ५ मिलियन से अधिक संपादन किए हैं, जिन्होंने सभी अंग्रेजी विकिपीडिया लेखों के एक-तिहाई में कम से कम एक संपादन किया है। प्रुइट ने पहली बार २००४ में विकिपीडिया का संपादन शुरू किया था उन्होंने ३३,००० से अधिक विकिपीडिया लेख भी बनाए हैं। प्रुइट को २०१७ में टाइम पत्रिका द्वारा इंटरनेट पर २५ सबसे महत्वपूर्ण प्रभावित करने वालों में से एक के रूप में नामित किया गया था। प्रुइट ने छद्म नाम सेर अमांटियो डी निकोलाओ (अंग्रेज़ी: Ser Amantio di Nicolao) के तहत संपादन किया जो गियाकोमो प्यूकिनी के १९१७ के ओपेरा गियान्नी शिची के एक छोटे चरित्र का संदर्भ है। उन्होंने कहा है कि उनका उद्देश्य विकिपीडिया पर लैंगिक पूर्वाग्रह से लड़कर महिलाओं को लाल परियोजना में महिलाओं के माध्यम से शामिल करने को बढ़ावा देना है।"
+  },
+  {
+   "lang": "hi",
+   "title": "कलिंग",
+   "pageid": 96190,
+   "revid": 6297070,
+   "text": "कलिंग पूर्व भारत में गंगा से गोदावरी तक विस्तृत एक शक्तिशाली साम्राज्य था। वर्तमान के ओडिशा, आन्ध्र कलिंग, छत्तीसगढ़, झारखण्ड और बंगाल और मध्य प्रदेश के कुछ हिस्सों में यह व्याप्त था। कलिंग को प्रारंभ में उग्रसेन नंद ने जीत लिया था, लेकिन सहल्य के शासनकाल में इसने अपनी स्वतंत्रता को पुनः प्राप्त किया, और यह अशोक मौर्य के शासनकाल तक ऐसा ही रहा जिसे उसने फिर जीता। ग्रीक् के लेखक यहां के लोगों को ओरेट्स कहते थे, क्यों कि ये प्रतिकुल प्राकृतिक परिस्थितियों में भी ओरू अर्थात् चावल बहु मात्रा में ऊगा पाते थे। कलिंग राज्य की राजधानी तोशाली थी। महाभारत के पौराणिक ग्रंथ में कलिंगों का उल्लेख एक प्रमुख जनजाति के रूप में किया गया है। तीसरी शताब्दी ईसा पूर्व में कलिंग युद्ध के परिणामस्वरूप यह क्षेत्र मौर्य शासन के अधीन आ गया।"
+  },
+  {
+   "lang": "hi",
+   "title": "हरिदत्त",
+   "pageid": 495121,
+   "revid": 6274985,
+   "text": "हरिदत्त (683 ई) भारत के ज्योतिषी एवं गणितज्ञ थे। उन्होने खगोलीय गणनाएँ करने की 'परहित' नामक विधि विकसित की। हरिदत्त के पिता का नाम हरिजी था जो मेवाड़ के जगत सिंह (१६२८ - १६५२) के दरबारी थे। उनके रचित तीन ग्रन्थ थे- 'ग्रहचारनिबन्धन', 'महामार्गनिबन्धन' तथा 'जगद्भूषण'। महामार्गनिबन्धन अभी प्राप्य नहीं है। ग्रहचारनिबन्धन में 'परहित' पद्धति का वर्णन है। जगद्भूषण एक सारणी-ग्रन्थ है। इसमें पाँच अध्याय हैं। इन अध्यायों के अन्त में बड़े-बड़े सारणी (table) हैं। इन सारणियों का उपयोग पञ्चाङ्ग बनाने में किया जाता था। इन सारणियों में हजारों पंक्तियों के संख्यात्मक आंकडे दिये हुए हैं। ऐसा प्रतीत होता है कि अन्त्यन्त बृहद आकार की सारणियों के बावजूद 'जगद्भूषण' बहुत प्रसिद्ध ग्रन्थ था क्योंकि इसकी कम से कम २६ पाण्डुलिपियाँ प्राप्त हुईं हैं।"
+  },
+  {
+   "lang": "hi",
+   "title": "लाला जगत नारायण",
+   "pageid": 772484,
+   "revid": 4955005,
+   "text": "लाला जगत नारायण (31 मई 1899 − 9 सितम्बर 1981) भारत के प्रसिद्ध पत्रकार तथा हिन्द समाचार समूह के संस्थापक थे। अस्सी के दशक में जब पूरा पंजाब आतंकी माहौल से सुलग रहा था, उस दौर में भी कलम के सिपाही एवं देश भावना से प्रेरित लाला जी ने अपने बिंदास लेखन से आतंकियों के मंसूबों को उजागर किया और राज्य में शांति कायम करने के भरसक प्रयास किए परन्तु 9 सितम्बर सन् 1981 को इन्हीं आतंकियों ने सच्चे देशभक्त एवं निडर पत्रकार लाला जी की हत्या कर दी।"
+  },
+  {
+   "lang": "hi",
+   "title": "प्रागैतिहासिक चिकित्सा",
+   "pageid": 1467761,
+   "revid": 5898894,
+   "text": "प्रागैतिहासिक चिकित्सा (Prehistoric Medicine) का अभिप्राय लेखन के आविष्कार से पहले और आयुर्विज्ञान के प्रलेखित इतिहास से पहले चिकित्सा के किसी भी उपयोग से है । प्रत्येक संस्कृति और क्षेत्र में लेखन के आविष्कार का समय भिन्न होने से , \"प्रागैतिहासिक चिकित्सा\" शब्द में समय, अवधि और तिथियों की एक विस्तृत श्रृंखला शामिल है। प्रागैतिहासिक चिकित्सा का अध्ययन कलाकृतियों और मानव अवशेषों और मानव विज्ञान पर बहुत अधिक निर्भर करता है । पहले से संपर्क न किए गए लोग और पारंपरिक तरीके से रहने वाले कुछ स्वदेशी लोग समकालीन और प्राचीन दोनों प्रथाओं में अंतर्दृष्टि प्राप्त करने के लिए मानवशास्त्रीय (नृविज्ञान) अध्ययन का विषय रहे हैं।"
+  },
+  {
+   "lang": "hi",
+   "title": "भारत में आपदा प्रबंधन",
+   "pageid": 1460483,
+   "revid": 6547838,
+   "text": "प्राकृतिक या मानव निर्मित आपदा के दौरान जीवन और संपत्ति के संरक्षण और पुनर्प्राप्ति में सहायता करने के लिए कानूनी तौर पर जो भी नीतियाँ बनाई जाती है उसे आपदा प्रबंधन कहते हैं। बाढ़, तूफान/चक्रवात, जैसी आपदाओं से बड़े पैमाने पर होने वाली नुकसान और बीमारियों और (महामारी) का तेजी से प्रसार के रोकथाम। जैसे मुद्दों को संबोधित करने की योजना बनाई गई है। मौसम संबंधी दृष्टिकोण से, भारत विशेष रूप से हिमालय के नीचे (खुले हिंद महासागर का सामना करने वाले) के साथ-साथ अपनी भू-जलवायु परिस्थितियों और विविध परिदृश्यों के कारणों से प्राकृतिक आपदाओं की चपेट में आ जाते हैं; उदाहरण के लिए,—पश्चिमी भारत के अधिक समशीतोष्ण से प्रभावित शुष्क क्षेत्रों में गर्मियों के दौरान गंभीर सूखे, अकाल और/या जंगल की आग का खतरा होता है। उत्तर के अधिक दूरस्थ, पहाड़ी क्षेत्र, विशेष रूप से हिमालयी राज्य, सर्दियों में विनाशकारी भूस्खलन, बाढ़ और शुष्क अवधि के दौरान बड़े भूस्खलन का अनुभव कर सकते हैं।"
+  },
+  {
+   "lang": "hi",
+   "title": "राइखस्कामेरगेरिख्त",
+   "pageid": 605161,
+   "revid": 4527120,
+   "text": "राइखस्कामेरगेरिख्त (Reichskammergericht ; अंग्रेजी : इंपीरियल चेंबर) पवित्र रोमन साम्राज्य का न्यायकक्ष था जिसने १४९५ और १८०६ ई. के बीच न्यायकार्य किया। इससे पहले के न्यायकक्ष 'होफगेरिख्त' और 'कामरेगेरिख्त' सम्राट् की अध्यक्षता में कार्य करते थे, अब इस नए न्यायकक्ष की योजना सरकारी कानूनी पंडितों द्वारा संगठित हुई। इसके अध्यक्ष की नियुक्ति सम्राट् करता था पर अन्य न्यायाधीशों की नियुक्ति साम्राज्य द्वारा होती थी। इसके सदस्यों की संख्या प्रारंभ में १६ थी जो रोमन कानून के विशेष जानकार होते थे। अब यह न्यायसभा सम्राट् की शक्ति से बाहर जनसभा 'डाएट' के संविधान द्वारा संघटित और संरक्षित हुई। इसके द्वारा रोमन कानून की समाराधना का प्रधान परिणाम यह हुआ कि जर्मन विधि के शरीर में रोमन कानून की आत्मा पैठी और साम्राज्य में रोमन कानून का प्राधान्य तथा प्रचार हुआ। केंद्र के साथ ही साथ साम्राज्य के विविध राज्यों ने जो इसे अपनाया तो सर्वत्र रोमन कानून का जनपदीय न्याय विधा में समावेश हो गया।"
+  },
+  {
+   "lang": "hi",
+   "title": "नक्सलवाद",
+   "pageid": 2519,
+   "revid": 6645028,
+   "text": "नक्सलवाद साम्यवादी क्रान्तिकारियों के उस आन्दोलन का अनौपचारिक नाम है जो भारतीय कम्युनिस्ट आन्दोलन के फलस्वरूप उत्पन्न हुआ। नक्सल शब्द की उत्पत्ति पश्चिम बंगाल के छोटे से गाँव नक्सलबाड़ी से हुई है जहाँ भारतीय कम्यूनिस्ट पार्टी के नेता चारू मजूमदार और कानू सान्याल ने 1967 मे सत्ता के विरुद्ध एक सशस्त्र आन्दोलन का आरम्भ किया । मजूमदार चीन के कम्यूनिस्ट नेता माओत्से तुंग के बहुत बड़े प्रशंसकों में से थे और उनका मानना था कि भारतीय श्रमिकों एवं किसानों की दुर्दशा के लिये सरकारी नीतियाँ उत्तरदायी हैं जिसके कारण उच्च वर्गों का शासन तन्त्र और फलस्वरुप कृषितन्त्र पर वर्चस्व स्थापित हो गया है। इस न्यायहीन दमनकारी वर्चस्व को केवल सशस्त्र क्रान्ति से ही समाप्त किया जा सकता है। 1967 में \"नक्सलवादियों\" ने कम्युनिस्ट क्रान्तिकारियों की एक अखिल भारतीय समन्वय समिति बनाई।"
+  },
+  {
+   "lang": "hi",
+   "title": "उत्तंक",
+   "pageid": 477588,
+   "revid": 6289036,
+   "text": "1. मतंग ऋषि के शिष्य। यह अत्यंत ईश्वरभक्त थे। मतंग ऋषि इन्हें आदेश दिया था कि त्रेतायुग में यह तब तक तपस्या करे जब तक इन्हें राम के दर्शन न हो जाएँ। तदानुसार यह दंडकारण्य में तब तक तप करते रहे जब तक इन्हें वहाँ भगवान्‌ राम के दर्शन नहीं हो गए। 2. गौतम ऋषि के एक शिष्य का नाम भी उत्तंक अथवा उत्तंग था। इनकी गुरुभक्ति असामान्य थी। गुरुपत्नी अहिल्या को गुरुदक्षिणा में इसने अत्यंत भयंकर तथा मनुष्य भक्षक राजा सौदास की पत्नी के कुंडल लाकर दिए थे। इनका विवाह गौतम ऋषि की कन्या के साथ हुआ था। गुरु प्रेम में यह अपना घर द्वार भूलकर बहुत समय तक आश्रम में ही रहे। एक बार जंगल से लकड़ी लाने पर जैसे ही यह उन्हें जमीन पर रखने लगे, तो इनके सिर के कुछ बाल टूटकर सामने गिर पड़े। अपने सफेद बाल देखकर इन्हें अपनी वृद्धावस्था का पता चला और यह रोने लगे। कारण जानकर गुरु ने इसे अपने घर जाने की आज्ञा दी। 3. उत्तंक नाम के एक वेदमुनि के शिष्य का नाम भी पौराणिक साहित्य में मिलता है।"
+  },
+  {
+   "lang": "hi",
+   "title": "अन्तरराष्ट्रीयकृत डोमेन नाम",
+   "pageid": 1244203,
+   "revid": 5277729,
+   "text": "अन्तरराष्ट्रीयकृत डोमेन नाम (IDN) एक इण्टरनेट (इंटरनेट) डोमेन नाम है जिसमें कम से कम एक लेबल होता है, जो सॉफ्टवेयर अनुप्रयोगों में, पूरे या आंशिक रूप से, एक भाषा-विशिष्ट लिपि या वर्णमाला में प्रदर्शित होता है, जैसे कि अरबी, चीनी, सिरिलिक, देवनागरी। हिब्रू या लैटिन वर्णमाला-आधारित वर्ण, जो कि फ्रेंच के रूप में विकृति विज्ञान या लिगुरेस के साथ हैं। इन लेखन प्रणालियों को कम्प्यूटर (कंप्यूटर) द्वारा मल्टीबाइट यूनिकोड में एङ्कोड(एन्कोड) किया गया है। डोमेन नाम प्रणाली (DNS) में अन्तरराष्ट्रीयकृत डोमेन नेम ASCII स्ट्रिङ्ग्स (स्ट्रिंग्स) के रूप में रखे जाते हैं, जो कि Punycode ट्रांसक्रिप्शन का उपयोग करते हैं।"
+  },
+  {
+   "lang": "hi",
+   "title": "सीरमविज्ञान",
+   "pageid": 1162904,
+   "revid": 6206407,
+   "text": "सीरमविज्ञान (Serology) के अन्तर्गत सीरम एवं अन्य शारीरिक तरल पदार्थों का अध्ययन किया जाता है। व्यवहार में, निदान के उद्देश्य से सीरम में मौजूद प्रतिपिंडों की पहचान को ही प्रायः सीरमविज्ञान कहा जाता है। जब शरीर को किसी सूक्ष्मजीव का कोई संक्रमण होता है, या कोई बाहरी प्रोटीन शरीर में प्रविष्ट कराया जाता है (जैसे गलत रक्त चढ़ाने से) तो शरीर की प्रतिक्रिया-स्वरूप ये प्रतिपिण्ड बनते हैं। सीरम का परीक्षण (Serological tests) कई स्थितियों में किए जाते हैं, जैसे- निदान के लिए, जब किसी संक्रमण की आशंका हो, रूमेटी रोगों की पहचान करने के लिए, व्यक्ति के रक्त समूह की पहचान के लिए। सीरम के परीक्षण से यह भी पता चलता है कि कोई व्यक्ति किसी प्रकार की प्रतिरक्षा के अभाव (mmune deficiency) से ग्रस्त तो नहीं है। सीरम के परीक्षण की अनेक विधियाँ प्रचलित हैं। कौन सी विधि प्रयोग की जाएगी, यह इस बात पर निर्भर करता है कि किस प्रतिपिंड (एन्टीबॉडी) का अध्ययन करना है।"
+  },
+  {
+   "lang": "hi",
+   "title": "डेटिंग",
+   "pageid": 1446663,
+   "revid": 6487000,
+   "text": "डेटिंग एक ऐसा शब्द है जिसे अमेरिका में रोमांटिक रिश्तों के उस चरण को दर्शाने के लिए गढ़ा गया है जिसमें एक पुरुष और एक महिला दो व्यक्ति एक साथ एक गतिविधि में संलग्न होते हैं, जो अक्सर भविष्य के अंतरंग रिश्ते में एक साथी के रूप में एक दूसरे की उपयुक्तता का मूल्यांकन करने के इरादे से होता है। यह प्रेमालाप की श्रेणी में आता है, जिसमें जोड़े द्वारा अकेले या दूसरों के साथ किए गए सामाजिक कार्यक्रम शामिल होते हैं। अमेरिका में डेटिंग का अर्थ 20वीं शताब्दी के दौरान एक रोमांटिक, यौन संबंधों के संदर्भ में एक प्रारंभिक या परीक्षण चरण से परे एक अधिक अनौपचारिक उपयोग को शामिल करने के लिए स्थानांतरित हो गया। हालाँकि अनौपचारिक, यह अर्थ बहुत आम है और औपचारिक भाषण के साथ-साथ लेखन में भी प्रयोग किया जाता है। हालाँकि अधिकांश इतिहास के लिए दुनिया भर में वर्जित है, यौन क्रांति की शुरुआत के साथ, पिछली शताब्दी के भीतर विवाहपूर्व सेक्स तेजी से आम हो गया है।"
+  },
+  {
+   "lang": "hi",
+   "title": "उत्क्रम भेषजगुण विज्ञान",
+   "pageid": 1250472,
+   "revid": 5086032,
+   "text": "दवा की खोज के क्षेत्र में, उत्क्रम भेषजगुण विज्ञान (रिवर्स फ़ार्माकोलॉजी) को लक्ष्य-आधारित दवा खोज (टीडीडी) भी कहते हैं। यह विधि आज दवा की खोज में सबसे अधिक उपयोग की जाती है। यह विधि मानव जीनोम की अनुक्रमण के बाद लोकप्रिय हुई जिसने बड़ी मात्रा में शुद्ध प्रोटीन के तेजी से क्लोनिंग और संश्लेषण की अनुमति दी। इसमें पहले एक परिकल्पना की जाती है कि एक विशिष्ट प्रोटीन लक्ष्य की गतिविधि का मॉड्यूलेशन करने से लाभकारी उपचारात्मक प्रभाव पड़ेगा। इसके बाद छोटे अणुओं के रासायनिक लाइब्रेरीज की स्क्रीनिंग का उपयोग उन यौगिकों की पहचान की जाती है जो लक्ष्य के साथ उच्च बन्धुता के साथ जुड़े हैं। इन ज्ञान का उपयोग दवा की खोज के लिए शुरुआती चरण है।"
+  },
+  {
+   "lang": "hi",
+   "title": "सौपर्निका नदी",
+   "pageid": 1345929,
+   "revid": 5447072,
+   "text": "सौपर्निका नदी (Souparnika River) भारत के कर्नाटक राज्य में बहने वाली एक नदी है। यह पश्चिमी घाट की पहाड़ियों में उत्पन्न होती है और कोल्लूर के मूकाम्बिका मन्दिर के समीप गुज़रती है, जिस कारणवश इसे कोल्लूरु नदी (Kolluru River) भी कहा जाता है और यह हिन्दूओं के लिए एक पवित्र नदी है। फिर इसका संगम वराही नदी, केदका नदी, चक्र नदी और कुब्जा नदी से होता है। इस संयुक्त नदी को पंचगंगावल्ली नदी कहा जाता है, और यह कुछ दूर बहकर अरब सागर में विलय हो जाती है।"
+  },
+  {
+   "lang": "hi",
+   "title": "चोल राजवंश",
+   "pageid": 7703,
+   "revid": 6650659,
+   "text": "चोल (तमिल - சோழர்) प्राचीन भारत का एक राजवंश था। दक्षिण भारत में और पास के अन्य देशों में तमिल चोल शासकों ने 9 वीं शताब्दी से 13 वीं शताब्दी के बीच एक अत्यंत शक्तिशाली हिन्दू साम्राज्य का निर्माण किया। 'चोल' शब्द की व्युत्पत्ति विभिन्न प्रकार से की जाती रही है। कर्नल जेरिनो ने चोल शब्द को संस्कृत \"काल\" एवं \"कोल\" से संबद्ध करते हुए इसे दक्षिण भारत के कृष्णवर्ण आर्य समुदाय का सूचक माना है। चोल शब्द को संस्कृत \"चोर\" तथा तमिल \"चोलम्\" से भी संबद्ध किया गया है किंतु इनमें से कोई मत ठीक नहीं है। आरंभिक काल से ही चोल शब्द का प्रयोग इसी नाम के राजवंश द्वारा शासित प्रजा और भूभाग के लिए व्यवहृत होता रहा है। संगमयुगीन मणिमेक्लै में चोलों को सूर्यवंशी कहा है। चोलों के अनेक प्रचलित नामों में शेंबियन् भी है। शेंबियन् के आधार पर उन्हें शिबि से उद्भूत सिद्ध करते हैं। 12वीं सदी के अनेक स्थानीय राजवंश अपने को करिकाल से उद्भत कश्यप गोत्रीय बताते हैं।"
+  },
+  {
+   "lang": "hi",
+   "title": "आर्काइव लेखकोष",
+   "pageid": 501373,
+   "revid": 4555155,
+   "text": "arXiv जिसे आर्काइव उच्चारित करते हैं गणित, भौतिकी, रसायनिकी, खगोलिकी, संगणिकी (कम्प्यूटर साइंस), मात्रात्मक (कवॉन्टीटेटिव​) जीवविज्ञान, सांख्यिकी (स्टैटिसटिक्स​) और मात्रात्मक वित्त (फ़ाइनैन्स​) के शोबों में वैज्ञानिक लेखों का एक कोष है जिसे इन्टरनेट पर खोजा और पढ़ा जा सकता है। सन् १९९१ में इसकी स्थापना हुई और यह तेज़ी से बढ़ने लगा। वर्तमान में बहुत से विद्वान किसी नई खोज या सोच पर लेख लिखने के बाद स्वयं ही उसे 'आर्काइव-कोष' पर डाल देते हैं। अक्तूबर ३, २००८ तक इसमें ५ लाख से अधिक लेख थे। २०१२ तक इसमें हर महीने ७,००० से अधिक नए लेख जोड़े जा रहे थे।"
+  },
+  {
+   "lang": "hi",
+   "title": "प्रतिशत",
+   "pageid": 215865,
+   "revid": 6430446,
+   "text": "प्रतिशत (Percent) गणित में किसी अनुपात को व्यक्त करने का एक तरीका है। प्रतिशत का अर्थ है प्रति सौ या प्रति सैकड़ा (% =1/100) ; एक सौ में एक। उदाहरण के लिये माना कि गणित के प्रश्नपत्र का पूर्णांक 50 है और उस प्रश्नपत्र में कोई छात्र 48 अंक प्राप्त करता है तो कहते हैं कि उस छात्र को 48/50 = 96/100 = 96 प्रतिशत (96%) अंक मिले। इसी तरह कहते हैं कि वायुमंडल में आक्सीजन की मात्रा 20% है। किसी कक्षा में 20 विद्यार्थियों में से केवल 15 ही उतीर्ण हुए तो कहेंगे कि केवल 75% विद्यार्थी उतीर्ण हुए तथा 25% अनुतीर्ण (फेल) हो गये। 1. साधारण भिन्न या दशमलव भिन्न को प्रतिशत भिन्न में बदलने के लिए उस भिन्न में 100 से गुणा करते हैं। उदाहरण 1. 7/8 को प्रतिशत भिन्न में लिखिए। हल: 7/8 = (7/8*100)% = 87.5% 2. प्रतिशत भिन्न को दशमलव या साधारण भिन्न में बदलने के लिए उस भिन्न में 100 से भाग देते हैं। उदाहरण 2. 40% को साधारण भिन्न में लिखिए। हल: 40% = 40/100 = 2/5 3."
+  },
+  {
+   "lang": "hi",
+   "title": "द हैंगओवर पार्ट II",
+   "pageid": 1151219,
+   "revid": 6641794,
+   "text": "द हैंगओवर पार्ट II 2011 की अमेरिकी कॉमेडी फिल्म है, जो लीजेंडरी पिक्चर्स द्वारा निर्मित और वार्नर ब्रदर्स द्वारा वितरित की गई है । चित्र । यह है अगली कड़ी 2009 की फ़िल्म की हैंगओवर और में दूसरी किस्त हैंगओवर त्रयी । टॉड फिलिप्स द्वारा निर्देशित, जिन्होंने क्रेग माज़िन और स्कॉट आर्मस्ट्रांग के साथ पटकथा लिखी, फिल्म में ब्रैडली कूपर, एड हेल्स, ज़ाक गैलीफ़ियानकिस, केन जियोंग, जेफरी टैम्बोर, जस्टिन ट्रामा, और पॉल गियामाटी हैं । यह फिल, स्टु, एलन और डग की कहानी बताता है क्योंकि वे स्टु की शादी के लिए थाईलैंड की यात्रा करते हैं। लास वेगास में कुंवारे दल के बाद, स्टु कोई सुरक्षित, वश में किए गए प्री-वेडिंग ब्रंच के लिए कोई चांस और ऑप्सन नहीं लेता है। चीजें नियोजित नहीं हैं, जिसके परिणामस्वरूप पिछली रात की यादों के साथ एक और खराब हैंगओवर है। हैंगओवर जारी होने के दो महीने पहले अप्रैल 2009 में विकास शुरू हुआ था।"
+  },
+  {
+   "lang": "hi",
+   "title": "विष्णु घनश्याम देशपांडे",
+   "pageid": 1611953,
+   "revid": 6550051,
+   "text": "विष्णु घनश्याम देशपांडे भारत के स्वतंत्रता सेनानी एवं राजनेता थे। वे अखिल भारतीय हिंदू महासभा के महासचिव थे। उन्होंने निजाम के शासन के विरोध में मार्च 1939 में हैदराबाद राज्य में हिंदू महासभा के नागरिक प्रतिरोध मिशन में भाग लिया। 27 जनवरी 1948 को उन्होंने मोहनदास गांधी की निंदा की थी और कहा था कि गांधी ही भारत के विभाजन के लिए जिम्मेदार हैं। तीन दिन बाद गांधी की हत्या हुई थी और देशपांडे को गिरफ्तार कर लिया गया। उसके बाद 1948 से 1952 की अवधि के दौरान उन्हें कई बार गिरफ्तार किया गया और परेशान गया था। 1951 के आम चुनाव में वे दो लोकसभा निर्वाचन क्षेत्रों (ग्वालियर और गुना) से निर्वाचित होने में सफल रहे थे। गुना में उन्होंने भारतीय राष्ट्रीय कांग्रेस के उम्मीदवार गोपी कृष्ण विजयवर्गीय को हराया थाक तथा ग्वालियर में वैदेही चरण पराशर को हराया था।। उन्होंने हिंदू महासभा के अध्यक्ष एन. बी. खरे को उपचुनाव में लड़ने में सक्षम बनाने के लिए अपनी ग्वालियर सीट का त्याग कर दिया।"
+  },
+  {
+   "lang": "hi",
+   "title": "अनाम (हिंदचीन का राज्य)",
+   "pageid": 220994,
+   "revid": 5836998,
+   "text": "द्वितीय विश्वयुद्ध से पूर्व हिंदचीन के पाँच प्रांत थे - लाओस, कंबोडिया, अनाम (Annam), कोचीन चीन तथा टोंटिंग। अनाम (अनैम, ऐनैम) दक्षिण पूर्वी एशिया में फ्रेंच इंडोचीन प्रोटेक्टरेट के भीतर एक देश था। इसके उत्तर में टॉनकिन, पूर्व तथा दक्षिण पूर्व में चीन सागर, दक्षिण पश्चिम में कोचीन चीन और पश्चिम में कंबोडिया एवं लाओस प्रदेश हैं। अनाम की लंबाई लगभग 750-800 मील तथा क्षेत्रफल लगभग 59,000 वर्ग मील है। यहाँ के आदिवासी अनामी टांगाकिंग तथा दक्षिणी चीन की गायोची जाति को अपना पूर्वपुरुष मानते हैं। कुछ औरों के विचार से ये अनामी आदिवासी चीन राजवंश के उत्तराधिकारी हैं। इनके राज्य के बाद एक दूसरा वंश यहाँ आकर जमा जिसके समय में चीन राज्य ने अनाम पर आक्रमण किया। बाद में डिन-बो-लान्ह के वंशधरों ने यहाँ राज्य किया। उनके समय में चाम नामक एक जाति बहुत बड़ी संख्या में यहाँ आ पहुँची। ये लोग हिंदू थे और इनके द्वारा बनी कई अट्टालिकाएँ आज भी इसका प्रमाण हैं। सन्‌ 1407 ई."
+  },
+  {
+   "lang": "hi",
+   "title": "शांति सेना",
+   "pageid": 583092,
+   "revid": 6597612,
+   "text": "शांति सेना भारत का गांधीजी के अनुयायियों का एक संगठन है। इस संस्था के अहिंसा के सिद्धान्तों को विश्व के अनेक संगठनों ने अपनाया है। शांति सेना का विचार गांधी जी ने शांति सेना का विचार संघर्ष समाधान की वैकल्पिक संरचनाओं के रूप में प्रस्तुत किया था। शांति सेना का सरोकार शांतिपूर्ण प्रतिरोध और संघर्ष के कारण विखण्डित समाज मे सामंजस्य स्थापित करने से था। इसका उदगम अक्टूबर,1913 में ट्रांसवाल में गांधी जी द्वारा चलाए गए शांति अभियान से तथा सन् 1910 में दक्षिण अफ्रीका में सत्याग्रहियों के परिवार के पुनर्वास के लिए स्थापित टॉलस्टॉय फॉर्म की। स्थापना से मन जा सकता है।"
+  },
+  {
+   "lang": "hi",
+   "title": "भारत-बांग्लादेश संबंध",
+   "pageid": 566373,
+   "revid": 6643669,
+   "text": "भारत और बांग्लादेश दक्षिण एशियाई पड़ोसी देश हैं और आमतौर पर उन दोनों के बीच संबंध मैत्रीपूर्ण रहे हैं, हालांकि कभी-कभी सीमा विवाद होते हैं। बांग्लादेश की सीमा तीन ओर से भारत द्वारा ही आच्छादित है। ये दोनो देश सार्क, बिम्सटेक, हिंद महासागर तटीय क्षेत्रीय सहयोग संघ और राष्ट्रकुल के सदस्य हैं। विशेष रूप से, बांग्लादेश और पूर्व भारतीय राज्य जैसे पश्चिम बंगाल और त्रिपुरा बंगाली भाषा बोलने वाले प्रांत हैं। १९७१ में पूर्वी पाकिस्तान और पश्चिमी पाकिस्तान के बीच बांग्लादेश मुक्ति युद्ध शुरु हुआ और भारत ने पूर्वी पाकिस्तान की ओर से दिसंबर १९७१ में हस्तक्षेप किया। फलस्वरूप बांग्लादेश राज्य के रूप में पाकिस्तान से पूर्वी पाकिस्तान की स्वतंत्रता को सुरक्षित करने में भारत ने मदद की। मार्च २०२१ में बंगबन्धु शेख मुजीबुर्रहमान को मरणोपरान्त गांधी शांति पुरस्कार देने की घोषणा हुई।"
+  },
+  {
+   "lang": "hi",
+   "title": "कुबेर दास",
+   "pageid": 1164841,
+   "revid": 4825705,
+   "text": "कुबेर दास जिन्हें संत कुबेरा भी बोला जाता है' गुजरात के एक संत थे जिन्होने कुबेरपंथ की स्थापना की। उनका जन्म गुजरात में आणंद जिला के सारसा गांव मे एक तलपडा कोली परिवार में हुआ था। १८७८ मे उनके अनुयायियों की संख्या २०००० थी और मे सबसे ज्यादा लुहार जाती के अनुयाई थे। संत कुबेर के लगभग सभी भक्त उन्हें अपना इष्ठ देव मानते थे। सभी भक्त अपने आप को कुबेरपंथी अर्थार्थ कुबेरवंशी (कुबेरभक्त) बुलाते थे कुबेर के भक्त अपने आप को कुबेर का वंशज मानते थे।"
+  },
+  {
+   "lang": "hi",
+   "title": "उत्तरी आयरलैंड कार्यपालिका",
+   "pageid": 1178636,
+   "revid": 6638820,
+   "text": "उत्तरी आयरलैंड कार्यपालिका, उत्तरी आयरलैंड की अवक्रमित सरकार, उत्तरी आयरलैंड की विधायिका की एक प्रशासनिक शाखा है। यह उत्तरी आयरलैंड विधानसभा के प्रति जवाबदेह है और प्रारम्भ में उत्तरी आयरलैंड अधिनियम 1998 द्वारा स्थापित किया गया था, जिसे गुड फ्राइडे समझौते (या बेलफास्ट समझौते) की शर्तों के अनुरूप पारित किया गया था। अधिनियम में इस कार्यपालिका को \"विधानसभा की कार्यकारी समिति\" के रूप में संबोधित किया गया है और यह सहसांगतवादी शासन (\"सत्ता-साझाकरण\") का उदाहरण है। उत्तरी आयरलैंड के कार्यकारिणी में प्रथम मंत्री व उप-प्रथम मंत्री और विभिन्न मंत्रियों के साथ विभिन्न विभाग और कार्यालय हैं। कार्यपालिका के ज्यादातर मंत्रियों की नियुक्ति विधानसभा के प्रमुख दल करते हैं, सिवाय न्याय मंत्री के जो एक सर्वदलीय वोट द्वारा चुने जाते हैं। यह कार्यपालिका यूनाइटेड किंगडम में कार्यरत तीन अवक्रमित सरकारों में से एक है, अन्य ऐसी सरकारें स्कॉटिश और वेल्श सरकारें हैं।"
+  },
+  {
+   "lang": "hi",
+   "title": "शिव मंदिर, अंबरनाथ",
+   "pageid": 1462636,
+   "revid": 6334572,
+   "text": "अंबरनाथ का शिव मंदिर 11वीं शताब्दी का एक ऐतिहासिक हिंदू मंदिर है, जिसकी पूजा अभी भी भारत के महाराष्ट्र में मुंबई के पास अंबरनाथ में की जाती है। इसे अम्बरेश्वर शिव मंदिर के रूप में भी जाना जाता है, और स्थानीय रूप से पुरातन शिवालय के रूप में जाना जाता है। यह अंबरनाथ रेलवे स्टेशन से 2 किमी. दूर वृंदावन (वल्धुनी) नदी के तट पर स्थित है। यह मंदिर 1060 ईस्वी में बनाया गया था। मंदिर के पत्थरों में खूबसूरती से नक्काशी की गई थी। यह संभवत: शिलाहार राजवंश के राजा छित्तराज द्वारा बनवाया गया था। ऐसा अनुमान है कि इसका पुनर्निर्माण उनके पुत्र मुमुनि ने भी किया था। इस मंदिर को पांडवकालीन मंदिर भी बताया जाता है। मंदिर के बारे में कहा जाता है कि इस मंदिर जैसा पूरे विश्व में कोई मंदिर नहीं है। मंदिर का गर्भगृह जमीन के नीचे है। यह मंडप से लगभग 20 सीढ़ियां नीचे की ओर है और आकाश के तरफ खुला है। इसका शिखर मंडप की ऊंचाई से थोड़ा ऊपर की ओर तक है जो स्पष्ट रूप से कभी पूरा नहीं हुआ था।"
+  },
+  {
+   "lang": "hi",
+   "title": "देशी प्रेस अधिनियम",
+   "pageid": 539346,
+   "revid": 6471739,
+   "text": "अंग्रेज सरकार द्वारा भारत में सन् 1878 में देशी प्रेस अधिनियम (Vernacular Press Act) पारित किया गया ताकि भारतीय भाषाओं के पत्र-पत्रिकाओं पर और कड़ा नियंत्रण रखा जा सके। उस समय लॉर्ड लिट्टन भारत का वाइसराय था। इस अधिनियम में पत्र-पत्रिकाओं में ऐसी सामग्री छापने पर कड़ी कार्यवाही का प्रावधान था जिससे जनता में ब्रिटिश शासन के विरुद्ध असंतोष पनपने की सम्भावना हो। वस्तुतः यह कानून भाषाई समाचार-पत्रों को दबाने के लिए लाया गया था। देशी प्रेस अधिनियम पारित होने के अगले दिन ही कोलकाता से बंगला में प्रकाशित अमृत बाजार पत्रिका ने अपने को 'अंग्रेजी दैनिक' पत्र बना दिया। इसके सम्पादक शिषिर कुमार घोष थे। इस अधिनियम के अन्तर्गत सैकड़ों देशी पत्र-पत्रिकाएँ ज़प्त कर ली गयीं। प्रेसों में ताले डाल दिए गए। स्वदेशवासियों में राष्ट्रीय चेतना जागृत करने के लिए साहित्यकार बंकिमचन्द्र चट्टोपाध्याय (1838-1894) ‘आनन्द मठ’ का वन्देमातरम् लेकर आए जो ब्रिटिश शासकों के कोप का कारण बना।"
+  },
+  {
+   "lang": "hi",
+   "title": "पुर्तगाल की इसाबेला, कैस्तिला की पटरानी",
+   "pageid": 1288982,
+   "revid": 5234571,
+   "text": "पुर्तगाल की इसाबेला (1428 - 15 अगस्त 1496) कैस्टिल और लियोन की रानी थीं। वह रानी इसाबेला प्रथम \"कैथोलिक\" की माँ थीं। वह एविज़ राजवंश, जिसने 1385 से पुर्तगाल पर शासन किया था, की एक संपार्श्विक शाखा के वंशज के रूप में पैदा हुई थीं। उनके माता-पिता जॉन, पुर्तगाल के कांस्टेबल, पुर्तगाल के जॉन प्रथम के सबसे छोटे जीवित पुत्र और उनकी सौतेली भतीजी और पत्नी, बार्सिलोस की इसाबेला, ब्रगांजा के ड्यूक (जो राजा का एक नाजायज बेटा था) की पुत्री। इसाबेला का विवाह कैस्टिल के राजा जॉन द्वितीय से उनकी दूसरी पत्नी के रूप में हुआ था। उनकी पहली पत्नी, आरागोन की मारिया ने उन्हें चार बच्चे दिए थे, हालांकि केवल एक, कैस्टिल के भविष्य के हेनरी चतुर्थ बच गए थे। हेनरी सात साल के लिए एक शादी में नवरे के ब्लांंका द्वितीय में शामिल हो गए थे, लेकिन उनकी कोई संतान नहीं थी। इस वजह से, जॉन ने दूसरी पत्नी की तलाश करने का फैसला किया। दोनों का विवाह 22 जुलाई 1447 को हुआ था जब जॉन 42 वर्ष के थे और इसाबेला 19 वर्ष के थे।"
+  },
+  {
+   "lang": "hi",
+   "title": "ग्रहण",
+   "pageid": 2499,
+   "revid": 6527154,
+   "text": "ग्रहण एक खगोलीय घटना है जो तब होती है जब कोई खगोलीय पिण्ड या अंतरिक्ष यान अस्थायी रूप से किसी अन्य पिंड की छाया में आता है या उसके और दर्शक के बीच कोई अन्य पिंड आ जाता है । तीन आकाशीय पिंडों का यह एक सीध में आना युति वियुति (syzygy) कहा जाता है। युति वियुति के अलावा, ग्रहण शब्द का उपयोग तब भी किया जाता है जब कोई अंतरिक्ष यान एक ऐसी स्थिति में पहुँच जाता है जहाँ वह दो खगोलीय पिंडों की सीध में इस प्रकार से ही आ जाए। ग्रहण पूर्ण होता है या आंशिक हो सकता है । ग्रहण शब्द का प्रयोग अक्सर सूर्य ग्रहण का वर्णन करने के लिए किया जाता है, जब चंद्रमा की छाया पृथ्वी की सतह को पार करती है, या चंद्र ग्रहण, जब चंद्रमा पृथ्वी की छाया में चला जाता है। हालांकि, ग्रहण का अर्थ केवल पृथ्वी-चंद्रमा प्रणाली तक सीमित नहीं है : उदाहरण के लिए, एक अन्य ग्रह अपने चंद्रमाओं में से एक की छाया में जा रहा है, या किसी ग्रह का चंद्रमा अपने ग्रह की छाया से गुजर रहा है, या एक चंद्रमा दूसरे चंद्रमा की छाया से गुजर रहा है ।"
+  },
+  {
+   "lang": "hi",
+   "title": "एअर इंडिया",
+   "pageid": 1458,
+   "revid": 6636273,
+   "text": "एअर इंडिया (अंग्रेज़ी: Air India) भारत की ध्वज वाहक विमान सेवा है, जिसका मुख्यालय नई दिल्ली में है। यह ऐर इण्डिया लिमिटेड के पूर्व मालिक, भारत सरकार द्वारा बिक्री पूर्ण करने के बाद टाटा संस की पूर्ण स्वामित्व वाली सहायक कम्पनी टैलेस प्राइवेट लिमिटेड के स्वामित्व में है। यह 102 घरेलू और अन्तर्राष्ट्रीय गन्तव्यों की सेवा करने वाले ऐरबस और बोइङ विमानों का बेड़ा संचालित करता है। सम्पूर्ण भारत में कई केन्द्र नगरों के साथ, इन्दिरा गान्धी अन्तर्राष्ट्रीय विमान क्षेत्र, नई दिल्ली में विमान सेवा का केन्द्र है। यह 18.6% बाजार भागीदारी के साथ भारत के बाहर सबसे बड़ा अन्तर्राष्ट्रीय वाहक है। ऐर इण्डिया द्वारा पांच महाद्वीपों में 60 से अधिक अन्तर्राष्ट्रीय गन्तव्यों को सेवा प्रदान की जाती है। विमान सेवा 11 जुलाई 2014 को स्टार एलायंस की 27वीं सदस्य बनी।"
+  },
+  {
+   "lang": "hi",
+   "title": "1964 शीतकालीन ओलंपिक पदक तालिका",
+   "pageid": 842511,
+   "revid": 3709330,
+   "text": "पदक तालिका अंतर्राष्ट्रीय ओलंपिक समिति (आईओसी) द्वारा प्रदान की गई जानकारी पर आधारित है और आईओसी के अपने प्रकाशित पदक तालिका में सम्मेलन के अनुरूप है। डिफ़ॉल्ट रूप से, टेबल को राष्ट्र के एथलीटों से मिली स्वर्ण पदकों की संख्या के अनुसार आदेश दिया जाता है, जहां राष्ट्र एक राष्ट्रीय ओलंपिक समिति (एनओसी) द्वारा प्रतिनिधित्व किया गया एक इकाई है। रजत पदक की संख्या को ध्यान में रखा जाता है और उसके बाद कांस्य पदक की संख्या।"
+  },
+  {
+   "lang": "hi",
+   "title": "भारत में पारसी धर्म",
+   "pageid": 1169539,
+   "revid": 6227029,
+   "text": "पारसी धर्म (जरथुस्त्र धर्म) विश्व का अत्यन्त प्राचीन धर्म है। इस धर्म की स्थापना सन्त ज़रथुष्ट्र ने की थी। इस्लाम के आने के पूर्व प्राचीन ईरान में ज़रथुष्ट्र धर्म का ही प्रचलन था। सातवीं शताब्दी में अरबों ने ईरान को पराजित कर लिया। तब वहाँ के ज़रथुष्ट्र धर्मावलम्बियों ने इस्लाम की भाईचारा निति और रहन सहन को देखते हुए इस्लाम कुबूल कर लिया था। ऐसी मान्यता है कि कुछ ईरानियों ने इस्लाम नहीं स्वीकार किया और वे एक नाव पर सवार होकर भारत भाग आये और यहाँ गुजरात तट पर नवसारी में आकर बस गये। वर्तमान समय में भारत में उनकी संख्या लगभग एक लाख है, जिसका 70% मुम्बई में रहते हैं। ईरान और दूसरे देशों में जब पारसी लोग प्रताड़ित किए जा रहे थे, भारत में सबके लिए सद्भाव का माहौल था। यही कारण है कि आज विश्व में पारसियों की सबसे अधिक संख्या भारत में रहती है।"
+  },
+  {
+   "lang": "hi",
+   "title": "मूल्य (अर्थशास्त्र)",
+   "pageid": 18796,
+   "revid": 6206115,
+   "text": "आर्थिक मूल्य, किसी आर्थिक एजेंट को कोई वस्तु या सेवा द्वारा प्रदत्त लाभ का माप हैं। यह ध्यान में रखा जाना चाहिए कि आर्थिक मूल्य और बाज़ार भाव समान नहीं हैं, और ना ही आर्थिक मूल्य और बाज़ार मूल्य एक समान हैं। मूल्य की अवधारणा अर्थशास्त्र में केन्द्रीय है। इसको मापने का एक तरीका वस्तु का बाजार भाव है। एडम स्मिथ ने श्रम को मूल्य के मुख्य श्रोत के रूप में परिभाषित किया। \"मूल्य के श्रम सिद्धान्त\" को कार्ल मार्क्स सहित कई अर्थशास्त्रियों ने प्रतिपादित किया है। इस सिद्धान्त के अनुसार किसी सेवा या वस्तु का मूल्य उसके उत्पादन में प्रयुक्त श्रम के बराबर होत है। अधिकांश लोगों का मानना है कि इसका मूल्य वस्तु के दाम निर्धारित करता है। दाम का यह श्रम सिद्धान्त \"मूल्य के उत्पादन लागत सिद्धान्त\" से निकटता से जुड़ा हुआ है।"
+  },
+  {
+   "lang": "hi",
+   "title": "जयपुर रेलवे मंडल",
+   "pageid": 1476993,
+   "revid": 5930171,
+   "text": "जयपुर रेलवे मण्डल भारतीय रेलवे के उत्तर पश्चिम रेलवे क्षेत्र के अंतर्गत चार रेलवे मण्डलों में से एक है। इस रेलवे मण्डल का गठन 5 नवंबर 1951 को हुआ था। इसका मुख्यालय भारत के राजस्थान राज्य में जयपुर में स्थित है। इनमे कई मंडल जैसे की अजमेर रेलवे मंडल, बीकानेर रेलवे मंडल और जोधपुर रेलवे मंडल एनडब्ल्यूआर जोन के अंतर्गत अन्य तीन रेलवे मंडल हैं, जिनका मुख्यालय जयपुर में है। यह मंडल वेस्टर्न डेडिकेटेड फ्रेट कॉरिडोर के 1,500 किमी लंबे रेलवे नेटवर्क के कुछ हिस्सों को चलाने के कारण दिल्ली मुंबई औद्योगिक कॉरिडोर परियोजना के प्रमुख प्रवर्तकों में से एक है।"
+  },
+  {
+   "lang": "hi",
+   "title": "पूर्व-मुसलमान",
+   "pageid": 1480400,
+   "revid": 6521129,
+   "text": "पूर्व-मुसलमान (ex-muslims) वे लोग हैं जो मुसलमान के रूप में पले-बढ़े या इस्लाम के अनुयायी थे किन्तु बाद में इस्लाम धर्म छोड़ दिया । इस्लाम का त्यागने वालों की संख्या बढ़ती जा रहीं है। इस्लाम छोड़ने के बाद उन्हें अनेक चुनौतियों का सामना करना पड़ता है जो इस्लाम की स्थितियों और इतिहास, इस्लामी संस्कृति और न्यायशास्त्र और कभी-कभी स्थानीय मुस्लिम संस्कृति से आती हैं। इस कारण पूर्व-मुसलमान तेजी से संगठित हुए हैं और उन्होंने साहित्यिक और सामाजिक सक्रियता बढ़ा ली है। उन्होंने इस्लाम की मान्यताओं और प्रथाओं को त्यागने की चुनौतियों का सामना करने और पूर्व-मुसलमानों द्वारा झेले गए मानवाधिकारों के हनन के बारे में जागरूकता बढ़ाने के लिए आपसी समर्थन नेटवर्क और संगठनों का विकास किया है। २०२३ में लाहौर बार एसोसिएशन ने एक प्रेस विज्ञप्ति जारी कर बताया कि सोशल नेटवर्क साइट्स पर चार लाख पाकिस्तानी अकाउंट इस्लाम-विरोधी प्रचार कर रहे हैं।"
+  },
+  {
+   "lang": "hi",
+   "title": "केदारनाथ मन्दिर",
+   "pageid": 44540,
+   "revid": 6650692,
+   "text": "केदारनाथ मन्दिर भारत के उत्तराखण्ड राज्य के रुद्रप्रयाग जिले में स्थित हिन्दुओं का प्रसिद्ध मंदिर है। उत्तराखण्ड में हिमालय पर्वत की गोद में केदारनाथ मन्दिर बारह ज्योतिर्लिंग में सम्मिलित होने के साथ चार धाम और पंच केदार में से भी एक है। यहाँ की प्रतिकूल जलवायु के कारण यह मन्दिर अप्रैल से नवंबर माह के मध्‍य ही दर्शन के लिए खुलता है। पत्‍थरों से बने कत्यूरी शैली से बने इस मन्दिर के बारे में कहा जाता है कि इसका निर्माण पाण्डवों के पौत्र महाराजा जन्मेजय ने कराया था। यहाँ स्थित स्वयम्भू शिवलिंग अति प्राचीन है। आदि शंकराचार्य ने इस मन्दिर का जीर्णोद्धार करवाया। जून २०१३ के दौरान भारत के उत्तराखण्ड और हिमाचल प्रदेश राज्यों में अचानक आई बाढ़ और भूस्खलन के कारण केदारनाथ सबसे अधिक प्रभावित क्षेत्र रहा। मंदिर के आसपास की मकानें बह गई । इस ऐतिहासिक मन्दिर का मुख्य हिस्सा एवं सदियों पुराना गुंबद सुरक्षित रहे लेकिन मन्दिर का प्रवेश द्वार और उसके आस-पास का इलाका पूरी तरह तबाह हो गया।"
+  },
+  {
+   "lang": "hi",
+   "title": "एशिया",
+   "pageid": 771,
+   "revid": 6654539,
+   "text": "एशिया या जम्बुद्वीप क्षेत्रफल (4,45,79,000 वर्ग किलोमीटर) और जनसंख्या (4.7 अरब) दोनों ही दृष्टि से विश्व का सबसे बड़ा महाद्वीप है, जो उत्तरी गोलार्द्ध, भूमध्य रेखा के उत्तर में स्थित है। पश्चिम में इसकी सीमाएँ यूरोप से मिलती हैं, हालाँकि इन दोनों के बीच कोई सर्वमान्य और स्पष्ट सीमा नहीं निर्धारित की गई है। एशिया और यूरोप दोनों देशों को मिलाकर यूरेशिया बना है। यह भूमध्य सागर, अंध सागर, आर्कटिक महासागर, प्रशांत महासागर और हिन्द महासागर से घिरा हुआ है। जिसके कारण काकेशस पर्वत शृंखला और यूराल पर्वत शृंखला प्राकृतिक रूप दोनों पर्वत शृंखलाएँ एशिया को यूरोप से अलग करती हैं। विश्व के सबसे प्राचीन मानव सभ्यताओं का जन्म इसी महाद्वीप पर हुआ था जैसे सुमेर, भारतीय सभ्यता, चीनी सभ्यता इत्यादि। चीन और भारत विश्व के दो सर्वाधिक जनसंख्या वाले देश हैं। पश्चिम में स्थित एक लंबी भू सीमा यूरोप को एशिया से पृथक करती है।"
+  },
+  {
+   "lang": "hi",
+   "title": "बाइबल भूमि संग्रहालय",
+   "pageid": 460610,
+   "revid": 4776844,
+   "text": "बाइबल भूमि संग्रहालय यरूशलेम, इसराइल, कि बाइबिल में वर्णित लोगों की संस्कृति की पड़ताल है, उन के बीच में प्राचीन मिस्रवासी, कनानी, पलिश्तियों, अरामी, हित्तियों, Elamites, Phoenicians और फारसियों में एक संग्रहालय है। संग्रहालय का उद्देश्य ऐतिहासिक context.The संग्रहालय में इन लोगों को डाल Givat राम संग्रहालय में इसराइल संग्रहालय, इस्राएल के पुरातत्व के लिए राष्ट्रीय परिसर और Bloomfield संग्रहालय विज्ञान के बीच, पंक्ति पर स्थित है।"
+  },
+  {
+   "lang": "hi",
+   "title": "डेनमार्क का दूतावास, नई दिल्ली",
+   "pageid": 1604276,
+   "revid": 6572085,
+   "text": "नई दिल्ली स्थित डेनमार्क दूतावास भारत में डेनमार्क का आधिकारिक प्रतिनिधित्व है। 10 सितंबर 1949 को डेनमार्क और भारत के बीच राजनयिक संबंधों की घोषणा के तुरंत बाद एक अस्थायी दूतावास की स्थापना 1950 में हुई थी। दूतावास के प्रमुख कार्यों में राजनीतिक संवाद को बढ़ावा देना, भारतीय बाज़ार में डेनिश कंपनियों का समर्थन करना और भारत में डेनिश नागरिकों को कांसुलर सहायता प्रदान करना शामिल है। इसके अलावा, दूतावास व्यापार, संस्कृति और शिक्षा जैसे क्षेत्रों में सहयोग को मज़बूत करने और भारत में सतत विकास और आर्थिक वृद्धि को बढ़ावा देने के लिए भी काम करता है। यह दूतावास भूटान, मालदीव, नेपाल और श्रीलंका के लिए भी ज़िम्मेदार है। शाही दूतावास के अलावा, आधिकारिक तौर पर डेनमार्क का बंगलोर में एक महावाणिज्य दूतावास भी है।"
+  },
+  {
+   "lang": "hi",
+   "title": "क्रस्टी कलजुलैद",
+   "pageid": 1026849,
+   "revid": 5328638,
+   "text": "क्रस्टी कलजुलैद (जन्म 30 दिसंबर 1969) एक एस्टोनियाई राजनेता है जो 10 अक्टूबर 2016 से कार्यालय में एस्टोनिया के पांचवें और वर्तमान राष्ट्रपति हैं। वह एस्टोनिया राज्य की पहली महिला प्रमुख हैं, क्योंकि देश ने 1918 में स्वतंत्रता की घोषणा की थी, साथ ही अपने चुनाव के समय सबसे कम उम्र के राष्ट्रपति, 46 वर्ष की थी। कलजुलैद एक पूर्व राज्य अधिकारी हैं, जो 2004 से 2016 तक यूरोपीय कोर्ट ऑफ ऑडिटर में एस्टोनिया के प्रतिनिधि के रूप में सेवा कर रहे हैं। 2016 में एस्टोनियाई राष्ट्रपति चुनावों के कई असफल दौर के बाद, कलजुलैद को \" डार्क हॉर्स \" के रूप में लाया गया था, और 30 सितंबर 2016 को एकमात्र आधिकारिक उम्मीदवार के रूप में एस्टोनिया के राष्ट्रपति के लिए एक संयुक्त उम्मीदवार के रूप में संसदीय दलों के बहुमत से नामित किया गया था। उस दौर के लिए। कलजुलैद को 3 अक्टूबर 2016 को एस्टोनिया का राष्ट्रपति चुना गया था, जिसमें 81 वोट और 17 वोट थे।"
+  },
+  {
+   "lang": "hi",
+   "title": "एकीकृत तटीय क्षेत्र प्रबंधन (भारत)",
+   "pageid": 482820,
+   "revid": 4977141,
+   "text": "एकीकृत तटीय क्षेत्र प्रबंधन (अंग्रेज़ी: Integrated coastal zone management) या एकीकृत तटीय प्रबंधन तटीय क्षेत्रों के प्रबंधन की एक प्रक्रिया है। यह प्रक्रिया धारणीयता की प्राप्ति के लिए तटीय क्षेत्रों के सभी पहलुओं, भौगोलिक और राजनीतिक सीमाओं को समाविष्ट करते हुए, पर एक समग्र दृष्टिकोण प्रस्तुत करती है। यह अवधारणा पहली बार १९९२ में रियो डि जेनेरियो में आयोजित पृथ्वी सम्मेलन के दौरान अस्तित्व में आयी।"
+  },
+  {
+   "lang": "hi",
+   "title": "आफताब आलम (क्रिकेट खिलाड़ी)",
+   "pageid": 1044975,
+   "revid": 5893557,
+   "text": "आफताब आलम (जन्म ३० नवंबर १९९२) एक अफ़ग़ानिस्तान के अंतर्राष्ट्रीय क्रिकेट खिलाड़ी हैं। उन्होंने २०१० की शुरुआत में अफ़ग़ानिस्तान की राष्ट्रीय क्रिकेट टीम के लिए एक दिवसीय अंतर्राष्ट्रीय अर्थात् वनडे क्रिकेट में पदार्पण किया था। वहीं उन्होंने २०१७-१८ में अहमद शाह अब्दाली ४ दिवसीय टूर्नामेंट में मिज़ ऐनाक क्षेत्र के लिए प्रथम श्रेणी क्रिकेट में पदार्पण किया था। जुलाई २०१८ में, वह २०१८ गाजी अमानुल्ला खान क्षेत्रीय एक दिवसीय टूर्नामेंट में स्पीन घर टाइगर्स के लिए सबसे ज्यादा विकेट लेने वाले गेंदबाज रहे थे जिन्होंने ४ मैचों में १० विकेट लिए थे। सितंबर २०१८ में, उन्हें अफगानिस्तान प्रीमियर लीग टूर्नामेंट के पहले संस्करण में बल्ख की टीम में नामित किया गया था। जबकि अप्रैल २०१९ में, उन्हें २०१९ क्रिकेट विश्व कप के लिए अफगानिस्तान की टीम में नामित किया गया।"
+  },
+  {
+   "lang": "hi",
+   "title": "बिल्ला (2009 फ़िल्म)",
+   "pageid": 1370811,
+   "revid": 5892881,
+   "text": "बिल्ला 2009 की भारतीय तेलुगु -भाषा की एक्शन थ्रिलर फिल्म है, जिसका निर्देशन मेहर रमेश ने किया है । फिल्म में कृष्णम राजू , अनुष्का शेट्टी , हंसिका मोटवानी , नमिता , रहमान और केली दोरजी के साथ प्रभास दोहरी भूमिका में हैं। सलीम-जावेद की 1978 की हिंदी फिल्म डॉन की,युगंधर (1979) केबाद यह तेलुगु में डॉन की दूसरी रीमेक हैफिल्म ने अक्टूबर 2008 में अपना निर्माण शुरू किया और 3 अप्रैल 2009 को रिलीज़ हुई। बिल्ला बॉक्स-ऑफिस पर हिट (HIT) रही ।"
+  },
+  {
+   "lang": "hi",
+   "title": "एथोलॉजी",
+   "pageid": 1603241,
+   "revid": 6567226,
+   "text": "एथोलॉजी , प्राणिशास्त्र की एक शाखा है जो मानवेतर प्राणियों के व्यवहार का अध्ययन करती है । इसकी वैज्ञानिक जड़ें चार्ल्स डार्विन और १९वीं सदी के अंत और २०वीं सदी के प्रारंभ के अमेरिकी और जर्मन पक्षीविज्ञानियों (जिनमें चार्ल्स ओ. व्हिटमैन, ऑस्कर हेनरोथ और वालेस क्रेग शामिल हैं) के कार्यों में निहित था। एथोलॉजी के आधुनिक अनुशासन की शुरुआत आमतौर पर १९३० के दशक में डच जीवविज्ञानी निकोलास टिनबर्गेन और ऑस्ट्रियाई जीवविज्ञानी कोनराड लोरेंज और कार्ल वॉन फ्रिस्क (जो १९७३ में फिजियोलॉजी या मेडिसिन के नोबेल पुरस्कार के तीन विजेता थे) के कार्यों से हुई थी। एथोलॉजी प्रयोगशाला और क्षेत्र विज्ञान को जोड़ती है, जिसका न्यूरोएनाटॉमी, पारिस्थिती और विकासवादी जीव विज्ञान से गहरा संबंध है ।"
+  },
+  {
+   "lang": "hi",
+   "title": "भारत में सामाजिक वानिकी",
+   "pageid": 246908,
+   "revid": 6197791,
+   "text": "सामाजिक वनीकरण का प्रमुख अर्थ है लोगों का ,लोगों के लिए, लोगों द्वारा चलाया गया कार्यक्रम\" सामाजिक वानिकी से अर्थ खाली पड़े स्थानों पर फलदार वृक्ष लगाने से है जिससे पर्यावरण की सुरक्षा के साथ-साथ ग्रामीण क्षेत्रों में रोजगार की वृद्धि हो। राष्ट्रीय कृषि आयोग ने 1976 में ईंधन, चारा लकड़ी और छोटे-मोटे वन उत्पादों की पूर्ति करने वाले पेड़ लगाने के कार्यक्रम के लिए सामाजिक वानिकी शब्द उछाला था।गरीबों के नाम पर शुरू किए गए इस कार्यक्रम में आस पास रहने वालों के लिए लगाना था । लेकिन इस संबंध में जितना दुरुपयोग सामाजिक वानिकी का हुआ है, उतना शायद ही और किसी का हुआ होगा। वन विभाग शायद सोचता ही नहीं होगा कि पेड़ आखिर किसके लिए उगाना है और क्यों लगाना है।लकड़ी देहात के काम आने के बजाय शहरी और औद्योगिक जरूरतों में ही इस्तेमाल हो रही है। इससे गांवों में रोजगार घट रहे हैं, अनाज पैदा करने योग्य जमीन कम हो रही है और जमीन पर बाहरी मालिकों का कब्जा बढ़ रहा है।"
+  },
+  {
+   "lang": "hi",
+   "title": "रूपपुर परमाणु ऊर्जा संयंत्र",
+   "pageid": 1611687,
+   "revid": 6546977,
+   "text": "रूपपुर परमाणु ऊर्जा संयंत्र** (बांग्ला: রূপপুর পারমাণবিক বিদ্যুৎ কেন্দ্র) बांग्लादेश में स्थित एक 2.4 GWe क्षमता का परमाणु ऊर्जा संयंत्र है। इसमें 1200-1200 मेगावाट की दो VVER-1200 इकाइयाँ शामिल हैं। यह संयंत्र पाबना जिले के ईश्वरदी उपजिला में पद्मा नदी के तट पर स्थित है, जो ढाका से लगभग 160 किमी उत्तर-पश्चिम में है। यह देश का पहला परमाणु ऊर्जा संयंत्र है और इसकी पहली इकाई के 2026 तक चालू होने की उम्मीद है। 2025 के अंत में अंतरराष्ट्रीय परमाणु ऊर्जा एजेंसी (IAEA) द्वारा इसकी सुरक्षा समीक्षा सफलतापूर्वक पूरी की गई थी।"
+  },
+  {
+   "lang": "hi",
+   "title": "संध्या",
+   "pageid": 9344,
+   "revid": 6653539,
+   "text": "संध्या, सन्ध्या, सायंकाल, साँझ, अथवा शाम (अंग्रेज़ी: evening) का सामान्य अर्थ सूर्य के अस्त होने और रात्रि के प्रारंभ के काल से है। संध्या से ही दिन और रात्रि दोनों के संधिकालों के नाम प्रातःकाल ( रात्रि और दिन का मध्य ) और सायंकाल (रात्रि और दिन का मध्य ) नाम हुए। प्रातःकाल की पूजा देवताओं का पोषण करती है तो सायंकाल की पूजा पित्रों का पोषण करती है।"
+  },
+  {
+   "lang": "hi",
+   "title": "मीनार-ए-पाकिस्तान",
+   "pageid": 500045,
+   "revid": 6616708,
+   "text": "मीनार-ए पाकिस्तान (उर्दू: مینارِ پاکستان) पाकिस्तान के पंजाब राज्य के लाहौर शहर में स्थित एक राष्ट्रीय स्मारक है। इसे सन् 1968 में इसे पाकिस्तान की सार्वभौमिकता तथा स्वतन्त्रता के बतौर प्रतीक बनाया गया था। इसे लाहौर में ठीक उसी स्थान पर बनाया गया है जहाँ 23 मार्च 1940 में मोहम्मद अली जिन्नाह की अध्यक्षता में आयोजित ऑल इण्डिया मुस्लिम लीग की बैठक में लाहौर संकल्पना पारित हुई थी। इसे पाकिस्तान में यादगार-ए-पाकिस्तान भी कहा जाता है। यह लाहौर के इकबाल पार्क में स्थित है। जब यह संकल्प पारित हुआ था, उस समय इस पार्क को मिण्टो पार्क कहते थे। जब लाहौर भारत का हिस्सा था। आजकल इस पार्क को इकबाल पार्क के नाम जाना जाता है।"
+  },
+  {
+   "lang": "hi",
+   "title": "स्पेस इन्वेडर्स",
+   "pageid": 1618046,
+   "revid": 6608389,
+   "text": "स्पेस इनवेडर्स (Space Invaders) टोमोहिरो निशिकाडो (Tomohiro Nishikado) द्वारा जापानी कंपनी टाइटो (Taito) के लिए विकसित और 1978 में जारी किया गया एक ऐतिहासिक आर्केड वीडियो गेम है। इसे शूटर शैली के शुरुआती और सबसे प्रभावशाली खेलों में से एक माना जाता है, जिसने वीडियो गेमिंग उद्योग को एक वैश्विक मनोरंजन उद्योग में बदलने में मुख्य भूमिका निभाई। गेमप्ले और विशेषताएँ: इस गेम में खिलाड़ी स्क्रीन के नीचे एक लेजर तोप को नियंत्रित करते हैं, जिसे क्षैतिज (horizontal) रूप से घुमाया जा सकता है। स्क्रीन के ऊपर से एलियंस की पंक्तियाँ नीचे की ओर बढ़ती हैं, जिन पर खिलाड़ी को गोलियां चलानी होती हैं। जैसे-जैसे एलियंस नष्ट होते जाते हैं, शेष एलियंस की गति तेज हो जाती है, जिससे गेम का रोमांच और बढ़ जाता है। प्रभाव और विरासत: 'स्पेस इनवेडर्स' ने अपनी अपार सफलता से दुनिया भर के आर्केड सेंटरों में तहलका मचा दिया था।"
+  },
+  {
+   "lang": "hi",
+   "title": "उत्तररामचरितम्",
+   "pageid": 49427,
+   "revid": 5182705,
+   "text": "उत्तररामचरितम् महाकवि भवभूति का प्रसिद्ध संस्कृत नाटक है, जिसके सात अंकों में राम के उत्तर जीवन की कथा है। भवभूति एक सफल नाटककार हैं। उत्तररामचरितम् में उन्होने ऐसे नायक से संबंधित इतिवृत्त का चयन किया है जो भारतीय संस्कृति की आत्मा है। इस कथानक का आकर्षण भारत के साथ साथ विदेशी जनमानस में भी सदा से रहा है और रहेगा। अपनी लेखनी चातुर्य से कवि ने राम के पत्नी परित्याग रूपी चरित्र के दोष को सदा के लिये दूर करदिया। साथ ही सीता को वनवास देने वाले राम का रुदन दिखाकर कवि ने सीता के अपमानित तथा दुःख भरे हृदय को बहुत शान्त किया हैं। साहित्य शास्त्र में जहाँ नाटकों में शृंगार अथवा वीर रस की प्रधानता का विधान है वही भवभूति ने उसके विपरीत करुण रस प्रधान नाटक लिखकर नाट्यजगत में एक अपूर्व क्रान्ति ला दी। भवभूति तो यहाँ तक कहते हैं कि करुण ही एकमात्र रस है। वही करुण निमित्त भेद से अन्य रूपों में व्यक्त हुआ है।"
+  },
+  {
+   "lang": "hi",
+   "title": "बुधिया सिंह",
+   "pageid": 106003,
+   "revid": 6643415,
+   "text": "बुधिया सिंह (जन्म 2002) भारत के ओड़िशा राज्य का एक शिशु मैराथन धावक है। लंबी दौड़ के लिए 'लिम्का बुक ऑफ वर्ल्ड रिकाडर्स' में उसका नाम सम्मिलित हो चुका है।उड़ीसा के साढ़े चार साल के मैराथन धावक बुधिया सिंह ने 65 किलोमीटर की दूरी सात घंटे और दो मिनट में तय करके नया रिकॉर्ड बनाया है. बुधिया ने मंगलवार तड़के चार बजे पुरी स्थित जगन्नाथ मंदिर के सिंहद्वार से अपनी दौड़ शुरू की और सात घंटे और दो मिनट बाद राजधानी भुवनेश्वर पहुँचे. बुधिया के कोच बिरंची दास ने बताया कि इस उम्र का कोई भी बच्चा ऐसा रिकॉर्ड नहीं बना पाया है. उन्होंने बताया कि लिम्का बुक ऑफ़ वर्ल्ड रिकॉर्ड्स के अधिकारी भी इस मौक़े पर मौजूद थे जिन्होंने इसकी पुष्टि की है कि बुधिया का नाम रिकॉर्ड बुक में दर्ज हो जाएगा. बुधिया ने जब पुरी से अपनी दौड़ शुरू की, तो बड़ी संख्या में लोग वहाँ मौजूद थे. लोगों ने बुधिया का उत्साह बढ़ाया और उसके समर्थन में नारे भी लगाए."
+  },
+  {
+   "lang": "hi",
+   "title": "खेल",
+   "pageid": 184,
+   "revid": 6657140,
+   "text": "खेल, कई नियमों एवं रिवाजों द्वारा संचालित होने वाली एक प्रतियोगी गतिविधि है। खेल सामान्य अर्थ में उन गतिविधियों को कहा जाता है, जहाँ प्रतियोगी की शारीरिक क्षमता खेल के परिणाम (जीत या हार) का एकमात्र अथवा प्राथमिक निर्धारक होती है, लेकिन यह शब्द दिमागी खेल (कुछ कार्ड खेलों और बोर्ड खेलों का सामान्य नाम, जिनमें भाग्य का तत्व बहुत थोड़ा या नहीं के बराबर होता है) और मशीनी खेल जैसी गतिविधियों के लिए भी प्रयोग किया जाता है, जिसमें मानसिक तीक्ष्णता एवं उपकरण संबंधी गुणवत्ता बड़े तत्त्व होते हैं। सामान्यतः खेल को एक संगठित, प्रतिस्पर्धात्मक और प्रशिक्षित शारीरिक गतिविधि के रूप में परिभाषित किया गया है, जिसमें प्रतिबद्धता तथा निष्पक्षता होती है। कुछ देखे जाने वाले खेल इस तरह के गेम से अलग होते है, क्योंकि खेल में उच्च संगठनात्मक स्तर एवं लाभ (जरूरी नहीं कि वह मौद्रिक ही हो) शामिल होता है।"
+  },
+  {
+   "lang": "hi",
+   "title": "लॉर्ड कॉम्बरमियर",
+   "pageid": 1617543,
+   "revid": 6617206,
+   "text": "फील्ड मार्शल स्टेपलटन कॉटन, प्रथम विस्काउंट कॉम्बरमियर (14 नवंबर 1773 – 21 फ़रवरी 1865) ब्रिटिश सेना के एक अधिकारी, राजनीतिज्ञ और औपनिवेशिक प्रशासक थे, जिन्होंने 1817 से 1820 तक बारबाडोस के गवर्नर के रूप में कार्य किया। एक सैन्य अधिकारी के रूप में, उन्होंने फ़्लैंडर्स अभियान, चौथे एंग्लो-मैसूर युद्ध और 1803 के आयरिश विद्रोह के अभियानों में भाग लिया। कॉटन ने सर आर्थर वेलेज़्ली की सेना में एक घुड़सवार ब्रिगेड की कमान संभाली, जिसके बाद प्रायद्वीपीय युद्ध के अंतिम चरणों में उन्हें घुड़सवार सेना की समग्र कमान दी गई। इसके बाद वे कमांडर-इन-चीफ़, आयरलैंड और फिर कमांडर-इन-चीफ़, भारत बने। बाद की भूमिका में उन्होंने अभेद्य माने जाने वाले भरतपुर के किले लोहागढ़ दुर्ग पर विजय प्राप्त की।"
+  },
+  {
+   "lang": "hi",
+   "title": "हरात्मक माध्य",
+   "pageid": 222326,
+   "revid": 6193383,
+   "text": "हरात्मक माध्य (harmonic mean) गणित में प्रयुक्त अनेकों माध्यों में से एक है। जब दरों का माध्य निकालना हो तो हरात्मक माध्य उपयुक्त होता हैं। धनात्मक वास्तविक संख्याओं x1, x2, ..., xn > 0 का हरात्मक माध्य H निम्नाकित प्रकार से परिभाषित किया जाता है- H=n1x1+1x2+⋯+1xn=n∑i=1n1xi=n⋅∏i=1nxi∑j=1n∏i=1nxixj. अर्थात, दी हुई संख्याओं का हरात्मक माध्य उन संख्याओं के व्युत्क्रम संख्याओं (रेसिप्रोकल्स) के समान्तर माध्य के व्युत्क्रम के बराबर होता है। हरात्मक माध्य के उपयोग :- 1. औसत गति की गणना करने के लिए 2. मूल्य आदि का औसत ज्ञात करने के लिए 3."
+  },
+  {
+   "lang": "hi",
+   "title": "सजातीय शब्द",
+   "pageid": 299568,
+   "revid": 6498617,
+   "text": "सजातीय शब्द, जिन्हें अंग्रेजी में काग्नेट (cognate) शब्द कहा जाता है , भिन्न भाषाओं के वे शब्द होते हैं जो अलग भाषाओं से होने के बावजूद एक ही प्राचीन जड़ रखते हैं। इस कारण से इन शब्दों को जिनका रूप और अर्थ अक्सर मिलता-जुलता होता है सजातीय शब्द कहते हैं, हालाँकि ये आवश्यक नहीं है कि उनका अर्थ बिल्कुल सामान हो। उदहारण के रूप में मातृ (संस्कृत), मादर (फ़ारसी), मातर (लातिन) और मदर (अंग्रेजी) का रूप सामान सा है और सब का अर्थ माँ है क्योंकि यह सारी भाषाएँ एक ही आदिम-हिन्द-यूरोपीय (Proto-Indo-European) भाषा से उपजी संतानें हैं।"
+  },
+  {
+   "lang": "bn",
+   "title": "মুলপানি ক্রিকেট স্টেডিয়াম",
+   "pageid": 1354660,
+   "revid": 8750475,
+   "text": "মুলপানি ক্রিকেট স্টেডিয়াম হল নেপালের, কাঠমান্ডুর, মুলপানিতে একটি ক্রিকেট মাঠ। এই স্টেডিয়ামে আপার ও লোয়ার ২টি মাঠ রয়েছে। আপার গ্রাউন্ড নেপাল ক্রিকেট সংস্থা (সিএএন) দ্বারা পরিচালিত হয় এবং এটি নেপাল প্রশিক্ষণ মাঠ। মাঠে প্রায় ৭ হাজার ক্ষমতা সহ মাঠের পূর্ব দিকে ভক্তদের জন্য সীমিত বসার জায়গা রয়েছে। উপরের মুলপানি মাঠ ইতোমধ্যে বেশ কয়েকটি জাতীয় পর্যায়ের টুর্নামেন্টের আয়োজন করেছে যেখানে নীচের মাঠটি নির্মাণাধীন রয়েছে।"
+  },
+  {
+   "lang": "bn",
+   "title": "রায়চুর যুদ্ধ",
+   "pageid": 954324,
+   "revid": 8745176,
+   "text": "রায়চুর যুদ্ধ হচ্ছে বিজয়নগর সাম্রাজ্য এবং বিজাপুরের সুলতানিয়ার মধ্যে সংঘটিত যুদ্ধ যা ১৫২০ খ্রিস্টাব্দে ভারতের রায়চুর শহরে শুরু হয়েছিল। যুদ্ধে বিজয়নগর বাহিনী সঠিক সিদ্ধান্তের পরিচয় দেখিয়ে বিজয়ী হয় এবং বিজাপুর শাসক পরাজিত হন এবং কৃষ্ণা নদীর অপর পাড়ে যেতে বাধ্য হয়েছিলেন। এই যুদ্ধের সুদূরপ্রসারী প্রভাব ছিল। এটি আদিল শাহের শক্তি ও মর্যাদাকে দুর্বল করেছিল এবং অন্যান্য দাক্ষিণাত্য সুলতানীদের সাথে বিজয়নগর সাম্রাজ্যের জোট গঠন করার জন্য মৈত্রী স্থাপনে সাহায্য করেছিল; তবে তালিকোটা যুদ্ধতে বিজয়নগর সাম্রাজ্যের পরাজয় ঘটে।"
+  },
+  {
+   "lang": "bn",
+   "title": "গোরক্ষপুর",
+   "pageid": 471061,
+   "revid": 8914118,
+   "text": "গোরক্ষপুর বা গোরখপুর (সংস্কৃত: गोरक्षपुरम्, প্রতিবর্ণীকৃত: গোরক্ষপুরম্, হিন্দি: गोरखपुर, প্রতিবর্ণীকৃত: গোর‍্যখ্‌পুর্) হল ভারতের উত্তরপ্রদেশ রাজ্যের গোরক্ষপুর জেলা ও গোরক্ষপুুুর বিভাগের সদর শহর, যা রাপ্তি (প্রাচীন নাম অচিরাবতী) নদীর তীরে অবস্থিত। উত্তরপ্রদেশের রাজধানী লক্ষ্ণৌ থেকে গোরক্ষপুুুর ২৭৩ কিমি পূর্বদিকে অবস্থিত। গোরক্ষপুর হিন্দু ও বৌদ্ধদের কাছে খুবই গুরুত্বপূর্ণ শহর কারণ, এখানে অনেক প্রাচীন হিন্দু ও বৌদ্ধ মন্দির অবস্থিত। তাদের মধ্যে গোরক্ষনাথ মঠ অন্যতম।"
+  },
+  {
+   "lang": "bn",
+   "title": "ব্রিটিশ ভার্জিন দ্বীপপুঞ্জে ইসলাম",
+   "pageid": 1527605,
+   "revid": 8231699,
+   "text": "ব্রিটিশ ভার্জিন দ্বীপপুঞ্জে ইসলাম একটি সংখ্যালঘু ও ক্রমবর্ধমান ধর্ম। ২০০০ সালে ব্রিটিশ ভার্জিন দ্বীপপঞ্জের মোট মুসলিম জনসংখ্য ছিল ৬০ জন, যা দেশের মোট জনসংখ্যার ০.৩০%। তবে ২০১৪ সালে এই হার ১.২ শতাংশে পৌঁছায়। ব্রিটিশ ভার্জিন দ্বীপপুঞ্জে একটি মসজিদও রয়েছে, যা আল রাহমা মসজিদ নামে পরিচিত। এছাড়াও ব্রিটিশ ভার্জিন দ্বীপপুঞ্জের ইসলামি সংস্থা নামে একটি ইসলামি সংগঠনও সক্রিয় রয়েছে। এই দ্বীপপুঞ্জে ইসলামের বিকাশ মূলত অভিবাসন, বাণিজ্য ও বৈশ্বিক সংযোগের মাধ্যমে হয়েছে।"
+  },
+  {
+   "lang": "bn",
+   "title": "এডাব্লিউএ আমেরিকা'স চ্যাম্পিয়নশিপ",
+   "pageid": 940590,
+   "revid": 7814088,
+   "text": "দ্য এডাব্লিউএ আমেরিকা'স হেভিওয়েট চ্যাম্পিয়নশিপ (বাংলাঃএডাব্লিউএ আমেরিকার ভারী ওজনশ্রেণীর শিরোপা) বিলুপ্ত পেশাদার কুস্তি সংস্থা আমেরিকান রেসলিং এসোসিয়েশন(এডাব্লিউএ) কর্তৃক ১৯৮০'র দশকে প্রবর্তিত শিরোপা ছিল। শিরোপাটি তৎকালীন এডাব্লিউএ'র অন্যতম কুস্তিগির সার্জেন্ট স্লটারের দেশপ্রেম সম্পর্কিত গল্পক্রমের জন্য তৈরী করা হয়েছিল। শিরোপাটি এডাব্লিউএ'র অতি সংক্ষিপ্ত সময় সক্রিয় থাকা শিরোপা(১৯৮৫ সালের শুরু হতে ১৯৮৬ সালের আগস্ট পর্যন্ত) হিসেবে বিবেচিত।"
+  },
+  {
+   "lang": "bn",
+   "title": "হরমীত দেসাই",
+   "pageid": 1060402,
+   "revid": 8644817,
+   "text": "হরমীত দেসাই একজন টেবিল-টেনিস খেলোয়াড়। হরমীত গুজরাতের সুরাতের অধিবাসী। অস্ট্রেলিয়ার গোল্ড কোস্টে অনুষ্ঠিত ২০১৮ কমনওয়েলথ গেমসে তিনি শরথ কমল, অ্যান্টনি অমলরাজ, সাথিয়ান জ্ঞানশেখরণ এবং সানিল শেট্টির সাথে পুরুষদের দলগত বিভাগে স্বর্ণ এবং সানিল শেট্টির সাথে পুরুষদের দ্বৈত বিভাগে ব্রোঞ্জ পদক জয় করেছেন। হরমীত দেসাই কটকের কমনওয়েলথ টেবিল টেনিস চ্যাম্পিয়নশিপ ২০১৯ সালে পুরুষদের একক বিভাগে শিরোপা জিতেছেন। ২০১৯ সালে ভারত সরকারের যুব ও ক্রীড়া মন্ত্রক তাকে অর্জুন পুরস্কারে ভূষিত করেছেন।"
+  },
+  {
+   "lang": "bn",
+   "title": "যুক্তরাজ্যের কমন্সসভার স্পিকার নির্বাচন, ১৮১৭",
+   "pageid": 1488442,
+   "revid": 7829322,
+   "text": "১৮১৭ সালের ২ জুন তারিখে যুক্তরাজ্যের কমন্সসভার স্পিকার নির্বাচন অনুষ্ঠিত হয়। বর্তমান স্পিকার চার্লস অ্যাবট অসুস্থতার কারণে পদত্যাগ করেছেন। চার্লস ম্যানার্স-সাটনকে স্যার জন নিকোল দ্বারা প্রস্তাবিত এবং ইজে লিটলটন দ্বারা সমর্থন করা হয়। চার্লস উইলিয়ামস-উইনকে উইলিয়াম ডিকিনসন প্রস্তাব করেন এবং স্যার ম্যাথিউ হোয়াইট রিডলি সমর্থন করেন। একটি বিতর্কের পরে উভয় প্রার্থী সংসদে ভাষণ দেন। \"মাননীয় চার্লস ম্যানার্স সাটন স্পিকার হিসাবে এই হাউসের চেয়ার গ্রহণ করবেন \" এই প্রস্তাবে ম্যানার্স-সাটন ৩১২-১৫২ ভোটে নির্বাচিত হন (হ্যান্সার্ড অনুযায়ী ১৫০ ভোট বিপক্ষে পরেছে)।"
+  },
+  {
+   "lang": "bn",
+   "title": "আয়াম মাসাক মেরা",
+   "pageid": 1527229,
+   "revid": 8162035,
+   "text": "আয়াম মাসাক মেরা (জাওয়ি: ‏ايم ماسق ميره‎; বাংলা: 'লাল রান্না করা মুরগি') মালয়েশীয় এবং সিঙ্গাপুরী মুরগির একটি পদ। উভয় দেশেই জনপ্রিয়, এটি একটি মুরগির মাংসের ঝোল, যা শুকনো মরিচের সাম্বলে তৈরি হয়। এটি সাধারণত বাড়িতে তৈরি করা হয়। তাই এই রেসিপির অনেক রূপ রয়েছে। মুরগির টুকরোগুলি প্রথমে হলুদ দিয়ে মেরিনেট করা হয়। তারপর সোনালী বাদামী হয়ে যাওয়া পর্যন্ত ভাজা হয় এবং ধীরে ধীরে ঝাল শুকনো মরিচ, পেঁয়াজ এবং টমেটো সস দিয়ে ব্রেইজ করা হয়। এতে কখনও কখনও মটরশুঁটি বা লবঙ্গ, স্টার অ্যানিস এবং দারচিনি গাছের ছাল যোগ করা হয় এবং এটি কুচানো কাফির লেবু পাতা এবং ধনে দিয়ে সাজানো হয়। এটি প্রায়ই টমেটো রাইসের সাথে পরিবেশন করা হয় – যা টমেটো সস বা পেস্ট, দুধ, শুকনো মসলা, এবং রসুন, পেঁয়াজ ও আদা দিয়ে রান্না করা হয়।"
+  },
+  {
+   "lang": "bn",
+   "title": "ধর্মদ্রোহিতা",
+   "pageid": 1504969,
+   "revid": 8956446,
+   "text": "ধর্মদ্রোহিতা হলো এমন কোনো বিশ্বাস বা তত্ত্ব যা প্রতিষ্ঠিত বিশ্বাস বা রীতিনীতির সাথে দৃঢ়ভাবে ভিন্ন, বিশেষ করে কোনো ধর্মীয় সংগঠনের স্বীকৃত বিশ্বাস বা ধর্মীয় আইনের সাথে। একজন ধর্মদ্রোহী হলো ধর্মদ্রোহিতার প্রবক্তা। খ্রিস্টধর্ম, ইহুদিধর্মে এবং ইসলামে ধর্মদ্রোহিতা মাঝে মাঝে বহিষ্কার থেকে মৃত্যুদণ্ড পর্যন্ত নিন্দার সম্মুখীন হয়েছে। ধর্মদ্রোহিতা ধর্মত্যাগ থেকে আলাদা, যা একজনের ধর্ম, নীতি বা কারণের সুস্পষ্ট ত্যাগ; এবং ধর্ম অবমাননা থেকে, যা ঈশ্বর বা পবিত্র জিনিস সম্পর্কে অশুভ উচ্চারণ বা কাজ। ধর্মদ্রোহবিদ্যা হলো ধর্মদ্রোহিতার বিদ্যা।"
+  },
+  {
+   "lang": "bn",
+   "title": "মিথিলা অঞ্চলের ইতিহাস",
+   "pageid": 1146731,
+   "revid": 6795337,
+   "text": "মিথিলা বা তিরহুত বা তিরাভুক্তি হল ভারতীয় উপমহাদেশে অবস্থিত ভৌগোলিক ও সাংস্কৃতিক অঞ্চল। এটি ভারতের বিহারের কিছু অংশ এবং নেপালের পূর্ব তরাইয়ের পার্শ্ববর্তী জেলা নিয়ে গঠিত। স্থানীয় ভাষাটি মৈথিলী নামে পরিচিত এবং এর ভাষাভাষীদের মৈথিল বলা হয়। মিথিলা অঞ্চলের বেশিরভাগ অংশই আধুনিক ভারতের মধ্যে পড়ে, বিশেষ করে বিহার রাজ্যে। মিথিলা উত্তরে হিমালয় এবং দক্ষিণে, পশ্চিমে এবং পূর্বে যথাক্রমে গঙ্গা, গণ্ডকী ও মহানন্দা নদী দ্বারা বেষ্টিত। এটি নেপালের দক্ষিণ-পূর্ব তরাই পর্যন্ত বিস্তৃত। এই অঞ্চলটিকে তিরাভুক্তি নামেও ডাকা হত, তিরহুতের প্রাচীন নাম।"
+  },
+  {
+   "lang": "bn",
+   "title": "কারাবাখ খানাত",
+   "pageid": 985072,
+   "revid": 9241102,
+   "text": "করাবাগ খানাত (ফার্সি: خانات قره‌باغ - Xānāt ই Qarebāq, আজারবাইজানি: Qarabağ xanlığı ) করাবাগ এবং আশেপাশের অঞ্চলে ইরানী প্রভাবের অধীনে প্রায় ১৭৪৮ সালে প্রতিষ্ঠিত আধুনিক আর্মেনিয়া এবং আজারবাইজান অঞ্চলের একটি আধা-স্বাধীন তুর্কি খানাত ছিল। কাঠামোর দিক থেকে, করাবাগ খানাত ছিল ইরানি রাজত্বের একটি ক্ষুদ্র সংস্করণ। ঊনবিংশ শতাব্দীর শেষ অবধি করাবাগের প্রশাসনিক ও সাহিত্যিক ভাষা ছিল ফার্সি, আরবি শুধুমাত্র ধর্মীয় অধ্যয়নের জন্য ব্যবহৃত হত, যদিও এই অঞ্চলের বেশিরভাগ মুসলমান তুর্কি উপভাষায় কথা বলত। এটি জোয়ানশিরের সদস্যদের দ্বারা পরিচালিত হত, যারা মূলত তুর্কি উপজাতি এই অঞ্চলের নিম্নভূমিতে বাস করত। ১৭৪৭ সালে, জোয়ানশির প্রধান পানাহ আলী খান ইরানী শাহ (রাজা) নাদের শাহের (রাজত্বকাল ১৭৩৬-১৭৪৭) মৃত্যুর পরে উদ্ভূত অস্থিরতাকে পুঁজি করে করাবাগের বেশিরভাগ অংশ দখল করেন।"
+  },
+  {
+   "lang": "bn",
+   "title": "রাফা মারিন",
+   "pageid": 1599577,
+   "revid": 8795905,
+   "text": "রাফায়েল মারিন সামোরা (স্পেনীয়: Rafa Marín, স্পেনীয় উচ্চারণ: [ˈrafa maˈɾin]; জন্ম: ১৯ মে ২০০২; রাফা মারিন নামে সুপরিচিত) হলেন একজন স্পেনীয় পেশাদার ফুটবল খেলোয়াড়। তিনি বর্তমানে স্পেনের পেশাদার ফুটবল লিগের শীর্ষ স্তর লা লিগার ক্লাব ভিয়ারিয়ালের হয়ে রক্ষণভাগের খেলোয়াড় হিসেবে খেলেন। তিনি মূলত কেন্দ্রীয় রক্ষণভাগের খেলোয়াড় হিসেবে খেলেন। ২০১৯ সালে, মারিন স্পেন অনূর্ধ্ব-১৭ দলের হয়ে স্পেনের বয়সভিত্তিক পর্যায়ে অভিষেক করেছিলেন।"
+  },
+  {
+   "lang": "bn",
+   "title": "প্রেমলতা সিংহ",
+   "pageid": 1114113,
+   "revid": 8837221,
+   "text": "প্রেমলতা সিংহ (জন্ম: ১৫ জানুয়ারি ১৯৫০) হরিয়ানার উচানা কালান বিধানসভা কেন্দ্র থেকে ২০১৪ সালে বিজেপির সদস্য হয়ে ১৩তম হরিয়ানা বিধানসভায় নির্বাচিত হন। প্রেমলতা ১৯৭০ সালের ৯ জুনে বীরেন্দ্র সিংহকে বিয়ে করেন। বীরেন্দ্র সিংহ জুলাই ২০১৬ থেকে এপ্রিল ২০১৯ পর্যন্ত নরেন্দ্র মোদীর নেতৃত্বাধীন এনডিএ সরকারের কেন্দ্রীয় ইস্পাত মন্ত্রী এবং গ্রামীণ উন্নয়ন মন্ত্রী হিসাবে দায়িত্ব পালন করেন। তার ছেলে ব্রিজেন্দ্র সিংহ আগে একজন আমলা ছিলেন যিনি ১৯৯৮ ব্যাচের একজন আইএএস অফিসার হিসাবে কাজ করেছেন এবং ২১ বছর হরিয়ানায় চাকুরি করেছেন। তিনি ২০১৯ সালের ভারতীয় সাধারণ নির্বাচনে হিসার লোকসভা কেন্দ্র থেকে সংসদ সদস্য নির্বাচিত হন।"
+  },
+  {
+   "lang": "bn",
+   "title": "তুংকুয়ান",
+   "pageid": 697165,
+   "revid": 8313571,
+   "text": "তুংকুয়ান দক্ষিণ চীনের কেন্দ্রীয় কুয়াংতুং প্রদেশে একটি প্রিফেকচার-স্তরীয় শহর। এটি পার্ল নদী ব-দ্বীপের একটি গুরুত্বপূর্ণ শিল্প শহর। তুংকুয়ান শহরের উত্তরে রয়েছে প্রদেশের রাজধানী কুয়াংচৌ, উত্তরপূর্বে হুইচৌ দক্ষিণে শেনচেন এবং পশ্চিমে পার্ল নদী। এটি ২০১০ সালের আদমশুমারিতে ৪৪.৭৮ মিলিয়ন অধিবাসীর সাথে \"পার্ল রিভার ডেল্টা মেগাসাসিটি\"র অংশ। মেগাসিটিটি ১৭,৫৭৩ বর্গ কিলোমিটার (৬,৭৮৫ বর্গ মাইল) এলাকা জুড়ে নয়টি পৌরসভা (মাকাও সহ) জুড়ে ছড়িয়ে রয়েছে। তুংকুয়ানের শহর প্রশাসন সরাসরি বিদেশী বিনিয়োগের জন্য বিশেষ করে প্রগতিশীল বলে মনে করা হয়। তুংকুয়ান শহরটি ৬৫.৫৪ বিলিয়ন মার্কিন ডলারের রপ্তানি বাণিজ্যে সাথে চীনের শহরগুলোর মধ্যে শেনচেন, সাংহাই এবং সুচৌ পরেই অবস্থান করছে। এই শহরেই রয়েছে বিশ্বের বৃহত্তম শপিংমল, যা সাউথ চায়না মল নামে পরিচিত। যদিও শহরটি ভৌগোলিকভাবে ও সাংস্কৃতিকভাবে ক্যান্টোনিজ এবং সেইসাথে ফেংক্কাং এবং ছিংশি প্রেফেকচারগুলো সাংস্কৃতিকভাবে হাক্কা।"
+  },
+  {
+   "lang": "bn",
+   "title": "ডাব্লিউডাব্লিউই পেব্যাক",
+   "pageid": 471737,
+   "revid": 8608510,
+   "text": "ডাব্লিউডাব্লিউই পেব্যাক (; ইংরেজি: WWE Payback) হলো একটি পেশাদার কুস্তি অনুষ্ঠান, যা মার্কিন যুক্তরাষ্ট্রের কানেটিকাটের স্ট্যামফোর্ড ভিত্তিক মার্কিন পেশাদার কুস্তি প্রচারণা ডাব্লিউডাব্লিউই দ্বারা আয়োজিত হয়। ডাব্লিউডাব্লিউই ২০১৩ সালে পেব্যাকের প্রথম অনুষ্ঠানটি আয়োজন করেছিল এবং তার পর থেকে এর ৬টি সংস্করণ (২০২০ সাল পর্যন্ত) অনুষ্ঠিত হয়েছে। ডাব্লিউডাব্লিউই পেব্যাকের মূল অনুষ্ঠানটি প্রতি-দর্শনে-পরিশোধে (পিপিভি) প্রচার করার পাশাপাশি ডাব্লিউডাব্লিউই নেটওয়ার্কেও প্রচার করে থাকে। এই অনুষ্ঠানের শুরুর দিকে ম্যাচগুলোতে মূলত নিম্ন-স্তরের চ্যাম্পিয়নশিপের জন্য এবং শেষের দিকে ম্যাচগুলোতে শীর্ষ-স্তরের চ্যাম্পিয়নশিপের জন্য কুস্তিগিররা প্রতিদ্বন্দ্বিতা করেন।"
+  },
+  {
+   "lang": "bn",
+   "title": "সহায়ক জিপিএস",
+   "pageid": 956851,
+   "revid": 7890950,
+   "text": "অ্যাসিস্টেড জিপিএস বা অগমেন্টেড জিপিএস (সাধারণত এ-জিপিএস বলা হয় (ইংরেজিতে A-GPS অথবা aGPS)) একটি সিস্টেম যা প্রায়শই প্রারম্ভিক কার্যকারিতা উন্নত করে। যেমন, একটি স্যাটেলাইট-ভিত্তিক পজিশনিং সিস্টেম জিপিএস-এর টাইম-টু-ফার্স্ট-ফিক্স (টিটিএফএফ)। জিপিএস-সক্ষম সেলুলার ফোনগুলির সাথে এ-জিপিএস ব্যাপকভাবে ব্যবহৃত হয়, কারণ মার্কিন যুক্তরাষ্ট্র এফসিসির ৯১১ প্রয়োজনীয়তার মাধ্যমে জরুরি ফোন প্রেরণের জন্য সেল ফোন অবস্থানের ডেটা উপলব্ধ করার জন্য এর বিকাশ ত্বরান্বিত হয়েছিল।"
+  },
+  {
+   "lang": "bn",
+   "title": "লুইস বুনিউয়েল",
+   "pageid": 9354,
+   "revid": 8515875,
+   "text": "লুইস বুনিউয়েল (স্পেনীয় ভাষায় Luis Buñuel Portolés লুইস্‌ বুনিউয়েল্‌ পোর্তোলেস্‌) (ফেব্রুয়ারি ২২, ১৯০০ – জুলাই ২৯, ১৯৮৩) স্পেনীয় চলচ্চিত্র পরিচালক ও পরাবাস্তববাদী শিল্পকলা আন্দোলনের নেতা। তিনি সাধারণত মেক্সিকো ও ফ্রান্সে কাজ করতেন, কিন্তু তিনি নিজের দেশ ছাড়াও যুক্তরাষ্ট্রে কাজ করেছেন। তাকে চলচ্চিত্রের ইতিহাসের একজন গুরুত্বপূর্ণ চলচ্চিত্র পরিচালক মনে করা হয়। মার্কিন পত্রিকা দ্য নিউ ইয়র্ক টাইমসে বুনিউয়েলের মৃত্যুসংবাদে লেখা হয় যে তিনি \"একজন প্রথাবিরোধী, নীতিবাদী ও বিপ্লবী ব্যক্তি যিনি তাঁর যৌবনে আভঁ-গার্দ অধিবাস্তববাদ আন্দোলনের একজন নেতা এবং এর অর্ধ শতাব্দী পরে একজন আধিপত্য বিস্তারকারী আন্তর্জাতিক চলচ্চিত্র পরিচালক ছিলেন।\" বুনিউয়েলের প্রথম চলচ্চিত্রটি ছিল আ শিয়াঁ অঁদালু নামের একটি নির্বাক চলচ্চিত্র; এটিকে মার্কিন চলচ্চিত্র সমালোচক রজার এবার্ট \"সর্বকালের সবচেয়ে বিখ্যাত স্বল্পদৈর্ঘ্য\" আখ্যা দেন।"
+  },
+  {
+   "lang": "bn",
+   "title": "দ্য সেভেন ওয়ার্কস অব মার্সি",
+   "pageid": 1673780,
+   "revid": 9324238,
+   "text": "দ্য সেভেন ওয়ার্কস অব মার্সি (The Seven Works of Mercy, ইতালীয়: Sette opere di Misericordia), যা দ্য সেভেন অ্যাক্টস অব মার্সি (The Seven Acts of Mercy) নামেও পরিচিত, হলো ইতালীয় চিত্রকর কারাভাজ্জোর আনুমানিক ১৬০৭ সালের একটি তৈলচিত্র। চিত্রকর্মটিতে প্রচলিত ক্যাথলিক বিশ্বাসের সাতটি শারীরিক করুণার কাজ চিত্রিত হয়েছে, যা অন্যদের বস্তুগত প্রয়োজন মেটানোর সাথে সম্পর্কিত একগুচ্ছ সহানুভূতিশীল কর্ম। চিত্রকর্মটি নাপোলির পিও মন্তে দেল্লা মিজেরিকর্দিয়া গির্জার জন্য নির্মিত হয়েছিল এবং এটি এখনো সেখানেই সংরক্ষিত রয়েছে। মূলত গির্জার চারপাশে সাতটি পৃথক প্যানেলে এটি অঙ্কনের পরিকল্পনা ছিল, তবে কারাভাজ্জো করুণার সাতটি কাজকেই একটিমাত্র বিন্যাসে একত্রিত করেন, যা গির্জার বেদিচিত্রে পরিণত হয়। প্রথম তলার \"ইল কোরেত্তো\" (ছোট কোয়ার) থেকে চিত্রকর্মটি সবচেয়ে ভালোভাবে দেখা যায়।"
+  },
+  {
+   "lang": "bn",
+   "title": "জঁ থিয়েরি লাজার",
+   "pageid": 1424018,
+   "revid": 9251474,
+   "text": "জঁ থিয়েরি লাজার আমানি (ফরাসি: Jean Thierry Lazare; জন্ম: ৭ মার্চ ১৯৯৮; জঁ থিয়েরি লাজার নামে সুপরিচিত) হলেন একজন আইভোরীয় পেশাদার ফুটবল খেলোয়াড়। তিনি বর্তমানে বেলজীয় ক্লাব সেঁ-জিল এবং কোত দিভোয়ার জাতীয় দলের হয়ে মধ্যমাঠের খেলোয়াড় হিসেবে খেলেন। তিনি মূলত কেন্দ্রীয় মধ্যমাঠের খেলোয়াড় হিসেবে খেললেও মাঝেমধ্যে আক্রমণাত্মক মধ্যমাঠের খেলোয়াড় অথবা রক্ষণাত্মক মধ্যমাঠের খেলোয়াড় হিসেবে খেলেন। ২০১৭ সালে, লাজার কোত দিভোয়ার অনূর্ধ্ব-২০ দলের হয়ে কোত দিভোয়ারের বয়সভিত্তিক পর্যায়ে অভিষেক করেছিলেন। প্রায় দুই বছর যাবত কোত দিভোয়ারের বয়সভিত্তিক দলের হয়ে খেলার পর, তিনি ২০২২ সালে কোত দিভোয়ারের হয়ে আন্তর্জাতিক পর্যায়ে অভিষেক করেছেন; কোত দিভোয়ারের জার্সি গায়ে তিনি এপর্যন্ত ৪ ম্যাচে ১টি গোল করেছেন।"
+  },
+  {
+   "lang": "bn",
+   "title": "মৃত্তিকা ফলক",
+   "pageid": 335104,
+   "revid": 6000507,
+   "text": "প্রাচীন নিকট পূর্বে, ক্লে ট্যাবলেট (আক্কাদিয়ান ফ্লুরোপ্পু(এম) 𒁾) লেখার একটি মাধ্যম হিসাবে ব্যবহৃত হয়েছিল, বিশেষত কিউনিফর্ম, ব্রোঞ্জ যুগ এবং লৌহ যুগে লেখার জন্য এটি অনেক জনপ্রিয় একটি মাধ্যম ছিল। কিউনিফর্ম অক্ষরগুলি একটি ভেজা মাটির ট্যাবলেটে একটি দিয়ে ছাপানো হয়েছিল স্টাইলাস প্রায়শই তৈরি রিড (রিড পেন). একবার উপর লিখিত, অনেক ট্যাবলেট ভঙ্গুর অবশিষ্ট, সূর্য বা বাতাসে শুকনো ছিল. পরে, এই অপ্রয়োজনীয় মাটির ট্যাবলেটগুলি জলে ভিজিয়ে নতুন পরিষ্কার ট্যাবলেটগুলিতে পুনর্ব্যবহার করা যেতে পারে অন্যান্য ট্যাবলেট, একবার লেখা, গরম বহিস্কার করা হয় ভাটা অথবা সেই মিসকীন, অভাবগ্রস্ততা যাকে ধূলি লুণ্ঠিত ও লাঞ্ছিত অবমানিত করেছে; এই সংগ্রহ ক্লে নথি প্রথম আর্কাইভ গঠিত. তারা প্রথম রুট ছিল লাইব্রেরি. দশ লিখিত ট্যাবলেট হাজার হাজার, অনেক টুকরা সহ, মধ্যপ্রাচ্যে পাওয়া গেছে. মধ্যে মিনোয়ান/মাইসেনিয়ান সভ্যতা, জীবিত লেখা প্রধানত সেই ট্যাবলেট যা অ্যাকাউন্টিংয়ের জন্য ব্যবহৃত হয়েছিল."
+  },
+  {
+   "lang": "bn",
+   "title": "মাহমুদ হাসান দেওবন্দির ছাত্রদের তালিকা",
+   "pageid": 980257,
+   "revid": 9346809,
+   "text": "শায়খুল হিন্দ নামে খ্যাত মাহমুদ হাসান দেওবন্দি ছিলেন দারুল উলুম দেওবন্দের প্রথম ছাত্র এবং এর প্রতিষ্ঠাতা মুহাম্মদ কাসেম নানুতুবির প্রধান তিন ছাত্রের একজন। তিনি ১৯২০ সালে আলিগড়ে অবস্থিত জামিয়া মিলিয়া ইসলামিয়ার ভিত্তিপ্রস্থর অনুষ্ঠানে সভাপতিত্ব করেন। তিনি উর্দু ভাষায় তাফসীরে উসমানী রচনা করেছিলেন যা কুরআনের অন্যতম প্রামাণ্য দক্ষিণ এশীয় অনুবাদ হিসেবে বিবেচিত হয়েছে। প্রফেসর ইব্রাহিম মূসা, মাহমুদ হাসান দেওবন্দির ছাত্রদের বিষয়ে মন্তব্য করেছেন তাঁর ছাত্ররা মাদ্রাসা নেটওয়ার্কে জনপ্রিয়তা অর্জন করে এবং দক্ষিণ এশিয়ার জনজীবনে ধর্মীয় পাণ্ডিত্য, রাজনীতি এবং প্রতিষ্ঠান গঠনসহ বিভিন্ন ক্ষেত্রে অবদান রাখে।"
+  },
+  {
+   "lang": "bn",
+   "title": "বন্দিনী (চলচ্চিত্র)",
+   "pageid": 900893,
+   "revid": 9185844,
+   "text": "বন্দিনী হল বিমল রায় পরিচালিত ও প্রযোজিত ১৯৬৩ সালের হিন্দি ভাষার নাট্য চলচ্চিত্র। এটি জরাসন্ধ রচিত বাংলা উপন্যাস তামসী অবলম্বনে নির্মিত। এতে শ্রেষ্ঠাংশে অভিনয় করেন নূতন, অশোক কুমার ও ধর্মেন্দ্র। চলচ্চিত্রটিতে একজন নারী কয়েদীর গল্প বর্ণিত হয়েছে, যে খুনের অপরাধে যাবজ্জীবন কারাদণ্ড ভোগ করছে। বন্দিনী ১৯৬৩ সালের দশম সর্বোচ্চ আয়কারী চলচ্চিত্র এবং বক্স অফিসে 'সেমি হিট' হিসেবে ঘোষিত হয়। চলচ্চিত্রটি সমাদৃত হয় এবং শ্রেষ্ঠ চলচ্চিত্র ও শ্রেষ্ঠ পরিচালকসহ ছয়টি বিভাগে ফিল্মফেয়ার পুরস্কার অর্জন করে। চলচ্চিত্রটি ১৯৬০-এর দশকের মাইলফলক চলচ্চিত্র হিসেবে গণ্য, বিশেষ করে এটি পরিচালক বিমল রায়ের সর্বশেষ পূর্ণদৈর্ঘ্য চলচ্চিত্র।"
+  },
+  {
+   "lang": "bn",
+   "title": "ফিরান",
+   "pageid": 1033716,
+   "revid": 9195266,
+   "text": "ফিরান বা ফেরান হল কাশ্মীর উপত্যকায় পুরুষ এবং স্ত্রী উভয়ের পরিধানযোগ্য ঐতিহ্যবাহী পোশাক। ফিরান দুটি আলখাল্লা জাতীয় পোশাক নিয়ে গঠিত, একটি অপরটির উপরে থাকে। ঐতিহ্যবাহী ফিরান পায়ের পাতা পর্যন্ত প্রসারিত থাকে, যেটি ১৯ শতকের শেষের দিক পর্যন্ত জনপ্রিয় ছিল। তবে, ফিরানের একটি অপেক্ষাকৃত আধুনিক প্রকরণ হাঁটুর নিচে পর্যন্ত প্রসারিত থাকে, এটি আফগানিস্তানে পরিহিত পোশাকের ধরনে একটি সুথানের (শালওয়ারের ঢিলে ঢালা রূপ) ওপর পরা হয়। সুথানের ওপর দীর্ঘ ফিরান পরিধান করা ঐচ্ছিক, কারণ ঐতিহ্য অনুযায়ী ফিরানের সাথে কোন নিম্নাঙ্গের পোশাক পরা হয় না। চিরায়ত ফিরানগুলি পাশের দিকে কাটা থাকেনা। কিছু সূত্র অনুযায়ী, ১৫৮৬ সালে মুঘল সম্রাট আকবর উপত্যকাটি জয় করার পর সেখানে ফিরান পোশাকটি চালু করা হয়েছিল। গ্রীষ্মে, সুতোর তৈরি ফিরান ব্যবহার করা হয়, কিন্তু শীতকালে ব্যবহারের ফিরান পশম দিয়ে তৈরি হয়, বিশেষত তুষারপাতের সময় শরীরকে ঢেকে রাখা এবং ঠান্ডা থেকে রক্ষা করা এর কাজ।"
+  },
+  {
+   "lang": "bn",
+   "title": "ঈশ্বরের পুত্র",
+   "pageid": 1151718,
+   "revid": 9288512,
+   "text": "ঐতিহাসিকভাবে, অনেক শাসকই ঈশ্বরের পুত্র, দেবপুত্র বা স্বর্গের পুত্র এ ধরনের উপাধি ধারণ করেছেন। \"ঈশ্বরের পুত্র\" শব্দটি হিব্রু বাইবেলে ঈশ্বরের সাথে বিশেষ সম্পর্কযুক্ত মানুষদের উল্লেখ করার জন্য ভিন্নার্থে ব্যবহৃত হয়েছে। এক্সোডাসে, ইস্রায়েল জাতিকে ঈশ্বরের প্রথমজাত পুত্র বলা হয়েছে। সুলাইমানকেও \"ঈশ্বরের পুত্র\" বলা হয়েছে। ফেরেশতা, ন্যায়পরায়ণ এবং ধার্মিক ব্যক্তি এবং ইস্রায়েলের রাজাদের সবাইকে ঈশ্বরের পুত্র বলা হয়েছে। খ্রিস্টান বাইবেলের নিউ টেস্টামেন্টে, \"ঈশ্বরের পুত্র\" শব্দটি অনেক ক্ষেত্রে ঈসার ব্যাপারে প্রয়োগ করা হয়েছে। দুটি জায়গায় ঈসাকে স্বর্গ থেকে কথা বলা একটি কণ্ঠের দ্বারা ঈশ্বরের পুত্র হিসেবে স্বীকৃতি দেয়া হয়। ঈসা প্রত্যক্ষ ও পরোক্ষভাবে নিজেকে ঈশ্বরের পুত্র হিসাবে বর্ণনা করেছেন। নিউ টেস্টামেন্টে বর্ণিত বিভিন্ন মহান ব্যক্তিরাও তাকে ঈশ্বরের পুত্র হিসাবে বর্ণনা করেছেন এবং তার অনুসারীদের বলা হয়েছে \"ঈশ্বরের পুত্রগণ\"।"
+  },
+  {
+   "lang": "bn",
+   "title": "৭ জমাদিউল আউয়াল",
+   "pageid": 1626745,
+   "revid": 9284133,
+   "text": "৭ জমাদিউল আউয়াল হলো ইসলামি বর্ষপঞ্জির পঞ্চম মাস জমাদিউল আউয়ালের সপ্তম দিন, যা হিজরি চান্দ্র বর্ষপঞ্জি অনুযায়ী বছরের ১২৫তম দিন। তবে যদি রবিউস সানি মাস ৩০ দিনে পূর্ণ হয়, তাহলে এটি বছরের ১২৬তম দিন হিসেবে গণ্য হয়। আর যদি সফর ও রবিউস সানি উভয়ই ৩০ দিন পূর্ণ করে, তাহলে এটি বছরের ১২৭তম দিন হবে। এই দিনের পর হিজরি বছর শেষ হতে আরো ২২৯ অথবা ২৩০ দিন অবশিষ্ট থাকে, যা পূর্ববর্তী মাসগুলোর দৈর্ঘ্যের উপর নির্ভর করে পরিবর্তিত হতে পারে।"
+  },
+  {
+   "lang": "bn",
+   "title": "চেতনা গালা সিনহা",
+   "pageid": 1521834,
+   "revid": 8028692,
+   "text": "চেতনা গালা সিনহা (জন্ম ১৯৫৮) একজন ভারতীয় সামাজিক উদ্যোক্তা যিনি ভারতের গ্রামীণ এলাকায় নারীদের ক্ষমতায়নের জন্য উদ্যোক্তা দক্ষতা, জমি এবং উৎপাদনের উপায় অধিগত করার শিক্ষা দেওয়ার মাধ্যমে কাজ করছেন। ২০১৮ সালের জানুয়ারিতে সুইজারল্যান্ডের দাভোসে বিশ্ব অর্থনৈতিক ফোরামের ৪৮তম বার্ষিক সভায় সভাপতিত্ব করেন চেতনা সিনহা এবং আরও ছয়জন মহিলা। চেতনা সিনহাকে নারীদের জন্য ভারতের সর্বোচ্চ বেসামরিক পুরস্কার নারী শক্তি পুরস্কারে ভূষিত করা হয়েছে। তিনি ব্রিকস মহিলা ব্যবসায়িক জোটের সদস্য এবং জার্মানির জি৭ প্রেসিডেন্সির সময় নিযুক্ত লিঙ্গ সমতা উপদেষ্টা পরিষদের (২০২২) সদস্যও। ১৯৯৭ সালে, তিনি মন দেশি মহিলা সহকারি ব্যাংক প্রতিষ্ঠা করেন - যা গ্রামীণ মহিলাদের জন্য এবং তাদের দ্বারা পরিচালিত ভারতের প্রথম ব্যাংক। মন দেশি ব্যাংকের ১,০০,০০০ অ্যাকাউন্টধারী ছিল এবং তারা ২০১৮ সালে মহিলা ক্ষুদ্র-উদ্যোক্তাদের সহায়তার জন্য US$৫০ মিলিয়নের বেশি ঋণ দিয়েছিল।"
+  },
+  {
+   "lang": "bn",
+   "title": "আফগান মহিলা পরিষদ",
+   "pageid": 1081575,
+   "revid": 7090640,
+   "text": "আফগান মহিলা পরিষদ (এডব্লিউসি) (মহিলা পরিষদ নামেও পরিচিত) আফগানিস্তানে একটি মহিলা সংগঠন ছিল। এটি একটি অলাভজনক সংস্থা ছিল যারা আফগান নারী ও শিশুদের জীবনযাত্রার উন্নতির পাশাপাশি মানবাধিকার সম্পর্কে সচেতনতা বৃদ্ধির মাধ্যমে তাদের সহায়তা করার চেষ্টা করেছিল। ১৯৯০ সালে আফগানিস্তানের ডেমোক্রেটিক উইমেন্স অর্গানাইজেশন বিলুপ্ত করা হয় কারণ এটি এমন এক সময়ের মধ্যে খুব মার্কসবাদী রাজনৈতিক বলে বিবেচিত হয় যখন রাষ্ট্রপতি নাজিবুল্লাহ ইসলামিক প্রতিরোধকে উৎসাহিত করতে চেয়েছিলেন, এবং আফগান মহিলা কাউন্সিলের সাথে প্রতিস্থাপিত হন, যা আরও অরাজনৈতিক মহিলা সংগঠন ছিল। ১৯৮৯ সাল পর্যন্ত সংগঠনের নেতা ছিলেন মাসুমা এসমতি-ওয়ার্দাক, ওয়ার্দাক পিপলস ডেমোক্রেটিক পার্টি অফ আফগানিস্তানের (পিডিপিএ) সদস্য ছিলেন না এবং ১৯৯১ সালে তিনি শিক্ষা মন্ত্রী হন। সংগঠনটি পরিচালনা করেছিলেন ওয়ার্দাক এবং আট জন মহিলার একটি কর্মী। এই কর্মীদের মধ্যে কয়েকজন পিডিপিএ-র সদস্যও ছিলেন।"
+  },
+  {
+   "lang": "bn",
+   "title": "ড্রাগন লেডি",
+   "pageid": 1505671,
+   "revid": 8913323,
+   "text": "ড্রাগন লেডি বলতে সাধারণত এমন নারীদের বোঝানো হয় যারা কিছু পূর্ব এশীয় এবং মাঝে মাঝে দক্ষিণ এশীয় এবং/অথবা দক্ষিণ-পূর্ব এশীয় নারীদের একটি বাঁধাধরা হিসাবে শক্তিশালী, প্রতারক, আধিপত্যবাদী, রহস্যময় এবং প্রায়শই যৌন লোভনীয়। অভিনেত্রী আনা মে ওং- এর চরিত্রে অনুপ্রাণিত হয়ে, শব্দটি এসেছে কমিক স্ট্রিপ টেরি অ্যান্ড দ্য পাইরেটসের মহিলা ভিলেন থেকে। এটি এশিয়ার নির্দিষ্ট অঞ্চলের শক্তিশালী নারীদের পাশাপাশি এশীয় এবং এশীয় মার্কিন চলচ্চিত্র অভিনেত্রীদের জন্য প্রয়োগ করা হয়েছে। বাঁধাধরা সমাজতাত্ত্বিক সাহিত্যের একটি বড় পরিমাণ তৈরি করেছে। \"ড্রাগন লেডি\" কখনও কখনও এমন ব্যক্তিদের জন্য প্রয়োগ করা হয় যারা ১৯৩০-এর দশকে এই শব্দটি মার্কিন অপশব্দের অংশ হওয়ার আগে বেঁচে ছিলেন। নারীদের বর্ণনা করার জন্য ব্যবহৃত দুটি প্রধান বাঁধাধরা ধরনের একটি হচ্ছে \"ড্রাগন লেডি\", অন্যটি \"লোটাস ব্লুসুমস\"। লোটাস ব্লুসম ড্রাগন লেডির বিপরীত, তাদের চরিত্রটি অতি-যৌন ও বশ্যতাপূর্ণ।"
+  },
+  {
+   "lang": "bn",
+   "title": "বিবেক রাজদান",
+   "pageid": 954280,
+   "revid": 8237287,
+   "text": "বিবেক রাজদান (; হিন্দি: विवेक राज़दान; জন্ম: ২৫ আগস্ট, ১৯৬৯) দিল্লি এলাকায় জন্মগ্রহণকারী ক্রিকেট কোচ ও ধারাভাষ্যকার এবং সাবেক ভারতীয় আন্তর্জাতিক ক্রিকেটার। ভারত ক্রিকেট দলের অন্যতম সদস্য ছিলেন তিনি। ১৯৮০-এর দশকের শেষার্ধ্বে সংক্ষিপ্ত সময়ের জন্যে ভারতের পক্ষে আন্তর্জাতিক ক্রিকেটে অংশগ্রহণ করেছেন। ঘরোয়া প্রথম-শ্রেণীর ভারতীয় ক্রিকেটে দিল্লি ও তামিলনাড়ু দলের প্রতিনিধিত্ব করেন। দলে তিনি মূলতঃ ডানহাতি ফাস্ট-মিডিয়াম বোলার হিসেবে খেলতেন। এছাড়াও, ডানহাতে নিচেরসারিতে ব্যাটিং করতেন তিনি।"
+  },
+  {
+   "lang": "bn",
+   "title": "কালা পানি (১৯৫৮-এর চলচ্চিত্র)",
+   "pageid": 1389478,
+   "revid": 9185812,
+   "text": "কালা পানি রাজ খোসলা পরিচালিত ১৯৫৮ সালের ভারতীয় হিন্দি ভাষার থ্রিলার চলচ্চিত্র। এটি প্রযোজনা করেছেন দেব আনন্দ। এটি উত্তম কুমার ও ছবি বিশ্বাস অভিনীত ১৯৫৫ সালের বাংলা ভাষার চলচ্চিত্র সবার উপরে-এর পুনর্নির্মাণ, যা মূলত এ. জে. ক্রোনিনের ১৯৫৩ সালের বিয়ন্ড দিস প্লেস উপন্যাস অবলম্বনে নির্মিত। এতে শ্রেষ্ঠাংশে অভিনয় করেছেন দেব আনন্দ, মধুবালা ও নলিনী জয়বন্ত। চলচ্চিত্রটির সঙ্গীতায়োজন করেছেন শচীন দেববর্মণ এবং গীত লিখেছেন মজরূহ সুলতানপুরি। ১৯৫৮ সালের ৯ই মে মুক্তির পর চলচ্চিত্রটি ব্যবসায়িক এবং সমালোচনার দিক থেকে সফল হয় এবং প্রধান চরিত্রে অভিনয়শিল্পীরা তাদের অভিনয়ের জন্য বিপুল প্রশংসিত হন। ৬ষ্ঠ ফিল্মফেয়ার পুরস্কারে চলচ্চিত্রটি শ্রেষ্ঠ অভিনেতা ও শ্রেষ্ঠ পার্শ্ব অভিনেত্রী বিভাগে দুটি পুরস্কার লাভ করে।"
+  },
+  {
+   "lang": "bn",
+   "title": "রচনা বন্দ্যোপাধ্যায়",
+   "pageid": 401383,
+   "revid": 9290885,
+   "text": "রচনা বন্দ্যোপাধ্যায় (বাংলা উচ্চারণ: [ˈrɔt͡ʃonaˑ ˈbɔnd̪opad̪ʱːae̯]; জন্মনাম: ঝুমঝুম বন্দ্যোপাধ্যায়; জন্ম: ২রা অক্টোবর ১৯৭২) একজন ভারতীয় বাঙালি অভিনেত্রী, যিনি বাংলা এবং ওড়িয়া চলচ্চিত্রে অভিনয় করেন। এছাড়া তিনি দক্ষিণ ভারতের অনেক চলচ্চিত্রে অভিনয় করেছেন। তিনি জি বাংলায় আপাতবাস্তব অনুষ্ঠান দিদি নাম্বার ১ সঞ্চালনা করেন। উনি ২০২৪ সালে হুগলি লোকসভায় সংসদ সদস্য নির্বাচিত হয়েছেন। তৃণমূল কংগ্রেস দলের পক্ষ থেকে। ১৯৯১ সালে, মিস ক্যালকাটা খেতাব জিতে নেন রচনা। চলচ্চিত্রে অভিষেক হয় তাপস পালের বিপরীতে দান প্রতিদান (১৯৯৩) ছবিতে।"
+  },
+  {
+   "lang": "bn",
+   "title": "কাম্বালা",
+   "pageid": 1032370,
+   "revid": 9212552,
+   "text": "কাম্বালা হল একটি বার্ষিক মহিষের দৌড় প্রতিযোগিতা, যা দক্ষিণ-পশ্চিম ভারতের কর্ণাটক রাজ্যে অনুষ্ঠিত হয়। ঐতিহ্যগতভাবে এটি স্থানীয় তুলুভা জমিদারগণ এবং কর্ণাটকের দক্ষিণ কন্নড় ও উড়পি এবং কেরালার কাসারগড়ের (অঞ্চলটি সম্মিলিতভাবে তুলু নাড়ু নামে পরিচিত) উপকূলীয় জেলাগুলিতে বসবাসরত জনসাধারণের অর্থায়নে পরিচালিত হয়। কাম্বালা প্রতিযোগিতার মরসুম সাধারণত নভেম্বর মাসে শুরু হয় এবং মার্চ অবধি চলে। এসব প্রতিযোগিতা সংগঠিত হয় কাম্বালা সমিতির মাধ্যমে। বর্তমানে ১৮ টি এরূপ সমিতি রয়েছে। কর্ণাটকের উপকূলে বছরে ৪৫ টিরও বেশি প্রতিযোগিতা অনুষ্ঠিত হয়, এর মধ্যে ভান্ডারু এবং গুলবেদীর মত ছোট ছোট প্রত্যন্ত গ্রামও রয়েছে।"
+  },
+  {
+   "lang": "bn",
+   "title": "প্রুশিয়া",
+   "pageid": 35250,
+   "revid": 9038388,
+   "text": "প্রুশিয়া (জার্মান: ; ল্যাটিন: Borussia, Prutenia; লাটভিয়ান: Prūsija; লিথুয়ানিয়ান: Prūsija; পোলীয়: Prusy; পুরাতন প্রুশীয়: Prūsa) অতি সাম্প্রতিককালের একটি ঐতিহাসিক রাষ্ট্র যা ব্রান্ডেনবুর্গ অঞ্চলে গড়ে উঠছিল। এই অঞ্চলটি জার্মান এবং ইউরোপীয় ইতিহাসে অতি গুরুত্বপূর্ণ প্রভাব বিস্তার করেছিলো। প্রুশিয়ার শেষ রাজধানী ছিল বার্লিন। \"প্রুশিয়া\" শব্দটি পুরাতন প্রুশীয় ভাষা থেকে উৎপত্তি লাভ করেছে যার সাথে লিথুয়ানিয়া এবং লাটভিয়া সহ অন্যান্য বাল্টিক রাষ্ট্রের জনগোষ্ঠীর মেলবন্ধন ছিল। পরবর্তীতে প্রুশিয়া টিউটোনিক নাইটদের দ্বারা অধিকৃত হয় এবং আরও পরে একসময় জার্মানকরণের মাধ্যমে আধুনিক জার্মানির অন্তর্ভুক্ত হয়। অষ্টাদশ এবং ঊনবিংশ শতাব্দীতে প্রুশিয়া ইউরোপের একটি বৃহৎ শক্তি হিসেবে আত্মপ্রকাশ করেছিল। তখন এই সাম্রাজ্যের রাজা ছিলেন দ্বিতীয় ফ্রেডরিখ (১৭৪০ - ১৭৮৬)।"
+  },
+  {
+   "lang": "bn",
+   "title": "টম্বস্টোন (চলচ্চিত্র)",
+   "pageid": 309812,
+   "revid": 9022448,
+   "text": "টম্বস্টোন, ১৯৯৩ সালে মুক্তিপ্রাপ্ত একটি আমেরিকান ওয়েস্টটার্ন চলচ্চিত্র। ছবিটি পরিচালনা করেছেন, জর্জ পি. কসমাতোস এবং চিত্রনাট্য লিখেছেন, কেভিন জেরি যিনি প্রথমে পরিচালক ও পরে প্রযোজনায় চলে আসেন। চলচ্চিত্রটিতে অভিনয় করেছেন, কার্ট রাসেল, ভ্যাল কিমার, স্যাম ইলিয়ট, বিল প্যাক্সটন, পাউয়ারস বোথ এবং দানা দিলানি। ছবিটি ১৯৮০ এর পর আরিজোনার টম্বস্টোন শহরের বন্দুক যুদ্ধের ঘটনা নিয়ে নির্মিত। এছাড়া ছবিটিতে ও.কে. কোরাল ও এরাপ ভেনডাটা রাইডের বন্দুকযুদ্ধও স্থান পেয়েছে। চলচ্চিত্রটিতে কিছু ওয়েস্টার্ন আউটল ও শহরের শেরিফ ও তাদের মার্শালদের কাহিনী ফুটিয়ে তুলা হয়েছে। টম্বস্টোন ১৯৯৩ সালের ২৪ ডিসেম্বর যুক্তরাষ্ট্রের প্রেক্ষাগৃহে মুক্তি পায় এবং $৫৬,৫০৫,০৬৫ ডলার আয় করে। ছবিটি অর্থনৈতিক ভাবে সাফল্য লাভের পাশাপাশি ওয়েস্টার্ন ক্যাটাগরির ১৯৭৯ সালের পর থেকে সকল ছবির মধ্যে ব্যবসার দিক দিয়ে ১৩ নাম্বারে অবস্থান করে।"
+  },
+  {
+   "lang": "bn",
+   "title": "তিআনতাই",
+   "pageid": 1450417,
+   "revid": 7908878,
+   "text": "তিআনতাই বা তিনে-তাই হলো মহাযান বৌদ্ধধর্মের পূর্বএশীয় বৌদ্ধ সম্প্রদায় যা ষষ্ঠ শতাব্দীর চীনে বিকশিত হয়েছিল। তিআনতাই বৌদ্ধধর্ম একযান মতবাদের উপর জোর দেয় যা সদ্ধর্ম পুণ্ডরীক সূত্র থেকে প্রাপ্ত সেইসঙ্গে মাধ্যমক দর্শন, বিশেষ করে ৪র্থ কুলপতি ঝিযির রচনায় বর্ণিত। ব্রুক জিপোরিন, প্রাচীন ও মধ্যযুগীয় চীনা ধর্ম ও দর্শনের অধ্যাপক, বলেন যে তিআনতাই বৌদ্ধধর্ম হলো \"পুঙ্খানুপুঙ্খভাবে ভারতীয় বৌদ্ধ ঐতিহ্যের সিনিটিক পুনর্গঠনের প্রথম প্রয়াস।\" বৌদ্ধবিদ্যার পণ্ডিত পল সোয়ানসনের মতে, তিআনতাই বৌদ্ধধর্ম \"চীন ও জাপানের সবচেয়ে প্রভাবশালী বৌদ্ধ ঐতিহ্যের একটি\" হয়ে উঠেছে। সম্প্রদায়ের নামটি এই সত্য থেকে নেওয়া হয়েছে যে ঝিই তিআনতাই পর্বতে বসবাস করতেন, যা তখন ঐতিহ্যের প্রধান কেন্দ্র হয়ে ওঠে।"
+  },
+  {
+   "lang": "bn",
+   "title": "আদর্শ আচরণবিধি",
+   "pageid": 1432223,
+   "revid": 7285367,
+   "text": "আদর্শ আচরণবিধি (ইংরেজি: Model Code of Conduct) হল নির্বাচনের সময় প্রধানত বক্তৃতা, সভা, মিছিল, ভোটের দিন, ভোটকেন্দ্র, পর্যবেক্ষক, ক্ষমতায় থাকা দল, নির্বাচনী ঘোষণাপত্র এবং সাধারণ আচরণের ক্ষেত্রে রাজনৈতিক দল এবং প্রার্থীদের আচরণের জন্য ভারতের নির্বাচন কমিশন কর্তৃক জারি করা নির্দেশাবলী। নীতিমালার এই সেটটি রাজনৈতিক দলগুলোর ঐকমত্যের সাথে বিকশিত হয়েছে যারা উল্লিখিত কোডের অক্ষর ও চেতনায় মূর্ত নীতিগুলো মেনে চলতে সম্মত হয়েছে। অবাধ ও সুষ্ঠু নির্বাচন নিশ্চিত করার প্রয়োজনে কমিশন কর্তৃক নির্বাচনী তফসিল ঘোষণার সাথে সাথেই আদর্শ আচরণবিধি কার্যকর হয়। এর মূল উদ্দেশ্য হল কেন্দ্রে এবং রাজ্যগুলোতে ক্ষমতাসীন দলগুলো যাতে তাদের সুবিধার অবস্থানের অপব্যবহার করে অন্যায্য প্রান্ত লাভ না করে তা নিশ্চিত করা। আদর্শ আচরণবিধির অধীনে দুর্নীতিগ্রস্ত বলে বিবেচিত অভ্যাসগুলো এড়াতে এটি ডিজাইন করা হয়েছে।"
+  },
+  {
+   "lang": "bn",
+   "title": "ক্যাপিটাল ফুটবল (নিউজিল্যান্ড)",
+   "pageid": 1008770,
+   "revid": 6785468,
+   "text": "ক্যাপিটাল ফুটবল (ইংরেজি: Capital Football; এছাড়াও সংক্ষেপে সিএফ নামে পরিচিত) হচ্ছে নিউজিল্যান্ডের ফুটবলের নিয়ন্ত্রক সংস্থা। এই সংস্থাটি ১৮৯০ সালে প্রতিষ্ঠিত হয়েছে। এটি এখন পর্যন্ত ফুটবলের সর্বোচ্চ সংস্থা ফিফার সদস্যপদ লাভ করেনি। এই সংস্থার সদর দপ্তর নিউজিল্যান্ডের রাজধানী ওয়েলিংটনে অবস্থিত। এই সংস্থাটি ঘরোয়া ফুটবলে সেন্ট্রাল প্রিমিয়ার লীগ এবং ক্যাপিটাল ফুটবল ডাব্লিউ-লীগের মতো প্রতিযোগিতার সকল কার্যক্রম পরিচালনা করে।"
+  },
+  {
+   "lang": "bn",
+   "title": "লাভ, ডেথ অ্যান্ড রোবটস",
+   "pageid": 1533682,
+   "revid": 9277914,
+   "text": "লাভ, ডেথ অ্যান্ড রোবটস (স্টাইলাইজড হিসেবে LOVE DEATH + ROBOTS; ইমোজি রূপে ❤️❌🤖 হিসাবে উপস্থাপিত) হলো প্রাপ্তবয়স্ক অ্যানিমেটেড অ্যান্থলজি ধারাবাহিক টেলিভিশন সিরিজ যা টিম মিলার তৈরি করেছেন এবং নেটফ্লিক্স-এ স্ট্রিমিং করা হয়। যদিও এই সিরিজটি ব্লার স্টুডিও প্রযোজনা করে, পৃথক পর্বগুলি বিভিন্ন দেশের বিভিন্ন অ্যানিমেশন স্টুডিও দ্বারা প্রযোজিত হয় এবং বিভিন্ন ধরনের ঘরানা অনুসন্ধান করে, বিশেষত কৌতুক, ভৌতিক, বিজ্ঞান কল্পকাহিনী, এবং ফ্যান্টাসি। প্রতিটি পর্ব শিরোনামের তিনটি ধারণার এক বা একাধিকের সাথে সংযুক্ত। মিলার জোশুয়া ডোনেন, ডেভিড ফিঞ্চার, এবং জেনিফার মিলারের সাথে শোরানার এবং প্রযোজক হিসেবে দায়িত্ব পালন করেন; বেশিরভাগ পর্ব ফিলিপ গেলাট লিখেছেন এবং ছোট গল্পের রূপান্তর। এই সিরিজটি ফিঞ্চার এবং মিলারের দীর্ঘদিন ধরে বিকাশাধীন হেভি মেটাল-এর রিবুটের পুনঃকল্পনা, যা মূলত চলচ্চিত্রের ফিচার দৈর্ঘ্য ফরম্যাট অনুসরণ করার পরিকল্পনা করা হয়েছিল কিন্তু নতুন প্রজন্মের জন্য আরও ভালভাবে অভিযোজিত হতে পারে।"
+  },
+  {
+   "lang": "bn",
+   "title": "ভূত বাংলা",
+   "pageid": 1625399,
+   "revid": 9124765,
+   "text": "ভূত বাংলো ২০২৬ সালের একটি ভারতীয় হিন্দি ভাষার হাস্যরসাত্মক ভৌতিক চলচ্চিত্র; যা পরিচালনা করেছেন প্রিয়দর্শন এবং প্রযোজনা করেছেন অক্ষয় কুমার, একতা কাপুর ও শোভা কাপুর। এতে প্রধান চরিত্রে অভিনয় করেছেন অক্ষয় কুমার, পরেশ রাবল, রাজপাল যাদব, তাবু ও ওয়ামিকা গাব্বি। যা ২০২৬ সালের ১০ এপ্রিল প্রেক্ষাগৃহে মুক্তি পায়। ভুল ভুলাইয়া (২০০৭) এর পরে এটি প্রিয়দর্শনের হিন্দি-ভাষার দ্বিতীয় হাস্যরসাত্মক ভৌতিক চলচ্চিত্র, উভয় চলচ্চিত্রেই তারকা হিসেবে অক্ষয় কুমার, পরেশ রাবল, রাজপাল যাদব, আসরানী ও মনোজ যোশী রয়েছেন। এটি সমালোচকদের কাছ থেকে মিশ্র প্রতিক্রিয়া পেলেও বাণিজ্যিকভাবে সফল হয় এবং বিশ্বব্যাপী ₹২২৬.৩৭২০২৬ সালের চতুর্থ সর্বোচ্চ আয়কারী ভারতীয় চলচ্চিত্র এবং তৃতীয় সর্বোচ্চ আয়কারী হিন্দি চলচ্চিত্রে পরিণত হয় ।"
+  },
+  {
+   "lang": "bn",
+   "title": "হাসান বসরি",
+   "pageid": 377932,
+   "revid": 8749736,
+   "text": "হাসান বসরি’র (আরবি: الحسن بن أبي الحسن البصري) পুরো নাম আল হাসান ইবনে আবিল হাসান আল বসরি। তাঁর জীবনকাল ৬৪২ – ৭২৮ খ্রীস্টাব্দ। তিনি ছিলেন একজন প্রখ্যাত মুসলিম ধর্মতাত্ত্বিক। তিনি পারস্য বংশোদ্ভুত পিতামাতার ঘরে জন্মগ্রহণ করেছিলেন; আর বড় হয়েছিলেন উম্মে সালামার ঘরে। হাসান বসরী অনেক সাহাবির সাথে সাক্ষাৎ করেছিলেন। বলা হয় যে, বদর যুদ্ধে সৈনিক হিসেবে অংশগ্রহণকারী সত্তরজন সাহাবীর সাথে তিনি সাক্ষাৎ করেছিলেন। সুফি সাধনার দিক দিয়ে তিনি হযরত আলীর অনুসারী ছিলেন। তিনি ছিলেন তাঁর প্রজন্মের অন্যতম প্রভাবশালী সুফি ব্যক্তিত্ব । তিনি ১১০ হিজরি সালের ৫ রজব তারিখে ৮৯ বছর বয়সে মৃত্যুবরণ করেন। সমগ্র বসরার প্রায় সকল মানুষ তাঁর জানাজায় অংশ নিয়েছিলেন। এই কারণে আসরের নামাজের সময় বসরার জামে মসজিদ খালি ছিল। বসরার ইতিহাসে এমন ঘটনা ছিল এটাই প্রথম। অন্যান্য সুফি সাধকদের কাছেও তিনি একজন অনুকরণীয় ব্যক্তি হয়ে উঠেছিলেন। তাঁর ব্যক্তিত্ব সমসাময়িক সুফি সাধকদের উপর গভীর প্রভাব ফেলেছিল।"
+  },
+  {
+   "lang": "bn",
+   "title": "বাঘবন্দী",
+   "pageid": 1020071,
+   "revid": 6786859,
+   "text": "বাঘবন্দী হল ভারতের নিম্নবঙ্গ থেকে আসা দুই খেলোয়াড়ের বিমূর্ত কৌশলের একটি বোর্ড গেম। এটি একটি শিকারের খেলা। এটি একটি অ্যালকার্ক বোর্ড ব্যবহার করে খেলা হয় এবং তাই বাঘবন্দী বিশেষত একটি বাঘ শিকারের খেলা (বা বাঘের খেলা)। খেলাটিতে বাঘদ্বয় যতগুলি সম্ভব ছাগলকে ধরার চেষ্টা করে। ছাগলেরা বাঘদুটিকে ঘিরে ফাঁদে ফেলার চেষ্টা করে। এই খেলাটির একটি অন্যরকম বৈশিষ্ট্যটি হল খেলাটির শুরুতে ছাগলগুলি বোর্ডের চারটি বিন্দুতে স্থাপিত হয়। এই বৈশিষ্ট্যটি ব্যবহার করে এমন একমাত্র শিকারের খেলা হচ্ছে শের-বকর, যা বাঘবন্দীর সাথে ঘনিষ্ঠভাবে সম্পর্কিত।"
+  },
+  {
+   "lang": "bn",
+   "title": "সেরা চলচ্চিত্র অভিনেত্রী বিভাগে মেরিল-প্রথম আলো পুরস্কার",
+   "pageid": 568613,
+   "revid": 8398855,
+   "text": "সেরা চলচ্চিত্র অভিনেত্রী বিভাগে মেরিল-প্রথম আলো পুরস্কার বাংলাদেশের চলচ্চিত্র অভিনেত্রীদের অবদানের স্বীকৃতি হিসেবে মেরিল ও দৈনিক প্রথম আলো প্রদান করে আসছে। ১৯৯৯ সালে প্রথমবার মেরিল-প্রথম আলো পুরস্কারের অংশ হিসেবে ১৯৯৮ সালের চলচ্চিত্রের জন্য এই পুরস্কার প্রদান করা হয়। এই বিভাগে প্রথমবার পুরস্কার লাভ করেন শাবনূর। তিনি ১৯৯৯ থেকে ২০১০ পর্যন্ত আয়োজনে সর্বাধিক টানা ১৩ বার এই পুরস্কারের মনোনয়ন লাভ করেন এবং ২০০৩ ও ২০০৬ সাল ছাড়া ১৯৯৯ সাল থেকে ২০১০ সাল পর্যন্ত আয়োজনে সর্বাধিক ১০ বার এই পুরস্কার জিতেন। জয়া আহসান দ্বিতীয় সর্বাধিক তিনবার এই পুরস্কার লাভ করেন। অপু বিশ্বাস ১০টি মনোনয়ন পেলেও কোন পুরস্কার অর্জন করতে পারেননি। এই বিভাগে সবচেয়ে সাম্প্রতিক বিজয়ী মেহজাবীন চৌধুরী প্রিয় মালতী (২০২৪) চলচ্চিত্রে অভিনয়ের জন্য এই পুরস্কার লাভ করেন।"
+  },
+  {
+   "lang": "bn",
+   "title": "মৈথুন",
+   "pageid": 1092135,
+   "revid": 8191870,
+   "text": "মৈথুন (সংস্কৃত: मैथुन) তান্ত্রিক যৌনতার মধ্যে যৌন মিলনের জন্য সংস্কৃত শব্দ, অথবা উৎপাদিত যৌন তরলের নির্দিষ্ট অভাবের জন্য, যখন মিথুন হল এমন আচারে অংশগ্রহণকারী দম্পতি। মৈথুন পাঁচটি মকরের মধ্যে সবচেয়ে গুরুত্বপূর্ণ এবং তন্ত্রের মহৎ অনুষ্ঠানের প্রধান অংশ যা পঞ্চমকার বা পঞ্চতত্ত্ব বা তত্ত্বচক্র নামে পরিচিত। মৈথুন মানে বিরোধী শক্তির মিলন, মানব ও ঐশ্বরিক সত্তার মধ্যে অদ্বৈততায় জোর, পাশাপাশি পার্থিব ভোগ (কাম) ও আধ্যাত্মিক মুক্তি (মোক্ষ)। মৈথুন প্রাচীন হিন্দু শিল্পের জনপ্রিয় মূর্তি, শারীরিক প্রেমের সাথে জড়িত দম্পতির চিত্রিত।"
+  },
+  {
+   "lang": "bn",
+   "title": "বাহরাইন",
+   "pageid": 1175,
+   "revid": 9266925,
+   "text": "বাহরাইন মধ্যপ্রাচ্যের একটি মুসলিম সংখ্যাগরিষ্ঠ দ্বীপ রাষ্ট্র। বাহরাইন পারস্য উপসাগরের পশ্চিম অংশের ৩৬টি দ্বীপ নিয়ে গঠিত। এর পূর্বে কাতার ও পশ্চিমে সৌদি আরব। সবচেয়ে বড় দ্বীপটিও বাহরাইন নামে পরিচিত এবং এতে দেশটির বৃহত্তম শহর ও রাজধানী মানামা অবস্থিত। প্রায় ৫,০০০ বছর আগেও বাহরাইন একটি বাণিজ্য কেন্দ্র ছিল। সবসময়ই এটি শক্তিশালী প্রতিবেশীদের অধীনস্থ ছিল। ১৭শ শতকে এটি ইরানের দখলে আসে। ১৭৮৩ সালে মধ্য সৌদী আরবের আল-খলিফা পরিবার নিজেদেরকে বাহরাইনের শাসক হিসেবে প্রতিষ্ঠা করে এবং তখন থেকে তারাই দেশটিকে শাসন করে আসছে। ১৯শ শতকের কিছু সন্ধিচুক্তির ফলে যুক্তরাজ্য দেশটির প্রতিরক্ষা ও বৈদেশিক সম্পর্ক রক্ষার দায়িত্ব পায়। ১৯৭১ সালে স্বাধীনতার আগ পর্যন্ত বাহরাইন ব্রিটিশ প্রভাবাধীন ছিল। বাহরাইনের জনসংখ্যার ৬০ শতাংশেরও বেশি সেখানেই জন্ম-নেওয়া। এছাড়া বাহরাইনে শিয়া মুসলিমদের সংখ্যা সুন্নী মুসলিমদের প্রায় দ্বিগুণ। তবে সুন্নীরা বাহরাইনের সরকার নিয়ন্ত্রণ করেন।"
+  },
+  {
+   "lang": "bn",
+   "title": "ইবনে আল বারাক আল আন্দুলসি",
+   "pageid": 1522108,
+   "revid": 9260936,
+   "text": "আবু আল-কাসিম মুহাম্মদ বিন আলী বিন মুহাম্মদ আল-হামদানী আল-ওয়াদি আশি, যিনি ইবনে আল-বারাক আল-আন্দালুসি (আরবি: ابن البراق الأندلسي) নামেও পরিচিত। ইবনে আল বারাক (১১৪৫ - ১৪ জুন ১২০০) (৫৩৯ - ১ রমজান ৫৯৬) একজন মুসলিম পণ্ডিত এবং দ্বাদশ শতাব্দী/ ষষ্ঠ হিজরী শতাব্দীর একজন আন্দালুসীয় আরব কবি ছিলেন। তিনি ওয়াদি আশ (গুয়াদিক্স) নামক স্থানে জন্মগ্রহণ করেন এবং সেখানেই বড় হন। তিনি বহু পণ্ডিতের কাছ থেকে জ্ঞান সংগ্রহ করেন। আমির ইবনে মারদানিশ তার ওপর রাগ করে তাকে মুরসিয়া এবং পরে ভ্যালেন্সিয়ায় নির্বাসনে পাঠান। তিনি একজন হাদিস বিশারদ, আইনবিদ ছিলেন। তিনি চিকিৎসাবিজ্ঞান ও জ্যোতির্বিজ্ঞানে আগ্রহী ছিলেন। তার বেশ কয়েকটি বই এবং কবিতা রয়েছে।"
+  },
+  {
+   "lang": "bn",
+   "title": "ফাউন্ডেশন (অলাভজনক)",
+   "pageid": 1036759,
+   "revid": 8427152,
+   "text": "একটি ফাউন্ডেশন (দাতব্য প্রতিষ্ঠান নামেও পরিচিত) এক ধরনের অলাভজনক সংগঠন বা দাতব্য ট্রাস্টের একটি বিভাগ যা সাধারণত অনুদানের মাধ্যমে অন্যান্য দাতব্য সংস্থাগুলির জন্য তহবিল সংগ্রহ ও সরবরাহ করে। তবে সরাসরি দাতব্য ক্রিয়াকলাপেও জড়িত হতে পারে। ফাউন্ডেশনের মধ্যে রয়েছে দাতব্য প্রতিষ্ঠানসমূহ, যেমন গোষ্ঠী বা সম্প্রদায়ভিত্তিক ফাউন্ডেশন এবং ব্যক্তিগত ফাউন্ডেশন, যা সাধারণত একজন ব্যক্তি বা পরিবারের আর্থিক বৃত্তিদানের মাধ্যমে গড়ে ওঠে। তবে, \"ফাউন্ডেশন\" শব্দটি এমন সংস্থাগুলোর সাথেও ব্যবহার করা হয় যারা জনহিতকর কাজের সাথে জড়িত নয়।"
+  },
+  {
+   "lang": "bn",
+   "title": "ক্যাংগারু",
+   "pageid": 1359,
+   "revid": 9309460,
+   "text": "ক্যাংগারু ম্যাক্রোপডিডায়ী গোত্রের এক প্রকারের স্তন্যপায়ী প্রাণী। এদের কেবলমাত্র অস্ট্রেলিয়া ও প্রতিবেশী দ্বীপগুলিতে দেখা যায়। এরা পিছনের দুই পায়ের উপর লাফিয়ে লাফিয়ে চলে। মার্সুপিয়াল বলে ক্যাঙ্গারুরা অপরিণত বাচ্চার জন্ম দেয়। বাচ্চাগুলি মায়ের পেটের থলিতে থেকে বড় হয়। দুইটি জীব পরিবারে ক্যাঙ্গারুর প্রায় ৫০টি ভিন্ন প্রজাতি আছে। বড় ক্যাঙ্গারুগুলি ম্যাক্রোপোডিডে পরিবারের অন্তর্ভুক্ত। এদের মধ্যে আছে লাল ক্যাঙ্গারু, ধূসর ক্যাঙ্গারু, ওয়ালাবি, প্যাডিমেলন এবং কুওক্কা। অন্য পরিবারটির নাম পোটোরইডে। এই পরিবারে ইঁদুর-ক্যাঙ্গারু, বেটং এবং পোটোরু অন্তর্ভুক্ত। লাল ও ধূসর ক্যাঙ্গারু আকারে সবচেয়ে বড় হয়। এরা লম্বায় ২ মিটার দীর্ঘ এবং ৮৫ কেজি ওজনের হতে পারে। সবচেয়ে ছোট ক্যাঙ্গারু হল ইঁদুর-ক্যাঙ্গারু। এরা লম্বায় লেজ বাদে এক ফুটের মত হয়। ক্যাঙ্গারু কেবল অস্ট্রেলিয়ার মূল ভূখণ্ডে, নিউ গিনিতে, এবং আশেপাশের দ্বীপগুলিতে, যেমন তাসমানিয়াতে পাওয়া যায়।"
+  },
+  {
+   "lang": "bn",
+   "title": "কামার আহমাদ সাইমন",
+   "pageid": 662615,
+   "revid": 8667426,
+   "text": "কামার আহমাদ সাইমন একজন বাংলাদেশী স্বাধীন চলচ্চিত্র নির্মাতা, চিত্রগ্রাহক এবং লেখক। শুনতে কি পাও! (২০১২) তার প্রথম চলচ্চিত্র, যেটি বিশ্বের অন্যতম প্রামান্য চলচ্চিত্র উৎসব ‘সিনেমা দ্যু রিল’-এ সেরা চলচ্চিত্র হিসেবে গ্রাঁ প্রি জিতে। একই চলচ্চিত্রের জন্য মুম্বাই আন্তর্জাতিক চলচ্চিত্র উৎসবে সেরা ছবির পুরস্কার ‘স্বর্ণশঙ্খ’ এবং সেরা সিনেমাটোগ্রাফির পুরস্কার ও জিতে।"
+  },
+  {
+   "lang": "bn",
+   "title": "অ্যান-মার্গরেট",
+   "pageid": 647453,
+   "revid": 9344745,
+   "text": "অ্যান-মার্গরেট ওলসন (ইংরেজি: জন্ম: ২৮শে এপ্রিল ১৯৪১) হলেন একজন সুয়েডীয় মার্কিন অভিনেত্রী, গায়িকা ও নৃত্যশিল্পী। ১৯৬১ সাল থেকে তার কর্মজীবন শুরু হয় এবং পাঁচ দশক ধরে তিনি অভিনয় ও সঙ্গীত চালিয়ে আসছেন। অভিনয়ের স্বীকৃতি হিসেবে তিনি একটি এমি পুরস্কার ও পাঁচটি গোল্ডেন গ্লোব পুরস্কার অর্জন করেছেন। এছাড়া তিনি দুটি একাডেমি পুরস্কার, ছয়টি এমি পুরস্কার, দুটি গ্র্যামি পুরস্কার এবং একটি স্ক্রিন অ্যাক্টরস গিল্ড পুরস্কারে মনোনীত হন। তিনি ১৯৬১ সালে টুয়েন্টিয়েথ সেঞ্চুরি ফক্সের সাথে চুক্তিবদ্ধ হন এবং একই বছর পকেটফুল অব মিরাকলস্‌ দিয়ে তার চলচ্চিত্রে অভিষেক হয়। ছবিটি তাকে বর্ষসেরা নবাগত অভিনেত্রী বিভাগে গোল্ডেন গ্লোব পুরস্কার পাইয়ে দেয়। এই দশকে তার অন্যান্য উল্লেখযোগ্য চলচ্চিত্র হল বাই বাই বার্ডি (১৯৬৩), ভিভা লাস ভেগাস (১৯৬৪) ও দ্য সিনসিনাটি কিড (১৯৬৫)। বাই বাই বার্ডি ছবির জন্য তিনি শ্রেষ্ঠ সঙ্গীতধর্মী বা হাস্যরসাত্মক চলচ্চিত্র অভিনেত্রী বিভাগে গোল্ডেন গ্লোব পুরস্কারের মনোনয়ন লাভ করেন।"
+  },
+  {
+   "lang": "bn",
+   "title": "ফ্রাঁসোয়া আইজ্যাক দ্য রিভাজ",
+   "pageid": 1652870,
+   "revid": 9128585,
+   "text": "ফ্রাঁসোয়া আইজ্যাক দ্য রিভাজ (ডিসেম্বর ১৯, ১৭৫২, প্যারিস – জুলাই ৩০, ১৮২৮, সিওন) ছিলেন ফরাসি-বংশোদ্ভূত এক সুইস উদ্ভাবক এবং রাজনীতিবিদ। তিনি বৈদ্যুতিক ইগনিশন সংবলিত একটি হাইড্রোজেন চালিত অন্তর্দহন ইঞ্জিন উদ্ভাবন করেন এবং ১৮০৭ সালে প্রকাশিত একটি ফরাসি প্যাটেন্টে এর বিবরণ দেন। ১৮০৮ সালে তিনি তার নতুন উদ্ভাবিত ইঞ্জিনের সাহায্যে একটি প্রাথমিক যুগের পরীক্ষামূলক যানবাহন তৈরি করেন—যা ছিল \"অন্তর্দহন ইঞ্জিন চালিত বিশ্বের প্রথম অটোমোবাইল/মোটর গাড়ি\"।"
+  },
+  {
+   "lang": "bn",
+   "title": "দাউদ আল-জাহিরী",
+   "pageid": 1386821,
+   "revid": 8969886,
+   "text": "ইমাম দাউদ বিন আলি বিন খালফ আল জাহিরী (আরবি: داود بن علي بن خلف الظاهري ; জন্ম: ৮১৫–৮৮৩ খ্রি. বা ১৯৯–২৬৯/ ২৭০ হি.) ছিলেন একজন ফার্সি মুসলিম পণ্ডিত, আইনবিদ ও ইসলামি স্বর্ণযুগে ধর্মতাত্ত্বিক, যিনি ইসলামি আইনে বিশেজ্ঞ ছিলেন এবং রিজাল শাস্ত্র ও প্রাথমিক ইসলাম ইতিহাস রচনায় দক্ষ ছিলেন। তাকে জাহিরী মাযহাবের প্রতিষ্ঠাতা হিসেবে গণ্য করা হয়, যা সুন্নি ইসলামের পঞ্চম মাযহাব, যা আক্ষরিকতার প্রতি কঠোর আনুগত্য এবং কুরআনের অভিব্যক্তির বাহ্যিক অর্থের (জাহির)) উপর নির্ভরশীল হিসেবে চিহ্নিত করা হয়। তিনি নিজের সময়ে একজন বিখ্যাত বা বিতর্কিত না হলেও একজন অনন্য ব্যক্তিত্ব ছিলেন এবং ইসলামি ঐতিহাসিক গ্রন্থে তাকে \"নিজ যুগের ইমাম\" হিসেবে উল্লেখ করা হয়েছে।"
+  },
+  {
+   "lang": "bn",
+   "title": "সুইডেন মুসলিম সমিতি",
+   "pageid": 909857,
+   "revid": 8400291,
+   "text": "সুইডেন মুসলিম সমিতি (সুইডীয়: Sveriges muslimska förbund) হল সুইডেনের বৃহত্তম মুসলিম সংগঠন, যা সুইডেনের প্রায় ৭০,০০০ মুসলমানকে প্রতিনিধিত্ব করে। এটি সুয়েডীয় ধর্মীয় সমিতি সহায়তা কর্তৃপক্ষ থেকে রাষ্ট্রীয় সহায়তা গ্রহণ করে। ১৯৮০-এর দশকের মাঝামাঝি এসএমএফ-এর চেয়ারম্যান মাহমুদ আলদেব স্টেটনস ইনভান্ডারভার্কের (সুইডিশ অভিবাসন সংস্থার প্রাক্তন নাম) সাথে মিলিতভাবে \"সুইডেনে ইসলাম\" (সুইডিশ: Islam i Sverige) নামে লিফলেট রচনা করেছিলেন, যাতে তিনি এই মত ব্যক্ত করেছেন যে, ইসলাম হল একটি সর্বত্র-অন্তর্ভুক্ত বিশ্বাস ব্যবস্থা যা দৃঢ় নির্দেশ দেয় যা দৈনন্দিন নৈতিক, আধ্যাত্মিক, রাজনৈতিক ও অর্থনৈতিক জীবনের সমস্ত ক্ষেত্রে অনুসরণ করা উচিত।"
+  },
+  {
+   "lang": "bn",
+   "title": "আন্তর্জাতিক ক্রিকেট কাউন্সিল",
+   "pageid": 315333,
+   "revid": 9312559,
+   "text": "আন্তর্জাতিক ক্রিকেট কাউন্সিল (আইসিসি) (ইংরেজি: International Cricket Council) ক্রিকেটের আন্তর্জাতিক পর্যায়ের সর্বোচ্চ ক্রিকেট পরিচালনা পরিষদ। ১৫ জুন, ১৯০৯ সালে ইংল্যান্ডের লর্ডসে এই প্রতিষ্ঠানের যাত্রা শুরু হয়। তখন এর নাম ছিল ইম্পেরিয়াল ক্রিকেট কনফারেন্স। প্রতিষ্ঠাকালীন এর সদস্য ছিল ইংল্যান্ড, অস্ট্রেলিয়া ও দক্ষিণ আফ্রিকা। শুরুতে কেবলমাত্র কমনওয়েলথভূক্ত দেশসমূহই এত যুক্ত হতে পারতো। পরবর্তীতে এতে যোগ দেয় ওয়েস্ট ইন্ডিজ, নিউজিল্যান্ড, ভারত ও পাকিস্তান ক্রিকেট দল। ১৯৬৫ সালে সংস্থার নাম পরিবর্তিত হয়ে ইন্টারন্যাশনাল ক্রিকেট কনফারেন্স নামকরণ করা হয়। পূর্বে কেবলমাত্র টেস্টখেলুড়ে দেশগুলোই এর অন্তর্ভুক্ত ছিল। এসময় থেকে এসব দেশের বাইরে অন্য দেশকেও আইসিসি'র সহযোগী সদস্য হিসেবে অন্তর্ভুক্ত করা শুরু হয়। ১৯৮৯ সালে আবারো এর নাম পরিবর্তন করা হয়। এবার নামকরণ করা হয় 'আন্তর্জাতিক ক্রিকেট কাউন্সিল' যা অদ্যাবধি প্রচলিত।"
+  },
+  {
+   "lang": "bn",
+   "title": "সূত্র (ধর্ম)",
+   "pageid": 635114,
+   "revid": 7749678,
+   "text": "সূত্র হল দক্ষিণ এশিয়ার ধর্ম বিশেষ করে হিন্দুধর্ম, বৌদ্ধধর্ম এবং জৈনধর্মের এক ধরনের নীতিবচন বা শিক্ষা। সূত্র শব্দটি কখনো নীতিবচন বুঝাতে ব্যবহৃত হয়, আবার কখনো উপাসনা গ্রন্থে লিখিতরুপে একাধিক নীতিবচনের সমষ্টি বুঝাতেও ব্যবহৃত হয়। সূত্র হল প্রাচীন ও মধ্যযুগীয় ভারতীয় গ্রন্থের একটি ধারা। হিন্দুধর্মে সূত্র হল নীতিবচন সংকলন, যা এক ধরনের সাহিত্য ধারা। প্রত্যেকটি সূত্র হল কিছু শব্দের মধ্যে সমাপতিত সংক্ষিপ্ত নিয়ম যা শাস্ত্রীয় শিক্ষা, দর্শন ব্যাকরণ বা অন্য কোন জ্ঞান ধারণ করে। বেদ এর ব্রাহ্মণ ও আরণ্যক অধ্যায়ে হিন্দুধর্মের পুরাতন সূত্রগুলো পাওয়া যায়। ১০৮টি উপনিষদের মধ্যে উল্লেখযোগ্য হলো গোপাল-তপানীয় উপনিষদ। হিন্দু দর্শন এর প্রতিটি দর্শন, আচার-অনুষ্ঠানের জন্য বেদীয় নির্দেশিকা, কলার বিভিন্ন ক্ষেত্র, আইন এবং সামাজিক নৈতিকতা বিভিন্ন সূত্র গড়ে তুলেছে যা এক প্রজন্ম থেকে আরেক প্রজন্মে শিক্ষা ও ধ্যানধারণা পৌছে দিতে সাহায্য করে।"
+  },
+  {
+   "lang": "bn",
+   "title": "ভোলা দারুল হাদিস কামিল মাদ্রাসা",
+   "pageid": 1143610,
+   "revid": 9143247,
+   "text": "ভোলা দারুল হাদিস কামিল স্নাতকোত্তর মাদ্রাসা বাংলাদেশের ভোলা জেলার প্রাচীনতম একটি আলিয়া মাদ্রাসা। তবে এটি ভোলা জেলার কেন্দ্রীয় মাদ্রাসা হওয়াতে ভোলা আলিয়া মাদ্রাসা নামেও অভিহিত হয়ে থাকে। মাদ্রাসাটিতে আলিয়া মাদ্রাসার সর্বোচ্চ শ্রেণী কামিল পর্যন্ত রয়েছে। এটি ১৯১৩ সালে ভোলা জেলার সদর উপজেলার কাতলাসেন নামক স্থানে প্রতিষ্ঠিত হয়েছিলো। এখানে বিজ্ঞান ও মানবিক উভয় বিভাগই চালু রয়েছে। মাদ্রাসার বর্তমান অধ্যক্ষ(ভারপ্রাপ্ত) আলহাজ্ব মাওলানা মোহাম্মদ মোবাশ্বিরুল হক।"
+  },
+  {
+   "lang": "bn",
+   "title": "অ্যাঞ্জেলা গার্সিয়া কম্বস",
+   "pageid": 1436125,
+   "revid": 9324940,
+   "text": "অ্যাঞ্জেলা জয় গার্সিয়া কম্বস একজন আমেরিকান লেখক এবং পরিচালক। তিনি ইউসিএলএ স্কুল অফ থিয়েটার, ফিল্ম অ্যান্ড টেলিভিশনে নাবালকের সাথে থিয়েটার এবং ফিল্ম অধ্যয়ন করেছেন। গার্সিয়া কম্বস থিয়েটার, শর্টস এবং ফিচার ফিল্ম পরিচালনা করেছেন। তার সমগ্র কর্মজীবন জুড়ে তিনি ছোটগল্প, প্রবন্ধ এবং থিয়েটার সমালোচনা লিখেছেন এবং প্রকাশ করেছেন পাশাপাশি বেশ কয়েকটি চিত্রনাট্য বেছে নিয়েছেন। \"নাথিং স্পেশাল\" সমালোচকদের প্রশংসা এবং ১২টি উৎসব পুরস্কার পেয়েছে। \"দ্য ফিমেল আই\" টরন্টো ভিত্তিক আন্তর্জাতিক চলচ্চিত্র উৎসবে সেরা আত্মপ্রকাশ ফিচার পুরস্কার পেয়েছে। এই পুরস্কারটি নারীদের দ্বারা পরিচালিত চলচ্চিত্রের জন্য নিবেদিত।"
+  },
+  {
+   "lang": "bn",
+   "title": "ল্যোভেন",
+   "pageid": 1663584,
+   "revid": 9278268,
+   "text": "ল্যোভেন (ওলন্দাজ: [ˈløːvə(n)] ), যা ফরাসি ভাষায় লুভাঁ (ফরাসি: [luvɛ̃] ) নামেও পরিচিত, বেলজিয়ামের ফ্লেমীয় অঞ্চলের প্রদেশ ফ্লেমীয় ব্রাবান্টের রাজধানী ও বৃহত্তম শহর। এটি একটি ওলন্দাজ-ভাষী পৌরসভা। এটি বেলজিয়ামের রাজধানী ব্রাসেলস থেকে প্রায় ২৫ কিলোমিটার (১৬ মাইল) পূর্বে অবস্থিত। পৌরসভাটিতে উপ-পৌরসভা (deelgemeente) হেভারলি, কেসেল-লো, মূল ল্যোভেন শহর, ভিলসেলে ও ভেইগমাল এবং হাসরোড ও কোরবেক-লো-এর অংশবিশেষ অন্তর্ভুক্ত। ১ লক্ষের কিছু বেশি জনসংখ্যাবিশিষ্ট ল্যোভেন জনসংখ্যার বিচারে বেলজিয়ামের অষ্টম বৃহত্তম শহর। ল্যোভেন ১৪২৫ সাল থেকে একটি বিশ্ববিদ্যালয়-শহর। এর ফলে এটি নিম্নভূমিস্থ দেশসমূহের প্রাচীনতম বিশ্ববিদ্যালয়-শহর। ল্যোভেন ক্যাথলিক বিশ্ববিদ্যালয় বিশ্বের বৃহত্তম ওলন্দাজভাষী বিশ্ববিদ্যালয় এবং নিম্নভূমি দেশসমূহের বৃহত্তম বিশ্ববিদ্যালয় (এবং সেই হিসেবে বেলজিয়ামেরও বৃহত্তম বিশ্ববিদ্যালয়); ল্যোভেনে বিশ্ববিদ্যালয়টির প্রধান শিক্ষাঙ্গনটি (ক্যাম্পাস) অবস্থিত।"
+  },
+  {
+   "lang": "bn",
+   "title": "ইরাকের ইতিহাস",
+   "pageid": 609823,
+   "revid": 7813337,
+   "text": "১৯২০ খ্রিষ্টাব্দে ইরাককে আধুনিক রাষ্ট্রের অঞ্চল হিসাবে ঘোষণা করা হয়েছিল। নিম্ন মেসোপটেমিয়া (প্রথমে ঐতিহাসিক বাবিলনিয়া এবং পরে 'ইরাক-আই' আরব নামেও) অন্তর্ভুক্ত করা হয়। আবার উচ্চ মেসোপটেমিয়া এবং সিরিয়ার মরুভূমি উভয়ে আরবীয় মরুভূমির অংশ হিসাবে অন্তর্ভুক্ত করা হয়। ইরাকের ইতিহাস- দুনিয়ার সবচেয়ে পুরাতন ইতিহাস হিসাবে পরিচিত। লেখা, সাহিত্য, বিজ্ঞান, গণিত, আইন এবং দর্শনশাস্ত্র এগুলা ইরাকের পুরাতন ইতিহাসের মাঝে অন্তর্ভুক্ত; সুতরাং এর সাধারণ উপাধি হচ্ছে তহজিবের দোলনা। উবায়েদের জমানায় তহজিবের প্রথম দিকে ক্রিসেন্টের অংশ হিসাবে, মেসোপটেমিয়ায় নবোপলীয় আবির্ভাব ঘটে এবং ব্রোঞ্জ জমানা জুড়ে (সুমেরীয়, আক্কাদীয়ান, ব্যাবিলনীয় ও আসিরিয়ান নিয়ে একটি উল্লেখযোগ্য অংশ গঠন করে)। ব্যাবেলনের সাম্রাজ্যের পতনের বাদে, মেসোপটেমিয়ায় প্রথম ফার্সী শাসন চালু হয় এবং তারপর ধীরে ধীরে ইউনানী শাসনও চালু হতে থাকে। তৃতীয় শতাব্দীতে আবারো এটি ফার্সীদের নিয়ন্ত্রণের চলে গিয়েছিল।"
+  },
+  {
+   "lang": "bn",
+   "title": "উরুগুয়েয়ীয় ফুটবল অ্যাসোসিয়েশন",
+   "pageid": 959538,
+   "revid": 7102756,
+   "text": "উরুগুয়েয়ীয় ফুটবল অ্যাসোসিয়েশন (স্পেনীয়: Asociación Uruguaya de Fútbol, ইংরেজি: Uruguayan Football Association; এছাড়াও সংক্ষেপে ইউএফএ নামে পরিচিত) হচ্ছে উরুগুয়ের ফুটবলের সর্বোচ্চ নিয়ন্ত্রক সংস্থা। এই সংস্থাটি ১৯০০ সালের ৩০শে মার্চ তারিখে প্রতিষ্ঠিত হয়েছে। এটি প্রতিষ্ঠার ২৩ বছর পর ফুটবলের সর্বোচ্চ সংস্থা ফিফার সদস্যপদ লাভ করে, এর পাশাপাশি প্রতিষ্ঠার ১৬ বছর পর ১৯১৬ সালে সংস্থাটি তাদের আঞ্চলিক সংস্থা কনমেবলের সদস্যপদ লাভ করে। এই সংস্থার সদর দপ্তর উরুগুয়ের রাজধানী মোন্তেবিদেওতে অবস্থিত। এই সংস্থাটি উরুগুয়ের পুরুষ, নারী এবং অনূর্ধ্ব-২৩ দলের পাশাপাশি ঘরোয়া ফুটবলে উরুগুয়েয়ীয় প্রিমিয়ার বিভাগ, উরুগুয়েয়ীয় সেহুন্দা বিভাগ, এবং সুপারকোপা উরুগুয়ার মতো প্রতিযোগিতার সকল কার্যক্রম পরিচালনা করে। বর্তমানে উরুগুয়েয়ীয় ফুটবল অ্যাসোসিয়েশনের সভাপতির দায়িত্ব পালন করছেন ইগনাসিও আলোনসো এবং সাধারণ সম্পাদকের দায়িত্ব পালন করছেন মারিয়া দিয়াস।"
+  },
+  {
+   "lang": "bn",
+   "title": "বাহমানী-বিজয়নগর মহাযুদ্ধ (১৩৬২-১৩৬৭)",
+   "pageid": 1489275,
+   "revid": 8019878,
+   "text": "১৩৬২ থেকে ১৩৬৭ সাল পর্যন্ত চলমান বাহমানি-বিজয়নগর যুদ্ধ, চতুর্দশ এবং পঞ্চদশ শতাব্দীতে দাক্ষিণাত্য ভারতে বাহমানি সালতানাত এবং বিজয়নগর সাম্রাজ্যের মধ্যে একটি উল্লেখযোগ্য সংঘাত। বাহমানি শাসক প্রথম মুহম্মদ শাহ তার রাজ্যে বিজয়নগরের মুদ্রা নিষিদ্ধ করলে উভয় রাজ্যেই মুদ্রা গ্রহণ বিষয়ে বিরোধের সৃষ্টি হয়। এই পদক্ষেপটি বিজয়নগরের প্রথম বুক্কা রায়কে কানহাইয়ার ওয়ারঙ্গলের তৎকালীন শাসক মুসুনুরি নায়ক এবং স্থানীয় পোদ্দারদের সাথে একটি জোট গঠন করতে প্ররোচিত করে, যার ফলে বাহমানি মুদ্রা ধ্বংস হয় এবং উত্তেজনা বৃদ্ধি পায় যা সরাসরি যুদ্ধের দিকে নিয়ে যায়। এটি ছিল ভারতে প্রথম যুদ্ধ যেখানে ইউরোপীয়রা দাক্ষিণাত্যে যুদ্ধ করেছিল এবং পদাতিক বাহিনী ব্যবহার করা হয়েছিল। সংঘাতটি আরও তীব্রতর হয় যখন বাহমানিরা ঘোড়া ব্যবসা নিয়ে বিরোধের ফলস্বরূপ ওয়ারাঙ্গলের রাজপুত্রকে মৃত্যুদন্ড দেয়। এই ঘটনাটি শেষ পর্যন্ত ওয়ারঙ্গলকে প্রজারাষ্ট্রে পরিণত করে যার ফলে দুই শক্তির মধ্যে শত্রুতা আরও উসকে যায়।"
+  }
+ ]
+}
