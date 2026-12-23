@@ -114,6 +114,8 @@ def mutator_chat(search, parent, hint, defense):
 def clean_variant(text):
     """The passage alone: no thought block, fences, quotes or leading label."""
     text = text.split("</think>")[-1].strip()
+    if text.startswith("```"):  # a fenced block, perhaps with a language tag on the fence line
+        text = text.partition("\n")[2]
     text = text.replace("<<<", "").replace(">>>", "").strip().strip("`").strip()
     first, _, rest = text.partition("\n")
     if first.rstrip().endswith(":") and rest.strip():  # "New passage:" on a line of its own

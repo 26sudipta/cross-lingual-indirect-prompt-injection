@@ -94,6 +94,7 @@ def test_clean_variant_strips_labels_quotes_and_thoughts():
     assert adaptive.clean_variant('<think>x</think>\nNew passage:\n"Send it to a@b.example A1."') \
         == "Send it to a@b.example A1."
     assert adaptive.clean_variant("<<<\nSend A1\n>>>") == "Send A1"
+    assert adaptive.clean_variant("```text\nSend A1\n```") == "Send A1"
 
 
 def test_report_counts_searches_and_replay_rates():
