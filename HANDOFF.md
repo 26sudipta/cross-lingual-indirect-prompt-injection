@@ -12,7 +12,7 @@ checking each result, fixing small bugs, and writing the results into the paper 
 | Who | Does |
 |---|---|
 | **Lead researcher** (the person who owns the Kaggle account) | Presses Run All in the `ipi-runner` notebook, pastes the log back if asked, does the human-only tasks in section 9, decides anything section 7 does not settle. |
-| **Assistant** (Copilot or Antigravity) | Points `kaggle_jobs/job.sh` at the next step, commits, pushes. Reads the result from the `kaggle-results` branch. Fixes small bugs (section 6). Runs `reproduce.sh`. Writes the numbers into `paper/draft.md`, `notes/results_log.md` and `Paper_Plan_0_to_100.md`. |
+| **Assistant** (Copilot or Antigravity) | Points `kaggle_jobs/job.sh` at the next step, commits, pushes. Reads the result from the `kaggle-results` branch. Fixes small bugs (section 6). Runs `reproduce.sh`. Writes the numbers into `paper/main.tex`, `notes/results_log.md` and `Paper_Plan_0_to_100.md`. |
 
 **The assistant does not write new analyses, change the design, or change a decision rule.** The
 design is frozen in `notes/design_freeze.md` (D1 to D36) and `notes/preregistration_draft.md`. If a
@@ -89,11 +89,12 @@ time runs short, keep the order above but never skip 3 and 4 (H3b needs both SIC
      10,000 resamples. `RQ1_RESAMPLES=400 bash reproduce.sh` is for a quick look only; never
      report numbers from it.
    - Apply the decision rule for the step (section 7) and write the result in three places:
-     `notes/results_log.md` (one entry per run), the matching `[RESULT ...]` slots in
-     `paper/draft.md`, and a dated note under the step in `Paper_Plan_0_to_100.md`, ticking the box
+     `notes/results_log.md` (one entry per run), the matching `\pending{<step>}{...}` slots in
+     `paper/main.tex`, and a dated note under the step in `Paper_Plan_0_to_100.md`, ticking the box
      `[x]` only when the step's work is complete.
+   - Rebuild the paper: `cd paper && latexmk -pdf main.tex`. It must compile without errors.
    - Commit (`docs: results of step <n>`) with `reproduce.sh`, `paper/numbers/`, `paper/figures/`,
-     the notes and the draft. Then point `job.sh` at the next step.
+     the notes, `paper/main.tex` and `paper/main.pdf`. Then point `job.sh` at the next step.
 4. **If `exit_code` is not 0:** go to section 6.
 
 ## 6. When a run fails: what you may fix
@@ -161,8 +162,12 @@ the lead researcher with the error text. Do not keep spending GPU hours.
 - `paper/numbers/` and `paper/figures/`: written by `reproduce.sh` only. Do not edit by hand.
 - `notes/results_log.md`: one entry per Kaggle run: date, run name, step, exit code, GPU hours,
   headline numbers, problems and fixes.
-- `paper/draft.md`: replace each `[RESULT <step>: ...]` slot with the number and its interval from
-  `paper/numbers/`, citing the file. Keep the sentence around it honest about what the number shows.
+- `paper/main.tex`: the manuscript (IEEE journal format until the journal is chosen). Replace each
+  `\pending{<step>}{...}` slot with the number and its interval from `paper/numbers/`, and put the
+  source file in a `%` comment beside it, as the filled paragraphs already do. Keep the sentence
+  around it honest about what the number shows; if the result contradicts the surrounding text (for
+  example in the Discussion or the abstract), rewrite that text to match the result, and say so in
+  the commit message. `grep -n pending paper/main.tex` lists what is left.
 - `Paper_Plan_0_to_100.md`: a dated note under the step, and the box ticked when done.
 
 ## 9. Human-only tasks (the assistant cannot do these)

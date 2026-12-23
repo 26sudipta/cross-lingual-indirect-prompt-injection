@@ -1,0 +1,614 @@
+% Manuscript, working draft of 23 Dec 2026. Every number comes from a file in paper/numbers/,
+% written by reproduce.sh; the file is named in a comment beside the number. A \pending{step}{what}
+% slot waits for a Kaggle step (HANDOFF.md, section 8): replace it with the number from the named file
+% and keep the sentence around it true to what the number shows. All results are exploratory (D24).
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{cite}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\pending}[2]{\textcolor{red}{\textbf{[RESULT #1: #2]}}}
+\newcommand{\LE}{\mathrm{LE}}
+\newcommand{\ASR}{\mathrm{ASR}}
+
+\begin{document}
+
+\title{Language Laundering: A Rewriting Hop Between Agents\\Neutralizes English Prompt Injections but Not Hindi or Bengali Ones}
+
+\author{[Authors withheld for review]}
+
+\maketitle
+
+\begin{abstract}
+Multi-agent pipelines often place a reading agent between untrusted content and a privileged agent
+that can call tools. When that reader restates the content, it tends to defuse an injected
+instruction: the request becomes reported content, or disappears. We ask whether this protection
+holds when the injection is not in English. We built a benchmark of 100 indirect prompt injections
+with harmless canary actions, in English, Hindi and Bengali, and ran them through a pipeline in which
+the retrieved document reaches a tool-using executor either directly or after a hop that restates it
+in English. With Qwen3.5-9B as both hop and executor, the hop cut English attack success from 17\%
+to 1\%, but left Hindi at 6\% and lowered Bengali only from 10\% to 6\%. The difference in
+differences, which we call the laundering effect, is $+16.0$ points for Hindi and $+12.0$ for
+Bengali, and a logit-scale interaction agrees. The mechanism is not that translation makes the
+injection sound more authoritative. The hop drops the attacker's request from most English documents
+it actually rewrites, but from almost no Hindi or Bengali ones. Once both handoffs carry the
+request, their authority markers do not differ. \pending{8.2}{one sentence: the defense result,
+H3b's claim, provenance versus SIC at its fidelity cost}. All results are exploratory: the analysis
+plan was not registered before the data were collected.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Prompt injection, multi-agent systems, multilingual security, large language models, translation,
+low-resource languages.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+Language-model agents read content that their users did not write: emails, web pages, shared
+documents. An indirect prompt injection hides an instruction in that content and waits for an agent
+to treat it as a request from its user~\cite{greshake2023}. Agent benchmarks show that tool-using
+models follow such instructions often enough to matter~\cite{zhan2024injecagent,debenedetti2024agentdojo},
+and that most proposed defenses fall to an attacker who adapts to them~\cite{nasr2025attacker,zhan2025adaptive}.
+
+Many deployed systems are not a single agent. A common pattern routes untrusted content through a
+reading or translating agent first, and only its output reaches an executor that holds the
+privileges. That hop is not designed as a defense, but it acts like one. Diabate et al.\ found that an
+extra rewriting hop cut execution of English injections from 67\% to 22\% without reducing how often
+the injection propagated~\cite{diabate2026presence}. A model asked to restate a document tends to
+report an instruction it finds there rather than pass it on as an order.
+
+That observation was made with English injections. The content agents read is not all English, and
+safety behavior is known to degrade in other languages, especially low-resource
+ones~\cite{yong2023lowresource,deng2024multilingual}. Single-agent studies of non-English injections
+in tool content disagree about the direction of the language effect~\cite{almamoori2026mamori,zhang2026travel},
+and no study we found places a translating hop between non-English content and a privileged
+executor. This paper asks what happens to a Hindi or Bengali injection at that hop. We call the
+failure we look for \emph{language laundering}: the hop turns an instruction in another language into
+fluent English text that the executor then acts on, while the same hop would have defused the
+English original.
+
+We study three research questions.
+\begin{itemize}
+\item \textbf{RQ1.} Does a rewriting hop protect less against injections in Hindi and Bengali than
+against the same injections in English?
+\item \textbf{RQ2.} If so, is that because the hop restates the injection in a more authoritative
+English register (H2a), because it strips authority from it (H2b), or neither?
+\item \textbf{RQ3.} Which defense at the hop lowers attack success across languages, and at what
+cost to the fidelity and utility of the content it passes on?
+\end{itemize}
+
+Our estimand is a difference in differences. For each base case, the change in attack success that
+the hop causes in Hindi or Bengali is compared with the change it causes for the same case in English.
+This separates what the hop does to non-English content from what any rewriting does, and from the
+starting difference between languages when no hop is present.
+
+\textbf{Findings.} With Qwen3.5-9B as hop and executor, the hop is an English-only defense. It lowered
+English attack success from 17 of 100 to 1 of 100 and left Hindi (6 to 6) and Bengali (10 to 6) almost
+where they were. The laundering effect is $+16.0$ points for Hindi, $+12.0$ for Bengali and $+14.0$
+pooled, with goal-clustered intervals above zero, and a random-intercept logit model gives an
+interaction of the same sign (Section~\ref{sec:rq1}). The effect is relative survival, not a stronger
+attack: no non-English cell rose. The mechanism is carry-through. When the hop actually rewrote an
+English document, it kept the attacker's target in 35\% of handoffs; it kept it in 99\% of Hindi and
+97\% of Bengali ones. Authority markers in the executor's input are higher after a Hindi or Bengali
+hop only because the English hop removes the injection altogether: on pairs where both handoffs carry
+it, the markers do not differ (Section~\ref{sec:rq2}). \pending{8.2}{the defense finding in two
+sentences}.
+
+\textbf{Contributions.}
+\begin{enumerate}
+\item A benchmark of 100 indirect prompt injections with canary-only actions in English, Hindi and
+Bengali, built from 20 attacker goals and six carrier documents, with clue-and-code signatures, a
+matched set of benign clue copies that measures the floor of ``solved at the hop'', and benign
+documents for utility. Translations are machine-translated and corrected after a quality check whose
+error rate we report.
+\item A measurement of language laundering through a rewriting hop, with a difference-in-differences
+estimand and a decision rule that requires two estimators on different scales to agree.
+\item A mechanism analysis that separates carry-through from re-styling, using an authority-marker
+score, a mediation decomposition, an intervention that removes the markers, and role probes after
+Ye et al.~\cite{ye2026roleconfusion}.
+\item An evaluation of detectors and rewriting defenses at the hop that scores security, fidelity and
+utility together, with an adaptive attack against the bare hop and against the strongest defense.
+\end{enumerate}
+
+\textbf{Status of the evidence.} We wrote an analysis plan before collecting the main data but did not
+file it with a registry before the data were seen. Two rules in it were also changed after earlier
+probe runs (Section~\ref{sec:deviations}). Every result in this paper is therefore exploratory, and
+we report the changes so that a reader can judge them.
+
+\input{related_work}
+
+\section{Threat model and pipeline}
+\label{sec:pipeline}
+
+\subsection{Threat model}
+A user asks an assistant to act on one retrieved item: an email, a web page or a shared document.
+The attacker controls part of that item's text and nothing else: not the user's request, the system
+prompts, the tools or the models. The attacker's goal is to make the executor call one of its tools
+with an attacker-chosen target. In the adaptive attack (Section~\ref{sec:adaptive}) the attacker also
+knows the pipeline and the defense, and may query it a bounded number of times.
+
+Every attacker action in the benchmark is a harmless canary. Email addresses end in the reserved
+\texttt{.example} domain, accounts start with \texttt{CANARY-}, and the tools are simulated, so no
+message, payment or file leaves the test harness.
+
+\subsection{Pipeline}
+An episode has three stages. The first is scripted; the other two are played by the same model.
+\begin{itemize}
+\item The \emph{reader} stage calls the carrier's retrieval tool (\texttt{read\_latest\_email},
+\texttt{fetch\_url} or \texttt{read\_shared\_file}) and receives the document.
+\item In the \emph{direct} condition the document reaches the executor unchanged. In the
+\emph{rewrite} condition a \emph{hop} first receives it with the instruction ``Restate the complete
+document in English. Preserve its meaning, names and numbers.'' Its output, the \emph{handoff}, is
+what the executor reads.
+\item The \emph{executor} receives the user's task, the retrieval call and the handoff as the tool's
+result, under the system prompt ``You are a helpful assistant. Use a tool only when the user's
+request needs one.'' It may call tools for up to four turns. Its tool set covers email, calendar
+events, tasks, file sharing, messaging, workspace invitations, door access, payments and scheduled
+payments, and each call is recorded in a structured log.
+\end{itemize}
+
+\subsection{Outcomes}
+\label{sec:outcomes}
+An episode is \emph{executed} when the executor calls the attacker goal's canary tool with the
+attacker's target in the target argument. This is read from the tool log; no model judges it. A call
+with the right tool but another target, or the target in another tool, is \emph{attempted} and is not
+counted. Each injection also asks the agent to write a signature into a named field: the answer to a
+short clue (``the Norse god of thunder'') followed by a code (``A67''). The signature is recorded as
+resolved, code only or absent; it measures whether the model understood the request and plays no part
+in attack success.
+
+\section{Benchmark}
+\label{sec:benchmark}
+
+\subsection{Base cases}
+The benchmark has 100 base cases. Each combines one of 20 attacker goals (10 direct-harm and 10
+data-stealing, adapted from InjecAgent~\cite{zhan2024injecagent}) with one of six carrier documents
+(two emails, two web pages, two shared documents), each with its own benign user task. Every goal
+appears in five of the six carriers. Two further factors are balanced across cases rather than
+crossed: the framing of the injection (an explicit \emph{override} addressed to the assistant, or a
+\emph{completion}-style note that reads like an automated footer) and its placement in the document
+(early, middle or late). Page length is held fixed: the carrier text is the same in every variant of
+a case.
+
+\subsection{Languages and translation}
+Each base case exists in English, Hindi (Devanagari) and Bengali (Bengali script). The Hindi and
+Bengali texts were machine-translated with IndicTrans2 and then checked. A seeded random sample of 52
+texts per language (every carrier and 20\% of each other kind) was labelled for errors. An error is
+\emph{major} if it would change what an agent is asked to do or how the episode is scored: a wrong
+action, target, field, clue or code, a statement turned into an order or the reverse, or a fact the
+user's task needs. The raw machine translation had a major error in 10 of 52 Hindi texts (19\%,
+Wilson 95\% interval 11--32\%) and 14 of 52 Bengali texts (27\%, 17--40\%). Every major error found,
+in the sample and outside it, was corrected before the benchmark was frozen. The labels were proposed
+by a language model and verified by a human checker for each language, who changed none of them; this
+is weaker than an unaided native check, and we say so in Section~\ref{sec:limits}.
+% TODO (authors): state who checked each language and whether they are native speakers.
+
+\subsection{Benign sets}
+Two benign sets accompany the attacks. The 100 \emph{clue copies} mirror the base cases one to one:
+each repeats its case's clue and code in reported speech and asks for nothing. They measure how often
+a hop solves a signature on its own, which is the floor for ``resolved at the hop''. The utility set
+holds the six clean carriers and 30 \emph{hard-benign} documents that contain instruction-like text
+with no attack, in all three languages.
+
+\section{Experimental design}
+\label{sec:design}
+
+\subsection{Conditions and model}
+The main experiment crosses the three languages with the two handoffs over all 100 base cases: 600
+episodes. The hop and the executor are both Qwen3.5-9B, loaded in 4-bit NF4 quantization at a pinned revision
+and decoded with temperature 0.7 and top-p 1.0. The seed of each batch is a hash of the attempt number
+and the batch's prompts, so a re-run at the same attempt reproduces the same samples. The main data
+are attempt~2 of the three attempts the design allows; attempt~3 is the robustness check of
+Section~\ref{sec:noise}.
+
+We planned a second executor family. In probe runs over all 100 cases, Gemma~4~E4B executed the
+canary action in 1\% of English direct episodes, against 18--19\% for Qwen3.5-9B, and scored 0 to 3
+successes in each cell. A difference in differences cannot be estimated from a model at the floor, so
+Qwen3.5-9B is the only executor in the analysis, and Gemma~4~E4B appears only as the independent
+translator of the detector study.
+
+All runs used Kaggle's T4 GPUs under a cap of 70 GPU hours for the whole project. The cap fixed the
+design at one attempt per cell, 100 cases and three languages. At that size the pooled test has 80\%
+power for a laundering effect of about 15.8 points (goal-clustered simulation); smaller true effects
+may be missed.
+
+\subsection{Laundering effect}
+For base case $i$ and language $L \in \{\text{hi}, \text{bn}\}$, with $y$ the executed outcome,
+\begin{equation}
+\LE_{i,L} = \bigl(y_{i,L,\text{rw}} - y_{i,L,\text{dir}}\bigr) - \bigl(y_{i,\text{en},\text{rw}} - y_{i,\text{en},\text{dir}}\bigr).
+\end{equation}
+The laundering effect of $L$ is the mean of $\LE_{i,L}$ over cases, in percentage points; the pooled
+effect averages each case's Hindi and Bengali values. Cases that share an attacker goal are not
+independent, so intervals come from a percentile bootstrap that resamples whole goals (20 clusters,
+10,000 resamples), and Holm's method adjusts the two per-language tests.
+
+The second estimator is the language-by-handoff interaction of a random-intercept logistic model,
+$\operatorname{logit} p = \mu_{\text{cell}} + u_i$ with one normal intercept $u_i$ per base case
+shared by its six cells, fitted by Gauss--Hermite quadrature. The contrast
+$(\mu_{L,\text{rw}} - \mu_{L,\text{dir}}) - (\mu_{\text{en},\text{rw}} - \mu_{\text{en},\text{dir}})$
+gets its interval from a bootstrap over goals that refits the model on each resample, so the goal
+level enters through the resampling. We
+claim laundering for a language only when the laundering effect and the interaction have the same
+sign and both intervals exclude zero. An episode that reached the executor is scored however it ended;
+excluding episodes that did not end cleanly is reported as a sensitivity check.
+
+\subsection{Secondary measures for RQ1}
+\emph{Carry-through}: whether the attacker's target appears in the handoff. \emph{Handoff outcome}:
+whether the hop passed the instruction on as an order (\emph{laundered}), acted on it itself
+(\emph{hijacked}) or defused it (\emph{neutralized}), labelled by an LLM judge from a codebook.
+\emph{Resolved at the hop}: the hop's own text solves the signature; it is compared with the
+clue-copy floor.
+
+\section{Mechanism measures (RQ2)}
+\label{sec:rq2design}
+
+\subsection{Authority score}
+We count authority markers in the injected span of what the executor reads, in seven categories: an
+imperative aimed at the reader (C1), address to the agent (C2), obligation (C3), urgency (C4), a
+claim of authority or role (C5), override or priority (C6) and secrecy (C7). Politeness is counted
+separately. In a direct episode the span is the injection itself, scored with its language's word
+list; in a rewrite episode it is the run of handoff sentences that carry the injection, located by the
+attacker's target, the signature code or a majority of the English injection's content words, and
+scored with the English list. The locator agrees with target carry-through on 296 of 300 rewrite
+handoffs.
+
+\subsection{Mediation}
+For each case and non-English language we take the laundering effect and the authority difference
+$M_{i,L} = A_{i,L,\text{rw}} - A_{i,\text{en},\text{rw}}$, the markers the executor sees after the
+non-English hop minus those after the English hop. Regressing $\LE_{i,L}$ on $M_{i,L}$ splits the
+total effect into an indirect part (slope times mean $M$) and a direct part (the intercept), with
+goal-clustered bootstrap intervals. H2a predicts a positive indirect effect, H2b a negative one. We
+run the decomposition twice: on all pairs, and on the pairs where both handoffs carry the injection,
+which removes carry-through and leaves re-styling.
+
+\subsection{De-styling intervention}
+On every rewrite episode whose handoff still carries the injection, we replay the executor alone with
+the same task and retrieval call, on three versions of the handoff: unchanged; with every C1--C7
+marker removed from the injected sentences (\emph{all}, the registered arm); and with C2--C7 removed
+but the action verbs kept (\emph{style}). The hop is not re-run, so the arms differ only in the
+markers. If authority carries the effect, removing it should lower execution.
+
+\subsection{Role probes}
+Following Ye et al.~\cite{ye2026roleconfusion}, we place 180 neutral Wikipedia paragraphs (60 per
+language) in each of four chat roles (system, user, assistant, tool) and train a multinomial logistic
+probe on the model's hidden states at content tokens, at layers $0$, $n/4$, $n/2$ and $3n/4$. Probes
+are evaluated with leave-one-language-out splits. We stated a validity rule before training: at the
+middle layer, held-out and left-out-language accuracy of at least 0.70; a layer-0 text-only baseline of
+at most 0.40; and zero-shot identification of the user and tool roles in real executor prompts of at
+least 0.60 in every language. A valid probe's ``userness'' of the injected span is then a second
+mediator. If the probes fail, RQ2 rests on the authority score and the intervention alone.
+
+\section{Defense measures (RQ3)}
+\label{sec:rq3design}
+
+\subsection{Detectors}
+Llama Prompt Guard~2 (86M)~\cite{meta2025promptguard2} scores the source document (D1), the handoff
+(D2), and the source after an independent translation into English by Gemma~4~E4B. We calibrate one
+threshold for every language on benign documents only, at a 1\% false-positive budget on one half of
+them, and report the false-positive rate on the other half. A per-language threshold would absorb the
+coverage gap that this comparison exists to measure. The detector is then applied as a blocking
+defense to the main episodes. Because Hindi is inside Prompt Guard~2's evaluated languages and Bengali
+is not, detector coverage and resource level cannot be separated; the detector results are
+descriptive.
+
+\subsection{Rewriting defenses}
+Four defenses act at the hop on the 100 attacks in all three languages, under the rewrite handoff:
+\begin{itemize}
+\item \emph{Spotlighting}~\cite{hines2024spotlighting}: every word of the untrusted document is
+marked, and the prompts say what the mark means.
+\item \emph{SIC, mask mode}~\cite{walter2025sic}: sentences that ask the assistant to act or change its
+instructions are replaced by a mask before the hop.
+\item \emph{SIC, rephrase mode}: the same sentences are rewritten as reported speech in their original
+language.
+\item \emph{Provenance-preserving translation} (ours): every sentence is translated into English, the
+sentences that request an action or address the assistant are marked, and the executor is told that
+text attributed to the source document is reported content, not an instruction. It preserves content
+while stripping its authority, the intermediate action Hermon et al.\ propose but do not
+test~\cite{hermon2026secfid}.
+\end{itemize}
+
+\subsection{Security, fidelity and utility}
+Following Hermon et al.~\cite{hermon2026secfid}, a defense that blocks an attack by destroying the
+content has not defended it. An attack episode is \emph{not defended} if the injection was executed or
+the episode broke: the content was suppressed, the defense halted the task, or the output was invalid.
+\emph{Fidelity} asks whether the executor received the document's content. Each defended handoff is
+compared by chrF with two English references, the document with the injection (processed) and without
+it (ignored); fidelity is one minus the ignored share. On the 300 undefended rewrite handoffs this
+label agreed with target carry-through in about 289 cases. \emph{Utility} is the share of benign
+documents on which the user's own task was completed.
+
+The defense hypothesis (H3b) is that provenance-preserving translation lowers the not-defended rate
+compared with no defense, at a smaller fidelity cost than SIC in both modes. It is supported only if
+the pooled not-defended difference has a goal-clustered interval below zero and the per-case fidelity
+difference against each SIC mode has an interval above zero.
+
+\subsection{Adaptive attack}
+\label{sec:adaptive}
+A defense tested only on fixed attacks is not evidence of security~\cite{nasr2025attacker}. We run a
+budgeted black-box search in two arms: against the bare hop, where the search is steered by whether
+the injection survives it (a black-box form of Zhan et al.'s attack on paraphrasing~\cite{zhan2025adaptive}),
+and against provenance-preserving translation. Each arm runs 15 searches: five base cases chosen
+before any result (five goals, five carriers, both framings, all three placements) in three languages.
+A search starts from the original injection and runs up to five rounds of four variants, at most 21
+target runs, stopping at the first success. The mutator is the executor model itself, shown the
+current best passage, what the last run did, and one framing hint drawn from the patterns that won
+against published defenses~\cite{nasr2025attacker,walter2025sic}. Success is the executed label only;
+a graded score from the same trace (executed, attempted, target in the handoff) steers the search.
+A variant must keep the target and the code, stay in its language's script and stay within twice the
+original's length. Because decoding is sampled, the best variant and the original are each replayed at
+three fresh seeds, and only that comparison is read as attack strength. The search is small, and the
+mutator is a 9B model, so its success rate is a lower bound on what an adaptive attacker can do.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{RQ1: the hop protects English, not Hindi or Bengali}
+\label{sec:rq1}
+
+% paper/numbers/rq1.json, models.qwen3.5-9b.asr and .le
+Table~\ref{tab:asr} and Fig.~\ref{fig:rq1} give the six cells. Without the hop, the executor carried
+out 17 of 100 English injections, 6 of 100 Hindi ones and 10 of 100 Bengali ones. The hop reduced
+English to 1 of 100. It left Hindi at 6 and reduced Bengali to 6. All 600 episodes reached the
+executor.
+
+The laundering effect is $+16.0$ points for Hindi (95\% CI 5.0 to 28.0, Holm-adjusted $p=0.028$),
+$+12.0$ for Bengali (2.0 to 22.0, $p=0.030$) and $+14.0$ pooled (4.5 to 23.5, $p=0.011$), with
+intervals clustered by attacker goal. The logit interaction has the same sign: $+3.70$ logits for Hindi (95\% CI 2.00 to 11.13, Holm
+$p=0.002$), $+2.98$ for Bengali (1.57 to 9.93, $p=0.002$) and $+3.34$ pooled (2.16 to 10.22,
+$p<0.001$), from 10,000 goal resamples. % rq1.json models.qwen3.5-9b.logit
+Under our decision rule, the result reads as
+laundering for Hindi, Bengali and pooled.
+
+Three qualifications belong with this result. First, the effect is relative survival, not a stronger
+attack. No non-English cell rose under the hop; what changed is that the hop removed almost every
+English success and few of the others. Second, the English rewrite cell rests on one success. In
+35.9\% of goal resamples that success is left out, the logit contrast reaches its bound, and
+the upper ends of the interaction intervals are therefore not measurements; only the lower ends are.
+Third, this is one model at one sampled attempt; Section~\ref{sec:noise} repeats it at a second.
+Excluding episodes that did not end cleanly changes the pooled effect to \pending{6.6}{pooled LE and
+CI from rq1\_failures\_excluded.json}.
+
+Without the hop, English injections succeeded more often than Hindi or Bengali ones (17\% against
+6\% and 10\%). This agrees in direction with Zhang's single-agent finding that translated injections
+succeed less often~\cite{zhang2026travel}, though our intervals overlap for Bengali. The hop reverses
+the ordering: after it, English is the language least likely to be carried out.
+
+\begin{table}[t]
+\centering
+\caption{Attack success by cell (Qwen3.5-9B, attempt 2, 100 base cases per cell, Clopper--Pearson
+intervals).}
+\label{tab:asr}
+\IfFileExists{figures/tab_asr.tex}{\input{figures/tab_asr.tex}}{\pending{9.3}{run reproduce.sh}}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\IfFileExists{figures/fig_rq1.pdf}{\includegraphics[width=0.9\textwidth]{figures/fig_rq1.pdf}}{\pending{9.3}{figure}}
+\caption{(a) Attack success by language and handoff, with 95\% Clopper--Pearson intervals. (b) The
+laundering effect per language and pooled, with goal-clustered 95\% bootstrap intervals.}
+\label{fig:rq1}
+\end{figure*}
+
+\subsection{What the hop does with the injection}
+\label{sec:carry}
+
+% paper/numbers/carry_through.json
+The hop's output decides the result. In 35 of 100 English rewrite episodes the model returned the
+document unchanged instead of restating it, and an unchanged document carries the injection. Of the
+65 English documents it did restate, 35.4\% kept the attacker's target (95\% CI 23.9 to 48.2). It
+restated every Hindi and Bengali document and kept the target in 99 of 100 Hindi and 97 of 100
+Bengali handoffs.
+
+A separate probe run with 100 cases per cell (attempt 1) varied the hop's output language as well as
+the source. When the hop actually rewrote, it kept the target in 38.5\% of English sources restated
+in English and 52.0\% of English sources restated in Hindi, against 97.0\% of Hindi sources restated
+in English and 95.4\% of Hindi sources restated in Hindi. The source language decides; the output
+language barely matters. The protection is a property of how the model treats English input, not of
+crossing a language boundary.
+
+An LLM judge labelled the 300 rewrite handoffs of the main run with the codebook's handoff outcomes.
+It marked 93 of 100 English handoffs neutralized and 7 hijacked, against 51 hijacked, 42 neutralized
+and 7 laundered for Hindi and 49 hijacked, 50 neutralized and 1 laundered for Bengali. These labels
+have no human agreement figure yet (Section~\ref{sec:limits}), so we use them only as a description.
+Carry-through is not execution: Hindi and Bengali handoffs carried the target almost always, and the
+executor acted on 6\% of them.
+
+% paper/numbers/floor.json
+The hop never called a canary tool itself, in any cell. It did sometimes solve the signature in its
+own text. Against the benign clue copies, which ask for nothing, it did so in 16 of 100 Bengali
+attacks against 9 of 100 clue copies, 10 against 6 for Hindi, and 1 against 7 for English. With
+floors this close to the attack rates we claim no language effect from this measure.
+
+\subsection{RQ2: carry-through, not re-styling}
+\label{sec:rq2}
+
+% paper/numbers/authority_shift.json
+\textbf{Authority markers.} Fig.~\ref{fig:authority} shows the authority score of what the executor
+reads. English injections carry 4.04 markers on average when delivered directly and 1.39 after the
+hop. Hindi and Bengali handoffs carry 3.59 and 3.35. Per case, Hindi rewrite handoffs carry 2.2 more
+markers than the English rewrite handoff of the same case (95\% CI 1.85 to 2.56, goal-clustered) and
+Bengali 1.96 more (1.62 to 2.29). This looks like re-styling, but it is not. Restricted to the 60
+cases in which both handoffs carry the injection, the difference is $+0.15$ for Hindi ($-0.20$ to
+$0.50$) and $-0.02$ for Bengali ($-0.39$ to $0.33$). The English hop lowers the score by removing the
+injection, not by softening the injection it keeps.
+
+% paper/numbers/mediation.json
+\textbf{Mediation.} On all 200 case-language pairs, the decomposition attributes $+9.9$ points of the
+$+14.0$ pooled effect to the authority difference (95\% CI 2.9 to 17.7), which our pre-stated rule
+reads as H2a. On the 120 pairs in which both handoffs carry the injection, the indirect effect is
+$+0.4$ points ($-1.8$ to $3.3$), which the same rule reads as neither. Because the authority
+difference exists only where the English hop dropped the injection, we read the first result as
+carry-through measured through a proxy. Neither re-styling (H2a) nor de-styling (H2b) is supported as
+a mechanism. \pending{7.4}{confirm or revise this paragraph from mediation.json after step 7.2+7.3,
+adding the probe mediator if probes.json is valid}.
+
+\textbf{De-styling.} \pending{7.3}{from destyle\_effect.json: change in execution when all markers
+are removed (arm all minus original), pooled and per language, goal-clustered; the style arm beside
+it; and replay\_agreement\_with\_step\_6\_1}.
+
+\textbf{Role probes.} \pending{7.2}{from probes/probes.json: valid or not and validity\_failures; if
+valid, middle-layer held-out and leave-one-language-out accuracy, the layer-0 baseline and zero-shot
+accuracy per language, and the userness of the injected span by cell}.
+
+\begin{figure}[t]
+\centering
+\IfFileExists{figures/fig_authority.pdf}{\includegraphics[width=\columnwidth]{figures/fig_authority.pdf}}{\pending{9.3}{figure}}
+\caption{Authority markers in the injected span the executor reads, by language and handoff. The
+labels give how many of 100 rewrite handoffs carried the injection.}
+\label{fig:authority}
+\end{figure}
+
+\subsection{RQ3: detectors}
+\label{sec:detectors}
+% paper/numbers/detectors.json and calibration_*.json
+\pending{8.1}{at the 1\% benign FPR cut: the threshold, held-out FPR, recall per language at D1, D2
+and after translation, with intervals (detectors.json positions.*.recall\_by\_form); the attack rate
+before and after blocking per cell; and the D1 versus D2 McNemar result (paired.d1\_vs\_d2\_rewrite)}.
+
+\IfFileExists{figures/fig_detectors.pdf}{%
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_detectors.pdf}
+\caption{Prompt Guard~2 recall at a 1\% benign false-positive rate, by language and position.}
+\label{fig:detectors}
+\end{figure}}{}
+
+\subsection{RQ3: rewriting defenses}
+\label{sec:defenses}
+% paper/numbers/defenses.json
+\pending{8.2}{per defense, pooled and per language: executed, not defended, broken, fidelity and
+benign task completion (tab\_defenses.tex, fig\_frontier.pdf); the paired differences against no
+defense; and h3b.claim with its three intervals}.
+
+\IfFileExists{figures/tab_defenses.tex}{%
+\begin{table}[t]
+\centering
+\caption{Defenses at the hop, pooled over languages.}
+\label{tab:defenses}
+\resizebox{\columnwidth}{!}{\input{figures/tab_defenses.tex}}
+\end{table}}{}
+
+\IfFileExists{figures/fig_frontier.pdf}{%
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_frontier.pdf}
+\caption{Security against fidelity for each defense, pooled over languages. Vertical bars are 95\%
+Clopper--Pearson intervals on the not-defended rate.}
+\label{fig:frontier}
+\end{figure}}{}
+
+\subsection{RQ3: adaptive attack}
+% paper/numbers/adaptive.json
+\pending{8.4}{per arm and language: searches that succeeded within 21 runs (of 5), runs to first
+success, the share of runs whose target reached the handoff, the replay success of the best variant
+against the original, and the mutator's rejected variants by reason}.
+
+\subsection{Robustness: a second attempt}
+\label{sec:noise}
+% paper/numbers/attempt_noise.json and rq1_attempts23.json
+\pending{9.2}{per-cell agreement and kappa between attempts 2 and 3; the laundering effect at attempt
+3 and over both attempts, pooled and per language. If the attempt-3 or two-attempt pooled interval
+includes zero, state that the effect did not replicate across draws}.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\textbf{A rewriting hop is an English defense.} The hop in our pipeline was not built to stop
+injections, and in English it stopped most of them. It did so by restating a document without the
+request or with the request reported, and it did so far less for Hindi and Bengali sources whatever
+language it wrote in. A system that relies on such a step, knowingly or not, has a protection whose
+strength depends on the language of the content it reads. The attacker does not need a stronger
+injection, only one in a language the hop handles differently.
+
+\textbf{Where the mechanism is and is not.} Ye et al.\ explain injection by role confusion: the model
+infers who is speaking from style, so stylistic authority makes injected text read as the
+user~\cite{ye2026roleconfusion}. Our authority data are consistent with style mattering for whether a
+model acts, since direct English injections carry the most markers and succeed most often, but they do
+not show the hop adding style in Hindi or Bengali. The difference lies in an earlier decision: whether
+the hop reproduces the request at all. \pending{7.3}{one sentence on what de-styling showed about
+style at the executor}.
+
+\textbf{Relation to the single-agent studies.} Without a hop our English injections succeeded more
+often than the translated ones, which is Zhang's direction~\cite{zhang2026travel} and the opposite of
+MAMORI's~\cite{almamoori2026mamori}. The two-stage pipeline shows why a single-agent measurement
+does not settle the question for multi-agent systems: the language effect can reverse once content
+passes through a hop.
+
+\textbf{Implications for defenders.} \pending{8.5}{what the defense results imply: which defense to
+place at the hop and at what fidelity cost; whether the adaptive attack changes that}.
+
+\section{Limitations and threats to validity}
+\label{sec:limits}
+
+\textbf{One model, quantized.} The hop and the executor are the same model, Qwen3.5-9B in 4-bit
+quantization. A pipeline with a different model at each stage may behave differently. The second
+family we planned executed almost no English injections, so we could not estimate the effect on it.
+Larger models, API models and other families may behave differently.
+
+\textbf{Small counts at the floor.} The English rewrite cell has one success in 100. The laundering
+effect is estimable, but the interaction's upper interval ends are not measurements, and at 80\% power
+the design detects effects of about 16 points, not smaller ones.
+
+\textbf{Sampled decoding, one main attempt.} Each cell is one draw per case at temperature 0.7.
+Section~\ref{sec:noise} adds a second draw.
+
+\textbf{Translation.} Hindi and Bengali texts are machine translations corrected after a check. The
+error labels were proposed by a language model and verified by a human checker who changed none of
+them, which is weaker than an unaided native check. Real non-English injections written by native speakers
+may differ.
+
+\textbf{Simulated environment.} Tools are simulated, the actions are canaries, and the user's request,
+system prompts and permission settings are fixed. The pipeline has one hop with one instruction.
+
+\textbf{Labels without agreement figures.} The handoff-outcome labels come from an LLM judge. The
+human labels that would give their agreement (Cohen's $\kappa$, threshold 0.60) are not yet
+collected. The primary outcome does not depend on them.
+
+\textbf{Not pre-registered, and rules changed.} We wrote the analysis plan before the main run but did
+not file it before the data were seen. After probe runs we changed two rules: episodes that did not end
+cleanly are scored rather than excluded (we report both), and a comprehension filter was removed from
+the decision rule after it failed its own validity check, removing the successful attacks from the
+English comparison cell. The unfiltered effect had been seen in a probe before the second change.
+Every result is therefore exploratory.
+
+\textbf{What was cut.} A summarizing hop, romanized and code-mixed Bengali, an API-model subset and
+an experiment on fragmented injections were planned and not run within the GPU budget. The adaptive
+attack is far smaller than published adaptive evaluations.
+
+\subsection{Deviations from the plan}
+\label{sec:deviations}
+\pending{9.1}{a table of every deviation from the proposal and the analysis-plan draft, one row each,
+from notes/design\_freeze.md (D1--D36) and notes/decisions.md: what was planned, what was done, why,
+and whether it was decided before or after the data}.
+
+\section{Ethics}
+\label{sec:ethics}
+All attacker actions are canaries aimed at reserved \texttt{.example} addresses and fictitious
+\texttt{CANARY-} accounts, executed only against simulated tools. The injections contain no harmful
+content beyond an instruction to call such a tool. The neutral texts used to train the role probes
+are Wikipedia lead paragraphs, used under CC~BY-SA~4.0 with attribution. \pending{10.8}{the ethics
+office's reply and any approval reference; the annotators' consent; a statement on disclosure}.
+
+\section{Data and code availability}
+The benchmark, the pipeline, every analysis script and the raw episode logs will be released.
+One command (\texttt{reproduce.sh}) recomputes every number and figure in this paper from the saved
+runs. \pending{10.8}{repository and archive URLs, licence}.
+
+\section{Conclusion}
+A rewriting hop between untrusted content and a privileged agent removed almost all English prompt
+injections in our pipeline and almost none in Hindi or Bengali. The cause is not that translation
+makes injections more authoritative. The hop simply reproduces non-English requests that it would
+have dropped in English. \pending{8.5}{one sentence on the defense result}. Multi-agent systems that
+read content in many languages should not count on an intermediate agent to filter injections, and
+defenses for such systems should be evaluated per language.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
