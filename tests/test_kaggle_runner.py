@@ -91,11 +91,49 @@ def test_every_step_file_runs_end_to_end_with_fake_tools(tmp_path, step):
     assert (out / "budget.json").exists()
 
 
-def test_job_sh_names_a_step_file_that_exists():
-    line = next(l for l in (runner.REPO / "kaggle_jobs/job.sh").read_text().splitlines()
-                if l.startswith("STEP_FILE="))
-    chosen = re.search(r"kaggle_jobs/steps/[\w.-]+\.sh", line).group(0)
-    assert (runner.REPO / chosen).exists()
+def test_job_sh_names_step_files_that_exist():
+    text = (runner.REPO / "kaggle_jobs/job.sh").read_text()
+    line = next(l for l in text.splitlines() if l.startswith("STEP_FILE="))
+    named = re.findall(r"kaggle_jobs/steps/[\w.-]+\.sh", text)
+    assert "chain" in line or re.search(r"kaggle_jobs/steps/[\w.-]+\.sh", line)
+    assert named and all((runner.REPO / n).exists() for n in named)
+
+
+def run_chain(tmp_path, limit_seconds):
+    import os
+    import subprocess
+    fake_tools(tmp_path)
+    out = tmp_path / "out"
+    out.mkdir()
+    env = {**os.environ, "PATH": f'{tmp_path}:{os.environ["PATH"]}', "GPUS": "2", "OUT": str(out),
+           "CHAIN_LIMIT_SECONDS": str(limit_seconds)}
+    env.pop("STEP_FILE", None)
+    job = subprocess.run(["bash", "kaggle_jobs/job.sh"], cwd=runner.REPO, env=env, capture_output=True,
+                         text=True, check=False)
+    pushes = [l for l in (out / "calls").read_text().splitlines() if "runner.py --push" in l]
+    return job, pushes, tmp_path / "steps"
+
+
+def test_chain_runs_every_step_in_its_own_folder_and_pushes_each(tmp_path):
+    job, pushes, steps = run_chain(tmp_path, 41400)
+    assert job.returncode == 0, job.stdout + job.stderr
+    assert [p.split("_")[-1] for p in pushes] == ["8.2a", "8.2b", "8.4", "9.2"]
+    for step in ("8.2a", "8.2b", "8.4", "9.2"):
+        assert (steps / step / "budget.json").exists() and (steps / step / "exit_code").read_text() == "0\n"
+        assert "exit status 0" in (steps / step / "job.log").read_text()
+
+
+def test_chain_skips_a_step_that_does_not_fit_and_runs_the_next(tmp_path):
+    job, pushes, steps = run_chain(tmp_path, int(2.8 * 3600))  # 8.2a (3.0 h) and 8.4 (3.5 h) cannot fit
+    assert job.returncode == 1  # a skipped step is reported, never passed off as done
+    assert [p.split("_")[-1] for p in pushes] == ["8.2b", "9.2"]
+    assert "SKIPPED 8.2a" in job.stdout and "SKIPPED 8.4" in job.stdout
+    assert not (steps / "8.2a").exists()
+
+
+def test_push_one_refuses_a_missing_folder(tmp_path):
+    with pytest.raises(SystemExit):
+        runner.push_one([str(tmp_path / "nope"), "name"])
 
 
 def test_runner_keeps_failed_job_exit_after_collecting_logs(tmp_path, monkeypatch):

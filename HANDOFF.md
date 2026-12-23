@@ -47,6 +47,16 @@ result looks wrong or surprising, report it to the lead researcher; do not "fix"
 4. The notebook clones `main`, runs `job.sh`, and pushes everything the step wrote to the
    `kaggle-results` branch as `results/<UTC time>_<commit>/`, also when the step fails.
 
+**Chain mode (the default in `job.sh` from 24 Dec 2026).** `STEP_FILE=chain` runs every `CHAIN`
+entry of `job.sh` in turn in one session, for a **Save Version** run left unattended
+(`kaggle_jobs/chain.sh`). Each step gets its own folder and is pushed the moment it ends as
+`results/<UTC time>_<commit>_<step>/`, for example `..._8.2a`; that folder is what its `RUN_...=` line
+in `reproduce.sh` names. The chain's own folder, `results/<UTC time>_<commit>/`, holds only the whole
+log and a summary at its end. A step whose estimate does not fit in the 11.5 h left of the session is
+**skipped, not started**, and the summary says so; run it in the next session by removing the steps
+that finished from `CHAIN`. A step still running 15 min before the limit is stopped (exit 124) and its
+partial output is pushed. To run one step, set `STEP_FILE=` to its file as before.
+
 Each step file sources `kaggle_jobs/steps/common.sh`, which installs the dependencies, runs the
 tests, and at the end prints `gpu hours this run: X` and writes `budget.json`.
 

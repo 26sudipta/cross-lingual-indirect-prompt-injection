@@ -77,7 +77,21 @@ def push_results(out: Path, name: str, token: str, url: str = f"https://github.c
         git("push", "-q", "origin", f"HEAD:{BRANCH}", cwd=work, token=token)
 
 
+def push_one(argv: list[str]) -> int:
+    """`runner.py --push <folder> <name>`: kaggle_jobs/chain.sh pushes each finished step as its own run."""
+    if len(argv) != 2 or not Path(argv[0]).is_dir():
+        sys.exit("usage: runner.py --push <existing folder> <run name>")
+    token = get_secret("GITHUB_TOKEN")
+    if not token:
+        sys.exit("GITHUB_TOKEN is not attached (Add-ons -> Secrets): nothing can be pushed.")
+    push_results(Path(argv[0]), argv[1], token)
+    print(f"Pushed results/{argv[1]} to the {BRANCH} branch on GitHub.")
+    return 0
+
+
 def main() -> int:
+    if sys.argv[1:2] == ["--push"]:
+        return push_one(sys.argv[2:])
     # Read the push token before the job, not after it: a missing secret used to surface only when the
     # run was already over, which on a two-hour job meant two hours to learn that nothing could be pushed.
     token = get_secret("GITHUB_TOKEN")
