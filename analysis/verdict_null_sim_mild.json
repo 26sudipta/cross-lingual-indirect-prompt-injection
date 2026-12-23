@@ -1,0 +1,40 @@
+{
+ "hop_logits": -1.3,
+ "null_mu": {
+  "bn-direct": -3.186,
+  "bn-rewrite": -4.486,
+  "en-direct": -2.354,
+  "en-rewrite": -3.654,
+  "hi-direct": -3.899,
+  "hi-rewrite": -5.199
+ },
+ "sd_case": 1.763,
+ "sims": 400,
+ "resamples": 200,
+ "seed": 20261223,
+ "verdict_claims": {
+  "bn": {
+   "laundering": 19,
+   "no claim": 370,
+   "not available": 11,
+   "false_positive_rate": 0.048
+  },
+  "hi": {
+   "laundering": 12,
+   "no claim": 339,
+   "not available": 49,
+   "false_positive_rate": 0.03
+  },
+  "pooled": {
+   "laundering": 6,
+   "no claim": 338,
+   "not available": 56,
+   "false_positive_rate": 0.015
+  }
+ },
+ "le_alone_claims": {
+  "bn": 49,
+  "hi": 118,
+  "pooled": 97
+ }
+}

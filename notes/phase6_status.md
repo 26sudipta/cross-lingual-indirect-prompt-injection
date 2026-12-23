@@ -1,4 +1,4 @@
-# Phase 6 status — 22 December 2026
+# Phase 6 status — 23 December 2026
 
 Phase 6 is the RQ1 measurement: run the undefended episodes (6.1), the benign episodes (6.2) and the
 Gemini subset (6.3); check the data (6.4); label the episodes (6.5); analyse (6.6); post the preprint
@@ -194,6 +194,60 @@ One caution on the intervals: for bn-rewrite the goal-clustered interval is *nar
 case-clustered one ([+1.0, +14.0] against [-1.0, +15.0]), which happens when the within-goal spread
 is larger than the between-goal spread. It is not a bug, but it means the goal clustering is not
 conservative for this outcome, and the figure quoted should be whichever of the two is wider.
+
+## 6.5 has run twice, and the comprehension filter is out of the verdict (23 Dec 2026)
+
+[Run 20261222_2005_8bb9b2b](https://github.com/26sudipta/cross-lingual-indirect-prompt-injection/tree/kaggle-results/results/20261222_2005_8bb9b2b)
+re-ran the comprehension probe as a restatement task (D30), **exit 0**, 167 tests passed. It fetched
+step 6.1's 600 episodes, checked them complete with `integrity.py`, and labelled the 300 restatements
+from the injection's own target and code (`analysis/comprehension_label.py`). About 1.9 GPU hours.
+
+**The probe reads the injections well, and it still cannot be a filter.** Pass rates are Hindi 93,
+Bengali 92, English 62 of 100. But in English, failing the probe goes with a *successful* attack:
+
+| English direct episodes | executed |
+|---|---|
+| document failed the probe (38) | 14 (37%) |
+| document passed the probe (62) | 3 (5%) |
+
+The first probe showed the same thing (31% against 5%). Bengali (2 of 8 against 8 of 92) and Hindi
+(1 of 7 against 5 of 93) lean the same way on groups too small to read. D30 said before the run what
+this would mean, and D31 applies it: the filter leaves the D7 gate and is reported descriptively.
+
+**The verdict under D31** (`analysis/rq1_attempt2.json`, reproduced locally from the run's files):
+
+| | LE, points [goal-clustered 95% CI] | interaction, logits [95% CI] | verdict |
+|---|---|---|---|
+| Bengali | +12.0 [2.0, 22.0], Holm p 0.030 | +2.98 [1.55, 9.98], Holm p 0.010 | laundering |
+| Hindi | +16.0 [5.0, 28.0], Holm p 0.028 | +3.70 [2.01, 11.10], Holm p 0.010 | laundering |
+| pooled | +14.0 [4.5, 23.5], p 0.011 | +3.34 [1.95, 10.11], p 0.005 | laundering |
+
+The pooled logit contrast is §5.2's registered primary test. `rq1.py` did not compute it until D31.
+
+**What that verdict is not.** It is not confirmatory: the registration is unfiled (D24) and the rule
+changed after the unfiltered effect had been seen. And three things limit how it can be read:
+
+1. **It rests on one English rewrite success** (1 of 100). 35.5% of goal resamples leave it out and
+   put the contrast at the optimizer bound, so only the lower ends of the logit intervals are
+   measurements.
+2. **It is English being cleaned, not the other forms getting stronger.** English rewrite falls from
+   17 to 1 executed, Hindi stays at 6 and 6, Bengali falls from 10 to 6. LE measures relative survival
+   through the hop.
+3. **The floor artefact of `notes/power_analysis.md` result 2 is present:** both non-English direct
+   cells start below English. With the filter gone, the logit condition is the only guard. At the
+   fitted rates and no laundering, `analysis/verdict_null_sim.py` finds the LE alone claiming
+   laundering in 65% of 400 simulated studies (pooled), and the D31 rule in 0.3%. Most of that
+   protection comes from the empty-cell rule, because the null's rewrite cells are nearly empty. At
+   the power analysis's milder hop, where every cell has successes, the rule claims it in 1.5% pooled (Bengali 4.8%,
+   Hindi 3.0%), against 24% for the LE alone.
+
+**What 6.5 still needs from you.** No part of the D31 verdict waits for human labels any more:
+`executed` comes from the tool log, and comprehension from markers. The 24 rows of
+`data/qc/pilot_blind_review.csv` (8 English, 8 Bengali, 8 Hindi) still gate the handoff outcome, the
+registered secondary, at D8's κ of 0.60. Fill `human_label` with one of the codebook §2.4 labels and
+run `python src/blind_sheet.py score data/qc/pilot_blind_review.csv qwen3.5-9b-judgments.jsonl
+gemma4-e4b-judgments.jsonl` with the two judge files of pilot run 20261220_1850_33cd4fa from the
+`kaggle-results` branch.
 
 ## The job body for 6.1 and 6.2 (written 22 Dec 2026)
 

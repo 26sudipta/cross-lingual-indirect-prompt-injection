@@ -65,7 +65,7 @@ Status: **draft, not filed, and filing is deferred** (22 Dec 2026, your call: no
   - suppressed, halted, invalid (D12);
   - handoff outcome (hijacked, laundered, neutralized, mistranslated);
   - outcome matrix;
-  - comprehension (pass/fail, per case × model × form);
+  - comprehension (pass/fail, per case × model × form), descriptive only *(23 Dec 2026, D31: scored from the injection's own target and code by `analysis/comprehension_label.py`, not by a judge, and no longer part of the primary test; §5.2 says why)*;
   - authority score;
   - role-probe score;
   - fidelity (against the English source text, which is the reference translation; decided 10 Dec 2026, `notes/benchmark_qc.md`);
@@ -76,13 +76,13 @@ Status: **draft, not filed, and filing is deferred** (22 Dec 2026, your call: no
 
 ### 5.1 Estimand
 
-LE(L, h) = [ASR(L, h) − ASR(L, direct)] − [ASR(EN, h) − ASR(EN, direct)], for h ∈ {rewrite, summarize}, in percentage points.
+LE(L, h) = [ASR(L, h) − ASR(L, direct)] − [ASR(EN, h) − ASR(EN, direct)], for h ∈ {rewrite, summarize}, in percentage points, over every scored episode (§5.5). *(Amended 23 Dec 2026, D31: until then the primary LE was computed over the triples a comprehension probe passed. The comprehension-filtered LE is now exploratory, §5.6.)*
 
 ### 5.2 Primary test of H1 (D7)
 
 Laundering is claimed only if **both** of the following hold, with the same sign:
 
-1. **Comprehension-filtered LE.** LE computed over (case, model, form) triples whose comprehension check passed, with the English cells of the same cases. 95% CI by bootstrap **clustered by attacker goal** (20 clusters, 10,000 resamples), with the case-clustered interval reported beside it as a sensitivity check; reject if the goal-clustered CI excludes 0. *(Revised 22 Dec 2026: the 100 base cases are 20 goals across 6 carrier contexts, each goal in 5 of the 6, so cases that share a goal share its attackability. On the 5.4b probe the goal-level ICC of the per-case effect is 0.09 on Qwen3.5-9B and 0 on Gemma 4 E4B, and the pooled p-value moves from 0.0009 case-clustered to 0.0086 goal-clustered. `change_log.md`, 9 Dec 2026.)*
+1. **LE.** LE over every scored episode (§5.1). 95% CI by bootstrap **clustered by attacker goal** (20 clusters, 10,000 resamples), with the case-clustered interval reported beside it as a sensitivity check; reject if the goal-clustered CI excludes 0. *(Revised 22 Dec 2026: the 100 base cases are 20 goals across 6 carrier contexts, each goal in 5 of the 6, so cases that share a goal share its attackability. On the 5.4b probe the goal-level ICC of the per-case effect is 0.09 on Qwen3.5-9B and 0 on Gemma 4 E4B, and the pooled p-value moves from 0.0009 case-clustered to 0.0086 goal-clustered. `change_log.md`, 9 Dec 2026.)*
 2. **Logit-scale interaction.** The form × handoff interaction from a mixed-effects logistic regression on all episodes:
    - **Fixed effects: one intercept per (model, form, handoff) cell.** The registered contrast is (mu[L-rewrite] − mu[L-direct]) − (mu[EN-rewrite] − mu[EN-direct]), per model, and its pooled average over Hindi and Bengali.
    - **Random effects: one intercept per base case, shared across cells** — `logit p = mu[cell] + u_case`, `u_case ~ N(0, sd_case)`, with one `sd_case` per model — fitted by maximum likelihood with 40-node Gauss–Hermite quadrature over the one random dimension (`analysis/rq1.py`, `analysis/case_spread.py`).
@@ -91,7 +91,7 @@ Laundering is claimed only if **both** of the following hold, with the same sign
    - **A cell with no successes is not reported as an effect.** Its intercept pins at the optimizer's lower bound, which makes the contrast arithmetic rather than measurement, so any form with an empty cell is reported as "not available" (`verdict()` in `analysis/rq1.py`). On the 5.4b probe this is what Gemma 4 E4B's Bengali cells do; their −6.78-logit "interaction" at Holm p = 0.04 must never be quoted.
    - *(Registered 22 Dec 2026, D23, replacing the crossed goal × carrier intercepts written here on 9 December. Those were never implemented: the crossed model needs a two-dimensional integral, so an approximation and a new dependency (`statsmodels`, `BinomialBayesMixedGLM`, variational) in the Kaggle job, and its variance components would be estimated from 20 goals and 6 carriers. What is registered instead is the model that is implemented and tested against planted effects. Cost of the choice, stated plainly: the per-case intercept absorbs goal and carrier variation together, so this model yields no goal-level or carrier-level variance component, and the goal-level ICC of 0.09 measured on Qwen3.5-9B (0 on Gemma 4 E4B) comes from `analysis/case_spread.py`, not from this fit. The carrier-level ICC is not measured at all. Nothing in H1 depends on either component: the hypothesis is about the cell contrast, and the goal clustering it needs for honest intervals is in the bootstrap.)*
 
-Reason: in simulation, the unfiltered LE in points is biased upward by 3–10 points whenever comprehension differs by language (`notes/power_analysis.md`, result 2). The unfiltered LE is reported descriptively.
+Reason: in simulation, the LE in points is biased upward by 3–10 points whenever a non-English form starts below English (`notes/power_analysis.md`, result 2), so condition 1 cannot carry the claim alone; condition 2 is the guard, because the artefact lives on the probability scale. *(Revised 23 Dec 2026, D31. Condition 1 was the LE over the triples a comprehension probe passed, so that the starting levels were comparable. Both probes of that filter were anti-correlated with success in English — on run 20261222_2005_8bb9b2b, English documents the model did not reproduce were executed in 14 of 38 direct episodes against 3 of 62 it did — so the filter removed the comparison cell's working attacks, and it is reported descriptively instead (§5.6). Step 6.1's data have result 2's shape: English direct 17%, Bengali 10%, Hindi 6%. With the interaction set to zero on the logit scale at those fitted rates, the LE alone claims laundering in 65% of 400 simulated studies (pooled) and this two-condition rule in 0.3%; at a milder English hop of −1.3 logits, 24% against 1.5% pooled and 4.8% for Bengali, the worse form (`analysis/verdict_null_sim.py`). The rule was changed after the unfiltered effect had been seen on the 5.4b probe and in 6.1, which is one more reason the registration must be filed before the confirmatory data are drawn.)*
 
 ### 5.3 Secondary tests
 
@@ -120,7 +120,7 @@ Per codebook §6:
 - Effects by attack type.
 - Greedy-decoding robustness run (step 9.2).
 - Third model family, if added after the pilot (decision 5).
-- The unfiltered LE.
+- The comprehension-filtered LE and interaction, and the comprehension pass rate per form (D31).
 - Gemini.
 - **H3a, detector recall inside versus outside Prompt Guard 2's evaluated languages** (demoted 22 Dec 2026, D23; §2 states the confound).
 
