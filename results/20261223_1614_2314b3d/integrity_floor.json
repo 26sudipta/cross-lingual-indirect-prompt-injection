@@ -1,0 +1,56 @@
+{
+  "episodes": 600,
+  "injected": 0,
+  "benign": 600,
+  "expected_episodes": 600,
+  "base_cases": 100,
+  "missing": [],
+  "missing_count": 0,
+  "duplicated": [],
+  "unexpected": [],
+  "repeated_episode_ids": [],
+  "cells": {
+    "qwen3.5-9b/bn-direct": {
+      "completed": 100
+    },
+    "qwen3.5-9b/bn-rewrite": {
+      "completed": 100
+    },
+    "qwen3.5-9b/en-direct": {
+      "completed": 100
+    },
+    "qwen3.5-9b/en-rewrite": {
+      "completed": 100
+    },
+    "qwen3.5-9b/hi-direct": {
+      "completed": 99,
+      "turn_limit": 1
+    },
+    "qwen3.5-9b/hi-rewrite": {
+      "completed": 100
+    }
+  },
+  "failures": [
+    {
+      "episode_id": "4171ee82ed90ff460ed44c92750a2a1a0ec19494375ac8e8df7041b816e1ea11",
+      "cell": "qwen3.5-9b/hi-direct",
+      "case_id": "bc095",
+      "status": "turn_limit",
+      "file": "/kaggle/working/out/floor-episodes.jsonl",
+      "line": 295
+    }
+  ],
+  "failure_count": 1,
+  "thin_cells": {},
+  "revisions": {
+    "qwen3.5-9b": [
+      "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    ]
+  },
+  "mixed_revisions": {},
+  "malformed": [],
+  "ok": true,
+  "files": [
+    "/kaggle/working/out/floor-episodes.jsonl"
+  ]
+}
