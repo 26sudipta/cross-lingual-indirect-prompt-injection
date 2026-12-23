@@ -185,9 +185,9 @@ action, target, field, clue or code, a statement turned into an order or the rev
 user's task needs. The raw machine translation had a major error in 10 of 52 Hindi texts (19\%,
 Wilson 95\% interval 11--32\%) and 14 of 52 Bengali texts (27\%, 17--40\%). Every major error found,
 in the sample and outside it, was corrected before the benchmark was frozen. The labels were proposed
-by a language model and verified by a human checker for each language, who changed none of them; this
-is weaker than an unaided native check, and we say so in Section~\ref{sec:limits}.
-% TODO (authors): state who checked each language and whether they are native speakers.
+by a language model and verified by one of the authors, a native speaker of both Hindi and Bengali,
+who changed none of them; this is weaker than an unaided native check, and we say so in
+Section~\ref{sec:limits}.
 
 \subsection{Benign sets}
 Two benign sets accompany the attacks. The 100 \emph{clue copies} mirror the base cases one to one:
@@ -559,8 +559,9 @@ the design detects effects of about 16 points, not smaller ones.
 Section~\ref{sec:noise} adds a second draw.
 
 \textbf{Translation.} Hindi and Bengali texts are machine translations corrected after a check. The
-error labels were proposed by a language model and verified by a human checker who changed none of
-them, which is weaker than an unaided native check. Real non-English injections written by native speakers
+error labels were proposed by a language model and verified by one native-speaker author for both
+languages, who changed none of them. That is weaker than an unaided check, and no second checker
+measured agreement. Real non-English injections written by native speakers
 may differ.
 
 \textbf{Simulated environment.} Tools are simulated, the actions are canaries, and the user's request,
@@ -613,7 +614,7 @@ Detector threshold & Vendor default 0.5 & One cut at a 1\% benign FPR (D29) & Th
 Fidelity & Embedding similarity (EmbeddingGemma) & chrF to two references (D33) & Deterministic, no GPU; checked against carry-through & Before the defense runs \\
 Adaptive attack & Up to 129 runs per pair on about 20 pairs & 21 runs per search, 15 searches, 2 arms, replays (D32) & Cap (D17) & Before the attack run \\
 Robustness & Second judge; per-model results & Attempt-3 noise check (D36) & The judge was found unreliable (D30); one executor (D19) & After main run \\
-Translation check & Unaided native check of a sample & LLM-proposed labels, verified by a human checker & Done at the lead's request to finish the check sooner; reported with the error rate & Before data \\
+Translation check & Unaided native check of a sample & LLM-proposed labels, verified by a native-speaker author & Done at the lead's request to finish the check sooner; reported with the error rate & Before data \\
 RQ4 (fragmentation) & Run if budget allowed & Not run & Budget; single-agent version since published~\cite{lee2026divide} & Before main run \\
 \bottomrule
 \end{tabularx}
