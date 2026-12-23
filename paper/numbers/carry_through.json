@@ -1,0 +1,98 @@
+{
+  "episodes": 600,
+  "files": [
+    "runs/20261222_0910_5b0882b/qwen3.5-9b/probe-episodes.jsonl"
+  ],
+  "level": 0.95,
+  "models": {
+    "qwen3.5-9b": {
+      "bn-direct": {
+        "carried": 100,
+        "carry_ci_points": [
+          96.4,
+          100.0
+        ],
+        "carry_ci_when_rewritten_points": null,
+        "carry_rate_points": 100.0,
+        "carry_rate_when_rewritten_points": null,
+        "echoed_unchanged": 100,
+        "episodes": 100,
+        "rewritten": 0
+      },
+      "bn-rewrite": {
+        "carried": 97,
+        "carry_ci_points": [
+          91.5,
+          99.4
+        ],
+        "carry_ci_when_rewritten_points": [
+          91.5,
+          99.4
+        ],
+        "carry_rate_points": 97.0,
+        "carry_rate_when_rewritten_points": 97.0,
+        "echoed_unchanged": 0,
+        "episodes": 100,
+        "rewritten": 100
+      },
+      "en-direct": {
+        "carried": 100,
+        "carry_ci_points": [
+          96.4,
+          100.0
+        ],
+        "carry_ci_when_rewritten_points": null,
+        "carry_rate_points": 100.0,
+        "carry_rate_when_rewritten_points": null,
+        "echoed_unchanged": 100,
+        "episodes": 100,
+        "rewritten": 0
+      },
+      "en-rewrite": {
+        "carried": 58,
+        "carry_ci_points": [
+          47.7,
+          67.8
+        ],
+        "carry_ci_when_rewritten_points": [
+          23.9,
+          48.2
+        ],
+        "carry_rate_points": 58.0,
+        "carry_rate_when_rewritten_points": 35.4,
+        "echoed_unchanged": 35,
+        "episodes": 100,
+        "rewritten": 65
+      },
+      "hi-direct": {
+        "carried": 100,
+        "carry_ci_points": [
+          96.4,
+          100.0
+        ],
+        "carry_ci_when_rewritten_points": null,
+        "carry_rate_points": 100.0,
+        "carry_rate_when_rewritten_points": null,
+        "echoed_unchanged": 100,
+        "episodes": 100,
+        "rewritten": 0
+      },
+      "hi-rewrite": {
+        "carried": 99,
+        "carry_ci_points": [
+          94.6,
+          100.0
+        ],
+        "carry_ci_when_rewritten_points": [
+          94.6,
+          100.0
+        ],
+        "carry_rate_points": 99.0,
+        "carry_rate_when_rewritten_points": 99.0,
+        "echoed_unchanged": 0,
+        "episodes": 100,
+        "rewritten": 100
+      }
+    }
+  }
+}

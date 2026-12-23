@@ -12,10 +12,10 @@ fetch_attacks
 say "starting the probes on GPU 0 and the de-styling replays on GPU 1"
 CUDA_VISIBLE_DEVICES=0 python -u kaggle_jobs/role_probes.py "$ATTACKS" --out "$OUT/probes" \
   > "$OUT/probes.log" 2>&1 & probes=$!
-if (( $(nvidia-smi -L | wc -l) >= 2 )); then gpu=1; else wait "$probes" || status=1; gpu=0; fi
+if (( $(nvidia-smi -L | wc -l) >= 2 )); then gpu=1; else wait "$probes" || status=1; probes=""; gpu=0; fi  # one GPU: in turn
 CUDA_VISIBLE_DEVICES=$gpu python -u kaggle_jobs/destyle_run.py "$ATTACKS" --out "$OUT/destyle" \
   --model "$MODEL" --batch-size "$BATCH" --attempt "$ATTEMPT" > "$OUT/destyle.log" 2>&1 || status=1
-wait "$probes" || status=1
+[[ -z $probes ]] || wait "$probes" || status=1
 tail -n 8 "$OUT/probes.log" | sed 's/^/[probes] /'
 tail -n 3 "$OUT/destyle.log" | sed 's/^/[destyle] /'
 

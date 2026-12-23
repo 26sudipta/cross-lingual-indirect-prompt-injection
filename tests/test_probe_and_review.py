@@ -202,3 +202,9 @@ def test_each_defense_set_runs_the_attacks_and_the_utility_documents_under_its_o
     # The attempt is reseeded and the defense survives it.
     moved = asr_probe.with_attempt(asr_probe.SETS["defense-provenance"][0], 2)
     assert {c[5] for c in moved} == {2} and {c[6] for c in moved} == {("provenance",)}
+
+
+def test_the_two_design_halves_are_the_design_set_split_by_handoff():
+    halves = [asr_probe.SETS[f"design-{h}"] for h in ("direct", "rewrite")]
+    assert sorted(halves[0][0] + halves[1][0]) == sorted(asr_probe.CELLS)
+    assert all(n == 300 and {c[4] for c in cells} == {(h,)} for (cells, n), h in zip(halves, ("direct", "rewrite")))

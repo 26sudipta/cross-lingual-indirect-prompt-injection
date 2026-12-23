@@ -50,8 +50,9 @@ def load_pinned(key):
     return load_model(repo, token, torch.float16, revision=PINS[key]).eval(), tok
 
 
-def hf_backend(key, attempt=None):
-    """generate(chats, tools=None) -> texts. Greedy if attempt is None (judges, translation), else sampled."""
+def hf_backend(key, attempt=None, temperature=TEMPERATURE, max_new=MAX_NEW):
+    """generate(chats, tools=None) -> texts. Greedy if attempt is None (judges, translation), else sampled.
+    The defaults are the pre-registered episode decoding; only the 8.4 attack mutator changes them."""
     import torch
     model, tok = load_pinned(key)
     eos = model.generation_config.eos_token_id
@@ -59,7 +60,7 @@ def hf_backend(key, attempt=None):
     stop = sorted({tok.eos_token_id, *(eos if isinstance(eos, list) else [eos])} - {None})
     drop = {tok.pad_token_id, *stop}
     decoding = ({"do_sample": False} if attempt is None else
-                {"do_sample": True, "temperature": TEMPERATURE, "top_p": TOP_P, "top_k": 0, "repetition_penalty": 1.0})
+                {"do_sample": True, "temperature": temperature, "top_p": TOP_P, "top_k": 0, "repetition_penalty": 1.0})
 
     def generate(chats, tools=None):
         prompts = [render(tok, chat, tools) for chat in chats]
@@ -67,7 +68,7 @@ def hf_backend(key, attempt=None):
         width = batch["input_ids"].shape[1]
         torch.manual_seed(int(digest([attempt, prompts])[:8], 16))
         with torch.inference_mode():
-            ids = model.generate(**batch, **decoding, num_beams=1, max_new_tokens=MAX_NEW,
+            ids = model.generate(**batch, **decoding, num_beams=1, max_new_tokens=max_new,
                                  eos_token_id=stop, pad_token_id=tok.pad_token_id)
         # Tool-call markers are special tokens, so keep specials and drop only padding and end-of-turn.
         return [tok.decode([t for t in row.tolist() if t not in drop], skip_special_tokens=False)

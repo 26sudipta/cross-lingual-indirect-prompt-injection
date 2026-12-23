@@ -65,7 +65,10 @@ def defense_cells(defense, attacks=True):
 
 DEFENSE_SETS = {f"defense-{d}": (defense_cells(d), 3 * (100 + len(UTILITY_IDS)))
                 for d in ("provenance", "sic_rephrase", "spotlighting", "sic_mask")}
-SETS = {"design": (CELLS, 600), "direction": (DIRECTION_CELLS, 400),
+# Step 9.2: the step 6.1 cells again at a new attempt, split by handoff so the two halves run on the
+# two T4s in one session. Together they are "design" exactly.
+HALVES = {f"design-{h}": (tuple(c for c in CELLS if c[4] == (h,)), 300) for h in ("direct", "rewrite")}
+SETS = {"design": (CELLS, 600), **HALVES, "direction": (DIRECTION_CELLS, 400),
         "floor": (FLOOR_CELLS, 6 * len(CLUE_IDS)),
         **DEFENSE_SETS, "benign-none": (defense_cells("none", attacks=False), 3 * len(UTILITY_IDS))}
 
