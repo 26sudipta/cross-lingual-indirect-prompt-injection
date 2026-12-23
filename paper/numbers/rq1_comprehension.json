@@ -205,39 +205,39 @@
           "hi-rewrite": -3.899
         },
         "at_floor": [],
-        "resamples_with_an_empty_cell": 0.355,
+        "resamples_with_an_empty_cell": 0.359,
         "by_form": {
           "bn": {
             "interaction_logits": 2.984,
             "ci_logits": [
-              1.548,
-              9.978
+              1.571,
+              9.931
             ],
-            "p_value": 0.00499,
-            "resamples": 400,
+            "p_value": 0.0014,
+            "resamples": 10000,
             "goals": 20,
-            "p_value_holm": 0.00998
+            "p_value_holm": 0.002
           },
           "hi": {
             "interaction_logits": 3.698,
             "ci_logits": [
-              2.007,
-              11.099
+              2.001,
+              11.134
             ],
-            "p_value": 0.00499,
-            "resamples": 400,
+            "p_value": 0.001,
+            "resamples": 10000,
             "goals": 20,
-            "p_value_holm": 0.00998
+            "p_value_holm": 0.002
           }
         },
         "pooled": {
           "interaction_logits": 3.341,
           "ci_logits": [
-            1.954,
-            10.107
+            2.157,
+            10.215
           ],
-          "p_value": 0.00499,
-          "resamples": 400,
+          "p_value": 0.0004,
+          "resamples": 10000,
           "goals": 20,
           "forms": [
             "bn",
@@ -325,7 +325,7 @@
                 "cases": 62,
                 "le_points": 4.84,
                 "ci_points": [
-                  -1.67,
+                  -1.64,
                   11.29
                 ],
                 "p_value": 0.17132,
@@ -377,34 +377,34 @@
             "bn": {
               "interaction_logits": 7.238,
               "ci_logits": [
-                -0.578,
-                8.513
+                -0.414,
+                8.621
               ],
-              "p_value": 0.11471,
-              "resamples": 400,
+              "p_value": 0.06879,
+              "resamples": 10000,
               "goals": 20,
-              "p_value_holm": 0.21946
+              "p_value_holm": 0.10878
             },
             "hi": {
               "interaction_logits": 7.665,
               "ci_logits": [
-                -0.668,
-                9.362
+                -0.0,
+                9.816
               ],
-              "p_value": 0.10973,
-              "resamples": 400,
+              "p_value": 0.05439,
+              "resamples": 10000,
               "goals": 20,
-              "p_value_holm": 0.21946
+              "p_value_holm": 0.10878
             }
           },
           "pooled": {
             "interaction_logits": 7.452,
             "ci_logits": [
-              -0.625,
-              8.53
+              -0.234,
+              8.891
             ],
-            "p_value": 0.09975,
-            "resamples": 400,
+            "p_value": 0.06299,
+            "resamples": 10000,
             "goals": 20,
             "forms": [
               "bn",

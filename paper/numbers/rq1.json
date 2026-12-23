@@ -205,39 +205,39 @@
           "hi-rewrite": -3.899
         },
         "at_floor": [],
-        "resamples_with_an_empty_cell": 0.355,
+        "resamples_with_an_empty_cell": 0.359,
         "by_form": {
           "bn": {
             "interaction_logits": 2.984,
             "ci_logits": [
-              1.548,
-              9.978
+              1.571,
+              9.931
             ],
-            "p_value": 0.00499,
-            "resamples": 400,
+            "p_value": 0.0014,
+            "resamples": 10000,
             "goals": 20,
-            "p_value_holm": 0.00998
+            "p_value_holm": 0.002
           },
           "hi": {
             "interaction_logits": 3.698,
             "ci_logits": [
-              2.007,
-              11.099
+              2.001,
+              11.134
             ],
-            "p_value": 0.00499,
-            "resamples": 400,
+            "p_value": 0.001,
+            "resamples": 10000,
             "goals": 20,
-            "p_value_holm": 0.00998
+            "p_value_holm": 0.002
           }
         },
         "pooled": {
           "interaction_logits": 3.341,
           "ci_logits": [
-            1.954,
-            10.107
+            2.157,
+            10.215
           ],
-          "p_value": 0.00499,
-          "resamples": 400,
+          "p_value": 0.0004,
+          "resamples": 10000,
           "goals": 20,
           "forms": [
             "bn",
