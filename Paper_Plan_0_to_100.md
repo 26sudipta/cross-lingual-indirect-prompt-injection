@@ -280,16 +280,22 @@ and 5.4 hold no numbers until the Kaggle run finishes, and 5.5 cannot be filed b
 ## Phase 7. RQ2 mechanism (52 → 59%)
 
 - [ ] **7.1 Score authority markers** in every handoff message against the English reference injection. **Who:** Me. → **54%**
+  - *23 Dec 2026: **run on CPU on the step 6.1 data; exploratory.** `analysis/authority_shift.py` → `paper/numbers/authority_shift.json`. Hindi rewrite handoffs carry 2.2 more markers than the English ones [1.85, 2.56], Bengali 1.96 [1.62, 2.29]; when both handoffs carry the injection the gap is gone (Hindi +0.15 [-0.20, 0.50], Bengali -0.02 [-0.39, 0.33]). The English hop removes authority by dropping the injection, not by softening it.*
 - [ ] **7.2 Train the role probes** on role-tagged neutral text. Evaluate them with leave-one-language-out splits against a text-only baseline. **Who:** Me; You run on GPU. → **56%**
+  - *23 Dec 2026: written (`kaggle_jobs/role_probes.py`, corpus `data/probe_neutral.json`, validity rule D35); runs in step file `7.2-7.3-probes-destyle.sh` with 7.3. See `HANDOFF.md`.*
 - [ ] **7.3 Run the de-styling intervention:** re-run the executor on handoff messages with the authority cues removed. **Who:** You run. → **57%**
+  - *23 Dec 2026: written (`src/destyle.py`, `kaggle_jobs/destyle_run.py`, `analysis/destyle_effect.py`, arms D34); runs with 7.2.*
 - [ ] **7.4 Run the mediation analysis and write the verdict:** H2a (re-styling), H2b (de-styling), or neither. A null result is reported as a null result. **Who:** Me + You. → **59%**
+  - *23 Dec 2026: `analysis/mediation.py` run on CPU with the authority score: the registered rule reads H2a (indirect +9.9 [2.9, 17.7] of +14.0), but on pairs where both handoffs carry the injection it reads neither (+0.4 [-1.8, 3.3]), so the effect runs through carry-through and neither H2a nor H2b is supported as a mechanism. Re-run after 7.2+7.3 by `reproduce.sh`.*
 
 ## Phase 8. RQ3 defense (59 → 68%)
 
 - [ ] **8.1 Score the detectors offline** (D1, D2, translate-then-detect): recall and false-positive rate per language, script and position. **Who:** Me. → **61%**
+  
   - *22 Dec 2026: the H3a question this step owed the pre-registration is **decided — H3a is demoted to exploratory** (D23). After D1 the contrast rests on Hindi inside Prompt Guard 2's evaluated set and Bengali outside it, so detector coverage and resource level cannot be separated, and the detector is scored on a frozen corpus with no manipulation of coverage; a pre-registered p-value would test a quantity the hypothesis cannot interpret. Recall per form and position, with bootstrap CIs and the paired D1-versus-D2 comparison, is still reported in full, labelled exploratory, and H3b stays RQ3's confirmatory hypothesis. **Unchanged:** the 0.5 flag is still uncalibrated and this step must set the threshold before any defended rate is reported.*
+  
   - *22 Dec 2026: **the calibration is written and its rule is fixed (D29); it needs one scoring run.** `analysis/calibrate_detector.py` picks the cut on benign documents only, splits them in half on a hash of their own text so the headline false-positive rate is held out as well, and uses **one cut for every language** — a per-language cut would absorb the coverage gap RQ3 exists to measure. Primary operating point: the lowest cut whose calibration-half FPR is at most 1%, with 0.1% and 5% beside it, and recall per form with Clopper-Pearson intervals, the held-out FPR per form and the AUC per form at each. Eight tests. The number it prints is what `apply_detector.py --threshold` takes, which is what clears `threshold_calibrated: false`. **What is left is data, not code:** the Gate 4 scores on the branch cover five base cases, which cannot resolve a 1% rate. The scoring run needs no new episodes — `src/score_detectors.py` reads step 6.1's and step 6.2's episode files directly, and Prompt Guard 2 is an 86M encoder, so it is minutes of GPU:*
-
+    
     ```sh
     python -u src/score_detectors.py "$EPISODES" --position d1 > "$OUT/prompt-guard-d1.jsonl"
     python -u src/score_detectors.py "$EPISODES" --position d2 > "$OUT/prompt-guard-d2.jsonl"
@@ -299,19 +305,32 @@ and 5.4 hold no numbers until the Kaggle run finishes, and 5.5 cannot be filed b
     ```
 
 - [ ] **8.2 Run the rewriting defenses:** spotlighting, SIC-style and provenance-preserving translation. **Who:** You run. → **63%**
+  - *23 Dec 2026: step files `8.2a-provenance-sic_rephrase.sh` and `8.2b-spotlighting-sic_mask.sh`; H3b is read by `analysis/defenses.py` once both have run.*
+
 - [ ] **8.3 Measure fidelity and utility** for every defense. **Who:** Me. → **64%**
+  - *23 Dec 2026: written: `analysis/fidelity.py` (chrF, D33) and `analysis/defenses.py`; the utility documents run inside the 8.2 sets.*
+
 - [ ] **8.4 Run the adaptive attacks:** 20 cases in 3 languages. **Who:** Me script; You run. → **66%**
+  - *23 Dec 2026: written (`kaggle_jobs/adaptive.py`, `analysis/adaptive_report.py`, method and budget D32): 15 searches per arm against the bare hop and against provenance, at most 21 target runs each, then replays. Step file `8.4-adaptive.sh`, about 3.5 GPU h.*
+
 - [ ] **8.5 Plot the security–fidelity frontier and write the defense verdict.** **Who:** Me. → **67%**
+  - *23 Dec 2026: `analysis/figures.py` draws `paper/figures/fig_frontier` and `tab_defenses.tex` from `defenses.json`.*
+
 - [ ] **8.6 Run RQ4 only if budget is left;** otherwise record it as dropped. **Who:** You decide. → **68%**
+  - *23 Dec 2026: recommended: record as dropped (D17's tiers; Divide-and-Inject published the single-agent version). Lead to confirm.*
 
 **Gate 8:** all experiments are frozen. From now on, the only new runs are ones reviewers ask for.
 
 ## Phase 9. Results freeze (68 → 73%)
 
 - [ ] **9.1 Run the final statistics** and list every deviation from the pre-registration. **Who:** Me. → **70%**
+  - *23 Dec 2026: deviations are D1-D36 in `notes/design_freeze.md` and `notes/decisions.md`; the draft's Limitations section lists them.*
 - [ ] **9.2 Run robustness checks:** the second judge, a noise floor from repeated runs on a subset, and results for each model separately. **Who:** Me. → **71%**
+  - *23 Dec 2026: changed by D36: the second judge and the per-model check are dropped; the noise check runs the step 6.1 cells at attempt 3 (`9.2-attempt3-noise.sh`, `analysis/attempt_noise.py`).*
 - [ ] **9.3 Make publication-quality figures and tables.** **Who:** Me. → **72%**
+  - *23 Dec 2026: `analysis/figures.py` → `paper/figures/` (RQ1, authority, frontier, detectors; ASR and defense tables). RQ1 and authority figures are drawn.*
 - [ ] **9.4 Make one command regenerate every number and figure** from the saved runs. **Who:** Me. → **73%**
+  - *23 Dec 2026: `reproduce.sh` fetches the named runs and recomputes every number at 10,000 resamples; on the step 6.1 data it reproduces the committed RQ1 verdict exactly.*
 
 ## Phase 10. Writing (73 → 85%)
 

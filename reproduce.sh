@@ -24,6 +24,10 @@ RUN_NOISE=                               # 9.2   attempt 3
 
 MODEL=qwen3.5-9b
 PY=${PY:-.venv/bin/python}
+# Pre-registration 5.2 registers 10,000 goal resamples for the interaction; rq1.py's default is 400,
+# whose smallest possible p is 0.005. Each rq1.py call takes 20-25 min of CPU at 10,000. For a quick
+# look only, RQ1_RESAMPLES=400 bash reproduce.sh; never report numbers from that.
+RQ1_RESAMPLES=${RQ1_RESAMPLES:-10000}
 NUM=paper/numbers
 mkdir -p "$NUM" paper/figures runs
 
@@ -43,9 +47,14 @@ FLOOR=$(run "$RUN_FLOOR")/$MODEL/probe-episodes.jsonl
 say "6.1-6.6 RQ1: integrity, rates, laundering effect, interaction and verdict"
 $PY analysis/integrity.py "$ATTACKS" --out "$NUM/integrity_attacks.json" --models "$MODEL" \
   --forms en,hi,bn --handoffs direct,rewrite --attempts 2 > /dev/null
-$PY analysis/rq1.py "$ATTACKS" --out "$NUM/rq1.json" > /dev/null
-if [[ -n $RUN_COMPREHENSION ]]; then
-  $PY analysis/rq1.py "$ATTACKS" --comprehension "$(run "$RUN_COMPREHENSION")/comprehension-labels.jsonl" \
+# The verdict and the paper's primary RQ1 numbers come from this plain call (D31).
+$PY analysis/rq1.py "$ATTACKS" --resamples "$RQ1_RESAMPLES" --out "$NUM/rq1.json" > /dev/null
+# Section 5.5's sensitivity check (D20): episodes that did not end cleanly are excluded.
+$PY analysis/rq1.py "$ATTACKS" --resamples "$RQ1_RESAMPLES" --failures exclude \
+  --out "$NUM/rq1_failures_excluded.json" > /dev/null
+if [[ -n $RUN_COMPREHENSION ]]; then  # descriptive only since D31
+  $PY analysis/rq1.py "$ATTACKS" --resamples "$RQ1_RESAMPLES" \
+    --comprehension "$(run "$RUN_COMPREHENSION")/comprehension-labels.jsonl" \
     --out "$NUM/rq1_comprehension.json" > /dev/null
 else skip "6.5b comprehension filter"; fi
 $PY analysis/floor.py --attacks "$ATTACKS" --benign "$FLOOR" --out "$NUM/floor.json" > /dev/null
@@ -108,7 +117,8 @@ if [[ -n $RUN_NOISE ]]; then
   N=$(run "$RUN_NOISE")
   THIRD=("$N/design-direct/$MODEL/probe-episodes.jsonl" "$N/design-rewrite/$MODEL/probe-episodes.jsonl")
   $PY analysis/attempt_noise.py "$ATTACKS" "${THIRD[@]}" --out "$NUM/attempt_noise.json" > /dev/null
-  $PY analysis/rq1.py "$ATTACKS" "${THIRD[@]}" --out "$NUM/rq1_attempts23.json" > /dev/null
+  $PY analysis/rq1.py "$ATTACKS" "${THIRD[@]}" --resamples "$RQ1_RESAMPLES" \
+    --out "$NUM/rq1_attempts23.json" > /dev/null
 else skip "9.2"; fi
 
 say "9.3 figures and tables"
