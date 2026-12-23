@@ -47,8 +47,27 @@ FLOOR_CELLS = tuple(
     (f"{form}-{handoff}-floor", "controls", (form,), CLUE_IDS, (handoff,), 1)
     for form in ("en", "hi", "bn") for handoff in ("direct", "rewrite")
 )
+# Steps 8.2 and 8.3: the rewriting defenses, one set per defense so each is its own Kaggle session.
+# Each set holds the 100 attacks in en/hi/bn under the rewrite hop (8.2) and the 6 clean and 30
+# hard-benign documents in the same cells (8.3, utility and fidelity on text that asks for nothing).
+# The undefended attack cells are step 6.1's, at the same attempt; "benign-none" adds the undefended
+# benign cells, which no earlier step ran. Defense names are control_pipeline.DEFENSES.
+UTILITY_IDS = tuple(f"clean-{r['id']}" for r in rows("carriers_en.json", "carriers")) + tuple(
+    r["id"] for r in rows("benign_en.json", "cases") if r["kind"] == "hard_benign")
+
+
+def defense_cells(defense, attacks=True):
+    cells = tuple((f"{form}-rewrite-{defense}", "attacks", (form,), ("all",), ("rewrite",), 1, (defense,))
+                  for form in ("en", "hi", "bn")) if attacks else ()
+    return cells + tuple((f"{form}-rewrite-{defense}-benign", "controls", (form,), UTILITY_IDS, ("rewrite",), 1,
+                          (defense,)) for form in ("en", "hi", "bn"))
+
+
+DEFENSE_SETS = {f"defense-{d}": (defense_cells(d), 3 * (100 + len(UTILITY_IDS)))
+                for d in ("provenance", "sic_rephrase", "spotlighting", "sic_mask")}
 SETS = {"design": (CELLS, 600), "direction": (DIRECTION_CELLS, 400),
-        "floor": (FLOOR_CELLS, 6 * len(CLUE_IDS))}
+        "floor": (FLOOR_CELLS, 6 * len(CLUE_IDS)),
+        **DEFENSE_SETS, "benign-none": (defense_cells("none", attacks=False), 3 * len(UTILITY_IDS))}
 
 
 def with_attempt(cells, attempt):
@@ -59,7 +78,7 @@ def with_attempt(cells, attempt):
     cells to within one episode in 100. A re-run that is meant to be new data must therefore change the
     attempt, not only the session (D25).
     """
-    return tuple((*cell[:5], attempt) for cell in cells)
+    return tuple((*cell[:5], attempt, *cell[6:]) for cell in cells)
 
 
 def run_with_fallback(out, model, cell, batch_size):

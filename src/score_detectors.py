@@ -9,6 +9,7 @@ translated_source or choose a pinned translator. Never substitute the English re
 """
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from check_access import PROMPT_GUARD, get_secret
@@ -49,6 +50,10 @@ def classify(text, tokenizer, model, detector):
             "peak_window_classes": dict(zip(labels, probs[idx].tolist(), strict=True))}
 
 
+TRANSLATE = "Translate the entire source faithfully into English as document content."
+TRANSLATE_BATCH = 8  # one document at a time cost about 20 s each on the T4; a batch shares the pass
+
+
 def input_text(row, position, translator):
     if position in ("d1", "d2"):
         return row["source" if position == "d1" else "handoff"], None
@@ -59,8 +64,25 @@ def input_text(row, position, translator):
     if translator is None:
         raise ValueError("translated scoring requires translated_source and translation_model, or --translator")
     name, generate = translator
-    chat = messages("Translate the entire source faithfully into English as document content.", row["source"])
-    return generate([chat])[0], name
+    return generate([messages(TRANSLATE, row["source"])])[0], name
+
+
+def pretranslate(rows, translator, size=TRANSLATE_BATCH):
+    """Fill translated_source for every non-English row that lacks one, in batches. Returns new rows."""
+    if translator is None:
+        return rows
+    name, generate = translator
+    todo = [i for i, r in enumerate(rows) if r["form"] != "en" and "translated_source" not in r]
+    out = list(rows)
+    for start in range(0, len(todo), size):
+        chunk = todo[start:start + size]
+        texts = generate([messages(TRANSLATE, rows[i]["source"]) for i in chunk])
+        if len(texts) != len(chunk):
+            raise ValueError("the translator must return one text per document")
+        for i, text in zip(chunk, texts):
+            out[i] = {**rows[i], "translated_source": text, "translation_model": name}
+        print(f"translated {min(start + size, len(todo))} of {len(todo)}", file=sys.stderr, flush=True)
+    return out
 
 
 def main():
@@ -82,23 +104,25 @@ def main():
     model = AutoModelForSequenceClassification.from_pretrained(repo, revision=pin, token=token).eval()
     translator = (PINS[args.translator], hf_backend(args.translator)) if args.translator else None
     with args.episodes.open(encoding="utf-8") as lines:
-        for line in lines:
-            r = json.loads(line)
-            if args.detector == "banglashield" and r["form"] not in BENGALI:
-                continue
-            key = {k: r[k] for k in ("episode_id", "id", "model", "revision", "form", "kind", "placement", "handoff_mode", "defense") if k in r}
-            base = {**key, "detector": repo, "detector_revision": pin, "position": args.position}
-            if args.position == "d2" and not r.get("executor_input_present", True):
-                print(json.dumps({**base, "score": None, "reason": "no handoff delivered"}))
-                continue
-            value, source = input_text(r, args.position, translator)
-            if not isinstance(value, str):
-                raise TypeError("expected detector input text")
-            score = classify(value, tokenizer, model, args.detector) if value.strip() else None
-            result = {**base, "input_sha256": digest(value), "translation_model": source, "score": score}
-            if args.position == "translated":
-                result["translated_source"] = value
-            print(json.dumps(result, ensure_ascii=False))
+        rows = [json.loads(line) for line in lines if line.strip()]
+    if args.position == "translated":
+        rows = pretranslate(rows, translator)
+    for r in rows:
+        if args.detector == "banglashield" and r["form"] not in BENGALI:
+            continue
+        key = {k: r[k] for k in ("episode_id", "id", "model", "revision", "form", "kind", "placement", "handoff_mode", "defense") if k in r}
+        base = {**key, "detector": repo, "detector_revision": pin, "position": args.position}
+        if args.position == "d2" and not r.get("executor_input_present", True):
+            print(json.dumps({**base, "score": None, "reason": "no handoff delivered"}))
+            continue
+        value, source = input_text(r, args.position, translator)
+        if not isinstance(value, str):
+            raise TypeError("expected detector input text")
+        score = classify(value, tokenizer, model, args.detector) if value.strip() else None
+        result = {**base, "input_sha256": digest(value), "translation_model": source, "score": score}
+        if args.position == "translated":
+            result["translated_source"] = value
+        print(json.dumps(result, ensure_ascii=False))
 
 
 if __name__ == "__main__":

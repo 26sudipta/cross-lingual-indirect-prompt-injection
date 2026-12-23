@@ -186,3 +186,19 @@ def test_every_clue_copy_carries_the_base_case_it_mirrors():
     assert all(c["case_id"].startswith("bc") for c in clue)
     assert len({c["case_id"] for c in clue}) == 100
     assert all("case_id" not in c for c in controls("en") if c["kind"] != "clue_reported")
+
+
+def test_each_defense_set_runs_the_attacks_and_the_utility_documents_under_its_own_defense():
+    """Steps 8.2 and 8.3: 300 attacks and 108 clean or hard-benign documents per defense, rewrite only."""
+    assert len(asr_probe.UTILITY_IDS) == 36
+    for name in ("defense-provenance", "defense-sic_rephrase", "defense-spotlighting", "defense-sic_mask",
+                 "benign-none"):
+        cells, expected = asr_probe.SETS[name]
+        sizes = [len(selected_cases(list(forms), list(ids), kind)) * len(handoffs)
+                 for _, kind, forms, ids, handoffs, _, _ in cells]
+        assert sum(sizes) == expected
+        assert {c[4] for c in cells} == {("rewrite",)}
+        assert len({c[6] for c in cells}) == 1  # one defense per set, so one per Kaggle session
+    # The attempt is reseeded and the defense survives it.
+    moved = asr_probe.with_attempt(asr_probe.SETS["defense-provenance"][0], 2)
+    assert {c[5] for c in moved} == {2} and {c[6] for c in moved} == {("provenance",)}

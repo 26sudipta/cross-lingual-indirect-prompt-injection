@@ -34,9 +34,10 @@ EPISODES_PER_MODEL = 25
 
 def run_cell(out, model, cell, batch_size):
     """Run one cell and return its episodes and wall-clock seconds. The weights are already loaded."""
-    name, kind, forms, ids, handoffs, attempt = cell
+    name, kind, forms, ids, handoffs, attempt, *rest = cell
+    defenses = rest[0] if rest else ("none",)  # a seventh item names the defenses (step 8.2)
     cases = selected_cases(list(forms), list(ids), kind)
-    config = configure(model, kind, forms, ids, handoffs, ("none",), batch_size, attempt, cases)
+    config = configure(model, kind, forms, ids, handoffs, defenses, batch_size, attempt, cases)
     folder = out / name
     start = time.monotonic()
     count = run(folder, config, cases, lambda: hf_backend(model, attempt))

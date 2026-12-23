@@ -1,6 +1,9 @@
 """The Kaggle runner's file collection and secret masking, without Kaggle or GitHub."""
+import re
 import sys
 from pathlib import Path
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "kaggle_jobs"))
 import runner  # noqa: E402
@@ -46,55 +49,53 @@ def test_push_results_starts_the_branch_then_adds_to_it(tmp_path):
     assert listing == ["results/run1/exit_code", "results/run2/exit_code"]
 
 
-def test_probe_job_propagates_a_model_failure_and_runs_every_report(tmp_path):
-    import os
-    import subprocess
+STEPS = sorted((runner.REPO / "kaggle_jobs" / "steps").glob("*.sh"))
+SCRIPT = re.compile(r"^(?:-u )?((?:src|analysis|kaggle_jobs)/[\w.-]+\.py)")
 
+
+def fake_tools(folder):
+    """nvidia-smi, curl, sha256sum and python stand-ins that log what a step asks them to do."""
     def fake(name, source):
-        path = tmp_path / name
+        path = folder / name
         path.write_text("#!/bin/bash\n" + source)
         path.chmod(0o755)
 
     fake("nvidia-smi", 'for ((i=0; i<GPUS; i++)); do echo "GPU $i"; done\n')
     fake("curl", 'while [[ $# -gt 0 ]]; do [[ "$1" == -o ]] && { echo "{}" > "$2"; shift; }; shift; done\n')
     fake("sha256sum", 'echo "0000 $1"\n')
-    fake("python", 'if [[ "$1" == -u ]]; then shift; fi\n'
-         'case "$1" in\n'
-         '  kaggle_jobs/asr_probe.py)\n'
-         '    echo "$4 $6 $8 ${10}" >> "$OUT/calls"\n'
-         '    mkdir -p "$OUT/$4"\n'
-         '    touch "$OUT/$4/probe-episodes.jsonl" "$OUT/$4/probe-timings.json"\n'
-         '    [[ "$4" != "$FAIL_MODEL" ]] ;;\n'
-         '  src/measure_saved.py)\n'
-         '    echo "$2 ${5}" >> "$OUT/calls"\n'
-         '    [[ "$5" != "$FAIL_MODEL" ]] ;;\n'
-         '  kaggle_jobs/label_inputs.py|analysis/integrity.py|analysis/rq1.py|analysis/carry_through.py'
-         '|analysis/case_spread.py|analysis/floor.py|analysis/comprehension_label.py|analysis/budget.py)\n'
-         '    echo "$*" >> "$OUT/reports" ;;\n'
-         '  *) exit 0 ;;\n'
-         'esac\n')
-    for n, failure, expected in [(1, "", 0), (2, "", 0), (2, "qwen3.5-9b", 1)]:
-        out = tmp_path / f"out-{n}-{failure}"
-        out.mkdir()
-        env = {**os.environ, "PATH": f'{tmp_path}:{os.environ["PATH"]}', "GPUS": str(n),
-               "FAIL_MODEL": failure, "OUT": str(out), "CUDA_VISIBLE_DEVICES": ""}
-        job = subprocess.run(["bash", str(runner.REPO / "kaggle_jobs/job.sh")], env=env, check=False)
-        assert job.returncode == expected
-        # Step 6.5b runs the comprehension probe alone, over step 6.1's fetched episodes; the handoff
-        # judge of the first pass is not repeated.
-        assert (out / "calls").read_text().splitlines() == ["comprehension qwen3.5-9b"]
-        # Every report still runs, in order, even after the probe failed, and the integrity check on
-        # the fetched file runs before anything reads it.
-        reports = (out / "reports").read_text().splitlines()
-        assert [line.split()[0] for line in reports] == [
-            "analysis/integrity.py", "kaggle_jobs/label_inputs.py", "analysis/comprehension_label.py",
-            "analysis/rq1.py", "analysis/budget.py"]
-        # 6.4 is told the design, so a cell that never ran at all is missing rather than invisible.
-        assert "--forms en,hi,bn --handoffs direct,rewrite --attempts 2" in reports[0]
-        # 6.6 reruns with the registered filter, over the deterministic labels, not the judge's.
-        assert "--comprehension " in reports[3] and "comprehension-labels.jsonl" in reports[3]
-        assert all(str(out) in line for line in reports)
-        assert "--spent" in reports[-1]
+    # python -c (the hour count) runs for real; every script call is logged and succeeds.
+    fake("python", f'if [[ "$1" == -c ]]; then exec "{sys.executable}" "$@"; fi\n'
+         'echo "$*" >> "$OUT/calls"\n')
+
+
+@pytest.mark.parametrize("step", STEPS, ids=lambda s: s.name)
+def test_every_step_file_runs_end_to_end_with_fake_tools(tmp_path, step):
+    import os
+    import subprocess
+    if step.name == "common.sh":
+        pytest.skip("sourced by every step, not a step itself")
+    fake_tools(tmp_path)
+    out = tmp_path / "out"
+    out.mkdir()
+    env = {**os.environ, "PATH": f'{tmp_path}:{os.environ["PATH"]}', "GPUS": "2", "OUT": str(out),
+           "STEP_FILE": str(step.relative_to(runner.REPO))}
+    job = subprocess.run(["bash", "kaggle_jobs/job.sh"], cwd=runner.REPO, env=env, capture_output=True,
+                         text=True, check=False)
+    assert job.returncode == 0, job.stdout + job.stderr
+    assert f"=== Step " in job.stdout and "exit status 0" in job.stdout
+    calls = (out / "calls").read_text().splitlines()
+    scripts = [m.group(1) for line in calls if (m := SCRIPT.match(line))]
+    assert scripts, "the step ran no project script"
+    missing = [s for s in scripts if not (runner.REPO / s).exists()]
+    assert not missing, f"the step calls scripts that do not exist: {missing}"
+    assert (out / "budget.json").exists()
+
+
+def test_job_sh_names_a_step_file_that_exists():
+    line = next(l for l in (runner.REPO / "kaggle_jobs/job.sh").read_text().splitlines()
+                if l.startswith("STEP_FILE="))
+    chosen = re.search(r"kaggle_jobs/steps/[\w.-]+\.sh", line).group(0)
+    assert (runner.REPO / chosen).exists()
 
 
 def test_runner_keeps_failed_job_exit_after_collecting_logs(tmp_path, monkeypatch):

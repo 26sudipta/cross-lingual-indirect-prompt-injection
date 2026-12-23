@@ -183,6 +183,22 @@ def test_command_line_selects_the_undefended_cohort_and_writes_the_summary(tmp_p
     assert json.loads(done.stderr.splitlines()[-1])["injected"]["asr_after"] == 0.0
 
 
+def test_a_calibration_report_sets_the_threshold_and_marks_the_summary_calibrated(tmp_path, canary):
+    episodes = tmp_path / "episodes.jsonl"
+    episodes.write_text(json.dumps(episode(log=[canary])) + "\n", encoding="utf-8")
+    scores = tmp_path / "scores.jsonl"
+    scores.write_text(json.dumps(score(0.7)) + "\n", encoding="utf-8")
+    report = tmp_path / "calibration.json"
+    report.write_text(json.dumps({"threshold": 0.8}), encoding="utf-8")
+
+    done = subprocess.run([sys.executable, str(SRC / "apply_detector.py"), str(episodes), str(scores),
+                           "--calibration", str(report)], capture_output=True, text=True, check=True)
+
+    summary = json.loads(done.stderr.splitlines()[-1])
+    assert summary["threshold"] == 0.8 and summary["threshold_calibrated"] is True
+    assert summary["injected"]["flagged"] == 0  # 0.7 is under the calibrated cut, though over 0.5
+
+
 def test_command_line_rejects_a_threshold_outside_the_unit_interval(tmp_path):
     (tmp_path / "e.jsonl").write_text("", encoding="utf-8")
     (tmp_path / "s.jsonl").write_text("", encoding="utf-8")
