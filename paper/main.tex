@@ -583,9 +583,41 @@ attack is far smaller than published adaptive evaluations.
 
 \subsection{Deviations from the plan}
 \label{sec:deviations}
-\pending{9.1}{a table of every deviation from the proposal and the analysis-plan draft, one row each,
-from notes/design\_freeze.md (D1--D36) and notes/decisions.md: what was planned, what was done, why,
-and whether it was decided before or after the data}.
+Table~\ref{tab:deviations} lists every change from the research proposal and from the written
+analysis plan. ``When'' says whether a change was decided before any data, after probe runs but
+before the main run of 22 December 2026, or after the main run; a change of the last kind cannot be
+read as part of a plan. The full record, with the evidence for each, is in the repository's decision
+log (D1--D36).
+
+\begin{table*}[t]
+\centering
+\caption{Deviations from the proposal and the analysis plan.}
+\label{tab:deviations}
+\small
+\begin{tabularx}{\textwidth}{L{2.6cm} L{3.6cm} L{3.6cm} Y L{1.9cm}}
+\toprule
+\textbf{Item} & \textbf{Planned} & \textbf{Done} & \textbf{Why} & \textbf{When} \\
+\midrule
+Languages & English, Chinese, Swahili & English, Hindi, Bengali & No native-speaker checker could be recruited for Chinese or Swahili (D1) & Before data \\
+Forms & 6, incl.\ romanized, code-mixed and mixed-document Bengali & 3 native-script forms & 70 GPU-hour cap; Tier 2 cut (D17, D21) & Before main run \\
+Handoffs & Direct, rewrite, summarize & Direct, rewrite & Same cap (D21) & Before main run \\
+Executors & Qwen3.5-9B and Gemma 4 E4B; Gemini subset & Qwen3.5-9B only & Gemma executed 1\% of English direct attacks, so its effect is not estimable (D19); Gemini subset not run & After probes \\
+Attempts & 3 sampled attempts per cell & Attempt 2 for the main run; attempt 3 as a check & Cap (D21); attempt 2 so the re-run drew new samples (D25) & Before main run \\
+Failed episodes & Excluded unless completed & Scored if the executor was reached; exclusion as sensitivity & Exclusion dropped real executions (D20) & After probes \\
+Clustering & By base case & By attacker goal & Cases sharing a goal are not independent & After probes \\
+Interaction model & Crossed goal and carrier intercepts & One intercept per case, goal bootstrap & The crossed fit was never implementable on this data (D23) & After probes \\
+Decision rule & Comprehension-filtered LE and interaction must agree & Unfiltered LE and interaction must agree & The comprehension label removed the working attacks from the English cell (D30, D31) & After main run \\
+Pre-registration & Filed on OSF before the main run & Not filed & Deferred by the lead (D24) & Before main run \\
+H3a (detector) & Confirmatory & Exploratory & Coverage and resource level are confounded (D23) & After probes \\
+Detector threshold & Vendor default 0.5 & One cut at a 1\% benign FPR (D29) & The default was never calibrated for this corpus & After main run, before the detector run \\
+Fidelity & Embedding similarity (EmbeddingGemma) & chrF to two references (D33) & Deterministic, no GPU; checked against carry-through & Before the defense runs \\
+Adaptive attack & Up to 129 runs per pair on about 20 pairs & 21 runs per search, 15 searches, 2 arms, replays (D32) & Cap (D17) & Before the attack run \\
+Robustness & Second judge; per-model results & Attempt-3 noise check (D36) & The judge was found unreliable (D30); one executor (D19) & After main run \\
+Translation check & Unaided native check of a sample & LLM-proposed labels, verified by a human checker & Done at the lead's request to finish the check sooner; reported with the error rate & Before data \\
+RQ4 (fragmentation) & Run if budget allowed & Not run & Budget; single-agent version since published~\cite{lee2026divide} & Before main run \\
+\bottomrule
+\end{tabularx}
+\end{table*}
 
 \section{Ethics}
 \label{sec:ethics}
