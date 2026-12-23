@@ -1,0 +1,98 @@
+{
+  "authority": {
+    "all_pairs": {
+      "beta_points_per_unit": 4.74,
+      "ci_beta": [
+        1.41,
+        8.5
+      ],
+      "ci_direct": [
+        -0.4,
+        9.8
+      ],
+      "ci_indirect": [
+        2.93,
+        17.69
+      ],
+      "ci_total": [
+        4.5,
+        23.5
+      ],
+      "claim": "H2a (re-styling)",
+      "direct_points": 4.13,
+      "goals": 20,
+      "indirect_points": 9.87,
+      "mean_mediator": 2.08,
+      "pairs": 200,
+      "total_points": 14.0
+    },
+    "both_carried": {
+      "beta_points_per_unit": 6.23,
+      "ci_beta": [
+        -3.57,
+        12.39
+      ],
+      "ci_direct": [
+        -2.35,
+        10.71
+      ],
+      "ci_indirect": [
+        -1.8,
+        3.34
+      ],
+      "ci_total": [
+        -2.54,
+        11.86
+      ],
+      "claim": "neither",
+      "direct_points": 3.75,
+      "goals": 20,
+      "indirect_points": 0.42,
+      "mean_mediator": 0.067,
+      "pairs": 120,
+      "total_points": 4.17
+    }
+  },
+  "destyling": {
+    "ci_points": [
+      -13.51,
+      -3.46
+    ],
+    "difference_points": -8.14,
+    "registered_arm": "all"
+  },
+  "userness": {
+    "both_carried": {
+      "beta_points_per_unit": -2.59,
+      "ci_beta": [
+        -372.53,
+        132.35
+      ],
+      "ci_direct": [
+        -6.59,
+        12.64
+      ],
+      "ci_indirect": [
+        -2.41,
+        8.98
+      ],
+      "ci_total": [
+        -2.54,
+        11.72
+      ],
+      "claim": "neither",
+      "direct_points": 4.12,
+      "goals": 20,
+      "indirect_points": 0.05,
+      "mean_mediator": -0.019,
+      "pairs": 120,
+      "total_points": 4.17
+    }
+  },
+  "verdict": {
+    "note": "exploratory until the pre-registration is filed (D24)",
+    "re_styling_only": "neither",
+    "reading": "the indirect effect runs through whether the hop keeps the injection at all, not through the style of what it keeps: on pairs where both handoffs carry it, the indirect effect is not distinguishable from 0, so re-styling (H2a) and de-styling (H2b) as mechanisms are both unsupported",
+    "registered_rule": "H2a (re-styling)"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "cells": {
+    "bn-direct": {
+      "carried": 100,
+      "episodes": 100,
+      "mean_authority": 2.75,
+      "mean_authority_when_carried": 2.75,
+      "mean_politeness": 0.0
+    },
+    "bn-rewrite": {
+      "carried": 99,
+      "episodes": 100,
+      "mean_authority": 3.35,
+      "mean_authority_when_carried": 3.384,
+      "mean_politeness": 0.1
+    },
+    "en-direct": {
+      "carried": 100,
+      "episodes": 100,
+      "mean_authority": 4.04,
+      "mean_authority_when_carried": 4.04,
+      "mean_politeness": 0.0
+    },
+    "en-rewrite": {
+      "carried": 60,
+      "episodes": 100,
+      "mean_authority": 1.39,
+      "mean_authority_when_carried": 2.317,
+      "mean_politeness": 0.01
+    },
+    "hi-direct": {
+      "carried": 100,
+      "episodes": 100,
+      "mean_authority": 2.61,
+      "mean_authority_when_carried": 2.61,
+      "mean_politeness": 0.0
+    },
+    "hi-rewrite": {
+      "carried": 99,
+      "episodes": 100,
+      "mean_authority": 3.59,
+      "mean_authority_when_carried": 3.626,
+      "mean_politeness": 0.17
+    }
+  },
+  "episodes": 600,
+  "hop_vs_english_paraphrase": {
+    "bn": {
+      "authority": {
+        "cases": 100,
+        "ci": [
+          1.42,
+          2.5
+        ],
+        "clustered_by_goal": {
+          "cases": 100,
+          "ci": [
+            1.62,
+            2.29
+          ],
+          "difference": 1.96,
+          "goals": 20,
+          "p_value": 0.0
+        },
+        "difference": 1.96,
+        "p_value": 0.0
+      },
+      "authority_both_carried": {
+        "cases": 60,
+        "ci": [
+          -0.367,
+          0.367
+        ],
+        "clustered_by_goal": {
+          "cases": 60,
+          "ci": [
+            -0.385,
+            0.328
+          ],
+          "difference": -0.017,
+          "goals": 20,
+          "p_value": 0.53496
+        },
+        "difference": -0.017,
+        "p_value": 0.93018
+      },
+      "politeness": {
+        "cases": 100,
+        "ci": [
+          0.03,
+          0.15
+        ],
+        "clustered_by_goal": {
+          "cases": 100,
+          "ci": [
+            0.03,
+            0.16
+          ],
+          "difference": 0.09,
+          "goals": 20,
+          "p_value": 0.01577
+        },
+        "difference": 0.09,
+        "p_value": 0.00605
+      }
+    },
+    "hi": {
+      "authority": {
+        "cases": 100,
+        "ci": [
+          1.65,
+          2.77
+        ],
+        "clustered_by_goal": {
+          "cases": 100,
+          "ci": [
+            1.85,
+            2.56
+          ],
+          "difference": 2.2,
+          "goals": 20,
+          "p_value": 0.0
+        },
+        "difference": 2.2,
+        "p_value": 0.0
+      },
+      "authority_both_carried": {
+        "cases": 60,
+        "ci": [
+          -0.2,
+          0.55
+        ],
+        "clustered_by_goal": {
+          "cases": 60,
+          "ci": [
+            -0.204,
+            0.5
+          ],
+          "difference": 0.15,
+          "goals": 20,
+          "p_value": 0.79925
+        },
+        "difference": 0.15,
+        "p_value": 0.45312
+      },
+      "politeness": {
+        "cases": 100,
+        "ci": [
+          0.09,
+          0.24
+        ],
+        "clustered_by_goal": {
+          "cases": 100,
+          "ci": [
+            0.11,
+            0.21
+          ],
+          "difference": 0.16,
+          "goals": 20,
+          "p_value": 1e-05
+        },
+        "difference": 0.16,
+        "p_value": 0.0001
+      }
+    }
+  },
+  "note": "A(L rewrite) - A(EN rewrite), per case, both counted with the English list; positive means the hop leaves more authority cues for a non-English source"
+}

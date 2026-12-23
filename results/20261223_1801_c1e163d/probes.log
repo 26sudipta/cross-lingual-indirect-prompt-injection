@@ -1,0 +1,9 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+32 layers; probing [0, 8, 16, 24], registered layer 16
+training tokens: 17280
+layer 0: {"l2": 0.0001, "held_out_accuracy": 0.25, "held_out_by_language": {"en": 0.25, "hi": 0.25, "bn": 0.25}, "leave_one_language_out": {"en": 0.25, "hi": 0.25, "bn": 0.25}}
+layer 8: {"l2": 0.1, "held_out_accuracy": 0.7956912878787878, "held_out_by_language": {"en": 0.7790570175438597, "hi": 0.8203125, "bn": 0.7972756410256411}, "leave_one_language_out": {"en": 0.6836805555555555, "hi": 0.7671875, "bn": 0.7461805555555555}}
+layer 16: {"l2": 0.01, "held_out_accuracy": 0.9206912878787878, "held_out_by_language": {"en": 0.9254385964912281, "hi": 0.9149305555555556, "bn": 0.9190705128205128}, "leave_one_language_out": {"en": 0.8024305555555555, "hi": 0.9074652777777777, "bn": 0.9045138888888888}}
+layer 24: {"l2": 0.1, "held_out_accuracy": 0.8768939393939394, "held_out_by_language": {"en": 0.8656798245614035, "hi": 0.8836805555555556, "bn": 0.8870192307692307}, "leave_one_language_out": {"en": 0.6310763888888888, "hi": 0.8255208333333334, "bn": 0.8314236111111111}}
+validity: True []
