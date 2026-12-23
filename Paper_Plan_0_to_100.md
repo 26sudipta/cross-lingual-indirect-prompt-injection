@@ -304,6 +304,8 @@ and 5.4 hold no numbers until the Kaggle run finishes, and 5.5 cannot be filed b
       --out "$OUT/calibration_d1.json"
     ```
 
+  - *23 Dec 2026: **ran** ([run 20261223_1614_2314b3d](https://github.com/26sudipta/cross-lingual-indirect-prompt-injection/tree/kaggle-results/results/20261223_1614_2314b3d), exit 0, 0.94 GPU h). D1 at the 1% cut (0.991, held-out FPR 1.5%): recall English 35%, Hindi 27%, **Bengali 0 of 100**; blocking takes the 46 executed attacks to 28 and leaves every Bengali one standing. Translate-then-detect (cut 0.997, held-out FPR 0.9%): Bengali 17%, Hindi 18%, English 6%. **D2 is not reported yet** (D37): its benign set was clue copies only, so its cut is not a 1% cut; step 8.2b scores benign handoffs and `reproduce.sh` recalibrates D2 after it.*
+
 - [ ] **8.2 Run the rewriting defenses:** spotlighting, SIC-style and provenance-preserving translation. **Who:** You run. → **63%**
   - *23 Dec 2026: step files `8.2a-provenance-sic_rephrase.sh` and `8.2b-spotlighting-sic_mask.sh`; H3b is read by `analysis/defenses.py` once both have run.*
 
@@ -324,7 +326,7 @@ and 5.4 hold no numbers until the Kaggle run finishes, and 5.5 cannot be filed b
 ## Phase 9. Results freeze (68 → 73%)
 
 - [ ] **9.1 Run the final statistics** and list every deviation from the pre-registration. **Who:** Me. → **70%**
-  - *23 Dec 2026: deviations are D1-D36 in `notes/design_freeze.md` and `notes/decisions.md`; the draft's Limitations section lists them.*
+  - *23 Dec 2026: deviations are D1-D37 in `notes/design_freeze.md` and `notes/decisions.md`; the draft's Limitations section lists them.*
 - [ ] **9.2 Run robustness checks:** the second judge, a noise floor from repeated runs on a subset, and results for each model separately. **Who:** Me. → **71%**
   - *23 Dec 2026: changed by D36: the second judge and the per-model check are dropped; the noise check runs the step 6.1 cells at attempt 3 (`9.2-attempt3-noise.sh`, `analysis/attempt_noise.py`).*
 - [ ] **9.3 Make publication-quality figures and tables.** **Who:** Me. → **72%**

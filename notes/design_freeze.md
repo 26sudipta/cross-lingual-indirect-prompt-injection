@@ -524,3 +524,15 @@ exploratory (D24). Each names the code that applies it.
   - `reproduce.sh` recomputes every reported number from the saved runs at 10,000 resamples, which is
     what the pre-registration draft's 5.2 registers; numbers printed inside a Kaggle step use fewer
     resamples to save GPU time and are not the paper's.
+- **D37. The handoff position (D2) is calibrated on benign handoffs, not on clue copies alone (step 8.1
+  found it; steps 8.2b and `reproduce.sh` fix it).** D29 calibrates each position on benign documents of
+  that position. At D1 those are the benign source documents, hard-benign documents included. At D2,
+  step 8.1 had only the hop outputs of step 6.2's clue copies, which are easy negatives: the cut fell to
+  0.0048, which flags 15 of the 108 benign source documents (all 15 hard-benign, of 90) when they are
+  handed over directly, as a direct handoff is. So step 8.1's D2 cut is
+  not a 1% cut, and none of its D2 figures is reported. Fix: step 8.2b scores the hop outputs of its
+  `benign-none` cohort (benign documents through the rewrite hop) at D2; `reproduce.sh` calibrates D2
+  on those plus the benign source documents themselves as the direct handoffs (a direct handoff is the
+  document), next to step 8.1's clue-copy handoffs. Until step 8.2b has run, `detectors.json` carries
+  D1 and translate-then-detect only. Found after seeing step 8.1's output; the fix applies D29's rule
+  as written and changes no threshold target.

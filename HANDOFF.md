@@ -15,7 +15,7 @@ checking each result, fixing small bugs, and writing the results into the paper 
 | **Assistant** (Copilot or Antigravity) | Points `kaggle_jobs/job.sh` at the next step, commits, pushes. Reads the result from the `kaggle-results` branch. Fixes small bugs (section 6). Runs `reproduce.sh`. Writes the numbers into `paper/main.tex`, `notes/results_log.md` and `Paper_Plan_0_to_100.md`. |
 
 **The assistant does not write new analyses, change the design, or change a decision rule.** The
-design is frozen in `notes/design_freeze.md` (D1 to D36) and `notes/preregistration_draft.md`. If a
+design is frozen in `notes/design_freeze.md` (D1 to D37) and `notes/preregistration_draft.md`. If a
 result looks wrong or surprising, report it to the lead researcher; do not "fix" it.
 
 ## 2. Rules that always apply
@@ -54,14 +54,14 @@ tests, and at the end prints `gpu hours this run: X` and writes `budget.json`.
 
 | # | Step file (`kaggle_jobs/steps/`) | Plan steps | Est. GPU h | Main outputs in the run folder |
 |---|---|---|---|---|
-| 1 | `8.1-detectors.sh` | 8.1 | 1.0 | `detectors.json`, `calibration_{d1,d2,translated}.json`, `*-scores.jsonl` |
+| 1 | `8.1-detectors.sh` (done, run 20261223_1614_2314b3d, 0.94 h) | 8.1 | 1.0 | `detectors.json`, `calibration_{d1,d2,translated}.json`, `*-scores.jsonl` |
 | 2 | `7.2-7.3-probes-destyle.sh` | 7.2, 7.3, 7.4 | 1.5 | `probes/probes.json`, `probes/probe-scores.jsonl`, `destyle/destyle-episodes.jsonl`, `destyle_effect.json`, `mediation.json` |
 | 3 | `8.2a-provenance-sic_rephrase.sh` | 8.2, 8.3 | 3.0 | `defense-provenance/qwen3.5-9b/probe-episodes.jsonl`, `defense-sic_rephrase/...` |
-| 4 | `8.2b-spotlighting-sic_mask.sh` | 8.2, 8.3 | 2.5 | `defense-spotlighting/...`, `benign-none/...`, `defense-sic_mask/...` |
+| 4 | `8.2b-spotlighting-sic_mask.sh` | 8.2, 8.3 | 2.5 | `defense-spotlighting/...`, `benign-none/...`, `defense-sic_mask/...`, `d2-benign-scores.jsonl` (D37) |
 | 5 | `8.4-adaptive.sh` | 8.4 | 3.5 | `adaptive-hop/adaptive-runs.jsonl`, `adaptive-provenance/adaptive-runs.jsonl`, `adaptive.json` |
 | 6 | `9.2-attempt3-noise.sh` | 9.2 | 1.5 | `design-direct/...`, `design-rewrite/...`, `attempt_noise.json`, `rq1_attempt3.json` |
 
-Total about 13 GPU hours. With about 36 h already spent, that ends near 49 of 70 h and leaves the
+Total about 13 GPU hours. With about 37 h spent after step 8.1, the rest ends near 49 of 70 h and leaves the
 4 h reviewer reserve plus room for reruns. The estimates are not measured; the first run of each step
 is the measurement.
 
@@ -129,6 +129,10 @@ the lead researcher with the error text. Do not keep spending GPU hours.
 - **8.1 detectors (H3a, exploratory by D23).** Report recall per form at the 1% false-positive cut
   (`detectors.json`, `recall_by_form`), the held-out FPR from `calibration_*.json`, the attack rate
   before and after blocking per cell, and the D1-versus-D2 McNemar result. No verdict.
+  **D2 waits for step 8.2b (D37):** step 8.1's D2 cut was calibrated on clue copies only, so it is
+  not a 1% cut. D1 and translate-then-detect are already in the draft. After step 8.2b, set
+  `RUN_DEFENSES_B` in `reproduce.sh` and rerun it: it recalibrates D2 on the benign handoffs and adds
+  D2 to `detectors.json`. Then fill the D2 sentence of the draft's detector paragraph.
 - **7.2 role probes (D13).** `probes/probes.json` has `valid` and `validity_failures`. If `valid` is
   false, RQ2 rests on the authority score and de-styling only; say so and print the failures. Do not
   lower a threshold.
@@ -154,7 +158,7 @@ the lead researcher with the error text. Do not keep spending GPU hours.
   laundering effect at attempt 3 and over both attempts. If the attempt-3 or two-attempt pooled CI
   includes 0, write plainly that the effect did not replicate across draws.
 - **9.1 deviations.** Every change from the proposal and the pre-registration draft is in
-  `notes/design_freeze.md` (D1 to D36) and `notes/decisions.md`. The Limitations section of the draft
+  `notes/design_freeze.md` (D1 to D37) and `notes/decisions.md`. The Limitations section of the draft
   lists them; keep that list in step with those files.
 
 ## 8. Where results go

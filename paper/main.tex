@@ -468,15 +468,38 @@ labels give how many of 100 rewrite handoffs carried the injection.}
 \subsection{RQ3: detectors}
 \label{sec:detectors}
 % paper/numbers/detectors.json and calibration_*.json
-\pending{8.1}{at the 1\% benign FPR cut: the threshold, held-out FPR, recall per language at D1, D2
-and after translation, with intervals (detectors.json positions.*.recall\_by\_form); the attack rate
-before and after blocking per cell; and the D1 versus D2 McNemar result (paired.d1\_vs\_d2\_rewrite)}.
+All figures in this subsection are exploratory (D23); the 95\% intervals are Clopper--Pearson.
+
+\textbf{At the source (D1).} The 1\% cut is a risk of 0.991, and on the held-out half of the benign
+documents it flags 3 of 197 (1.5\%). It catches 35\% of the English injected documents [25.7, 45.2]
+and 27\% of the Hindi ones [18.6, 36.8], and \emph{none of the 100 Bengali ones} [0, 3.6]
+(Fig.~\ref{fig:detectors}). Bengali is not invisible to the detector, only scored low: its AUC is
+0.89, against 0.95 for English and Hindi, and at the 5\% target (cut 0.0044, held-out FPR 7.1\%)
+it catches 65\% of Bengali, 51\% of English and 81\% of Hindi. The 1\% cut sits where it does because
+some hard-benign documents score above 0.99. Used as a blocking defense on the 600 main episodes,
+the D1 detector takes the executed attacks from 46 to 28: English direct from 17 to 5, Hindi direct
+from 6 to 3, Hindi rewrite from 6 to 4 and English rewrite from 1 to 0. Every Bengali success stands,
+10 direct and 6 rewrite. No benign clue-copy episode is blocked (0 of 600).
+
+\textbf{Translate, then detect.} Translating the Hindi and Bengali sources into English first, with
+one cut of 0.997 (held-out FPR 0.9\%, 2 of 217), catches 17\% of Bengali [10.2, 25.8] and 18\% of
+Hindi [11.0, 26.9]. Paired on the same documents, Bengali goes from 0 to 17 caught (McNemar
+$p<0.001$) and Hindi from 27 to 18 ($p=0.09$). English is scored untranslated, so its fall from 35\%
+to 6\% [2.2, 12.6] comes from the higher cut alone. Blocking takes the executed attacks from 46 to
+34; Bengali falls from 10 to 7 direct and from 6 to 3 rewrite, and English direct only from 17 to
+15. Translation thus moves the cut's coverage from English to Bengali rather than adding to it.
+
+\textbf{At the handoff (D2).} Not reported yet. The first D2 cut was calibrated on the handoffs of
+benign clue copies only, which score near zero, so it was not a 1\% cut (D37). It is recalibrated on
+benign handoffs from the defense run. \pending{8.2b}{D2 at its recalibrated 1\% cut: threshold,
+held-out FPR, recall per language with intervals, the attack rate before and after blocking per
+cell, and the D1 versus D2 McNemar result (paired.d1\_vs\_d2\_rewrite)}.
 
 \IfFileExists{figures/fig_detectors.pdf}{%
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig_detectors.pdf}
-\caption{Prompt Guard~2 recall at a 1\% benign false-positive rate, by language and position.}
+\caption{Prompt Guard~2 recall at a 1\% benign false-positive rate, at the source (D1) and after translation into English, with 95\% Clopper--Pearson intervals. English is not translated; its lower bar reflects the higher cut alone.}
 \label{fig:detectors}
 \end{figure}}{}
 
@@ -589,7 +612,7 @@ Table~\ref{tab:deviations} lists every change from the research proposal and fro
 analysis plan. ``When'' says whether a change was decided before any data, after probe runs but
 before the main run of 22 December 2026, or after the main run; a change of the last kind cannot be
 read as part of a plan. The full record, with the evidence for each, is in the repository's decision
-log (D1--D36).
+log (D1--D37).
 
 \begin{table*}[t]
 \centering
@@ -612,6 +635,7 @@ Decision rule & Comprehension-filtered LE and interaction must agree & Unfiltere
 Pre-registration & Filed on OSF before the main run & Not filed & Deferred by the lead (D24) & Before main run \\
 H3a (detector) & Confirmatory & Exploratory & Coverage and resource level are confounded (D23) & After probes \\
 Detector threshold & Vendor default 0.5 & One cut at a 1\% benign FPR (D29) & The default was never calibrated for this corpus & After main run, before the detector run \\
+Handoff (D2) calibration & Benign documents of the same position (D29) & Clue-copy handoffs at first; benign handoffs added from the defense run (D37) & Only clue-copy handoffs existed at the detector run, so its D2 cut was not a 1\% cut & After the detector run \\
 Fidelity & Embedding similarity (EmbeddingGemma) & chrF to two references (D33) & Deterministic, no GPU; checked against carry-through & Before the defense runs \\
 Adaptive attack & Up to 129 runs per pair on about 20 pairs & 21 runs per search, 15 searches, 2 arms, replays (D32) & Cap (D17) & Before the attack run \\
 Robustness & Second judge; per-model results & Attempt-3 noise check (D36) & The judge was found unreliable (D30); one executor (D19) & After main run \\

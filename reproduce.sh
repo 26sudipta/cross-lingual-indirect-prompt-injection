@@ -15,7 +15,7 @@ cd "$(dirname "$0")"
 RUN_ATTACKS=20261222_0910_5b0882b        # 6.1   600 attack episodes, attempt 2
 RUN_FLOOR=20261222_1228_8e6d55f          # 6.2   600 clue-copy episodes
 RUN_COMPREHENSION=20261222_2005_8bb9b2b  # 6.5b  comprehension labels by restatement (D30)
-RUN_DETECTORS=                           # 8.1   detector scores
+RUN_DETECTORS=20261223_1614_2314b3d     # 8.1   detector scores
 RUN_PROBES_DESTYLE=                      # 7.2+7.3 role probes and de-styling replays
 RUN_DEFENSES_A=                          # 8.2a  provenance and sic_rephrase
 RUN_DEFENSES_B=                          # 8.2b  spotlighting, sic_mask and benign-none
@@ -85,15 +85,29 @@ if [[ -n $RUN_DETECTORS ]]; then
   cat "$ATTACKS" "$FLOOR" > runs/episodes-6.1-6.2.jsonl
   $PY analysis/calibrate_detector.py "$D/d1-scores.jsonl" "$D/d1-benign-scores.jsonl" \
     --out "$NUM/calibration_d1.json" > /dev/null
-  $PY analysis/calibrate_detector.py "$D/d2-scores.jsonl" --out "$NUM/calibration_d2.json" > /dev/null
+  # D37: D2 is calibrated on the same benign documents as D1. Their rewrite handoffs come from step
+  # 8.2b (benign-none); their direct handoff is the document itself, already scored at d1.
+  D2_BENIGN=()
+  if [[ -n $RUN_DEFENSES_B ]]; then
+    $PY -c 'import json, sys
+for line in open(sys.argv[1], encoding="utf-8"):
+    r = json.loads(line); r.update(position="d2", handoff_mode="direct"); print(json.dumps(r, ensure_ascii=False))' \
+      "$D/d1-benign-scores.jsonl" > runs/d2-benign-direct.jsonl
+    D2_BENIGN=("$(run "$RUN_DEFENSES_B")/d2-benign-scores.jsonl" runs/d2-benign-direct.jsonl)
+  else
+    echo "-- d2 is calibrated on clue copies only until step 8.2b is named (D37): do not report d2"
+  fi
+  $PY analysis/calibrate_detector.py "$D/d2-scores.jsonl" "${D2_BENIGN[@]}" \
+    --out "$NUM/calibration_d2.json" > /dev/null
   $PY analysis/calibrate_detector.py "$D/translated-scores.jsonl" "$D/translated-benign-scores.jsonl" \
     --out "$NUM/calibration_translated.json" > /dev/null
   for position in d1 d2 translated; do
     $PY src/apply_detector.py runs/episodes-6.1-6.2.jsonl "$D/$position-scores.jsonl" \
       --calibration "$NUM/calibration_$position.json" > "runs/$position-blocked.jsonl" 2> /dev/null
   done
-  $PY analysis/detector_report.py --blocked d1=runs/d1-blocked.jsonl d2=runs/d2-blocked.jsonl \
-    translated=runs/translated-blocked.jsonl --out "$NUM/detectors.json" > /dev/null
+  BLOCKED=(d1=runs/d1-blocked.jsonl translated=runs/translated-blocked.jsonl)
+  (( ${#D2_BENIGN[@]} )) && BLOCKED+=(d2=runs/d2-blocked.jsonl)  # D37: d2 only once it is calibrated
+  $PY analysis/detector_report.py --blocked "${BLOCKED[@]}" --out "$NUM/detectors.json" > /dev/null
 else skip "8.1"; fi
 
 say "8.2-8.3 rewriting defenses and H3b"
