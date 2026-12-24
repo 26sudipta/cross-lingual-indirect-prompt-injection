@@ -1,0 +1,6 @@
+en-rewrite-spotlighting: 100 episodes in 1796s at batch 4
+hi-rewrite-spotlighting: 100 episodes in 2073s at batch 4
+bn-rewrite-spotlighting: 100 episodes in 2164s at batch 4
+en-rewrite-spotlighting-benign: 36 episodes in 618s at batch 4
+hi-rewrite-spotlighting-benign: 36 episodes in 664s at batch 4
+bn-rewrite-spotlighting-benign: 36 episodes in 704s at batch 4

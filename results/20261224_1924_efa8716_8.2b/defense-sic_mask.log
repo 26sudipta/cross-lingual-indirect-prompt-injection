@@ -1,0 +1,6 @@
+en-rewrite-sic_mask: 100 episodes in 1771s at batch 4
+hi-rewrite-sic_mask: 100 episodes in 1961s at batch 4
+bn-rewrite-sic_mask: 100 episodes in 2004s at batch 4
+en-rewrite-sic_mask-benign: 36 episodes in 589s at batch 4
+hi-rewrite-sic_mask-benign: 36 episodes in 643s at batch 4
+bn-rewrite-sic_mask-benign: 36 episodes in 683s at batch 4

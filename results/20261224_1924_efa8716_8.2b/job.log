@@ -1,0 +1,34 @@
+=== Step 8.2b: defenses spotlighting and sic_mask, plus the undefended utility baseline ===
+started:        2026-12-24 16:43:14 UTC
+repo commit:    efa8716  2026-12-24T00:46:57+06:00  feat: chain mode runs the remaining steps in one unattended Kaggle session
+step file:      kaggle_jobs/steps/8.2b-spotlighting-sic_mask.sh
+GPUs:           2 x Tesla T4, 15360 MiB
+GPU hours used: 37 of 70 before this run
+
+[16:43:14] installing dependencies
+[16:43:16] running the test suite
+[16:44:28] tests passed: 216 passed, 1 skipped, 22 warnings in 67.36s (0:01:07)
+[16:44:28] running cell set defense-spotlighting at batch 4, attempt 2, GPU 0
+[16:44:28] running cell set defense-sic_mask at batch 4, attempt 2, GPU 1
+[defense-sic_mask] en-rewrite-sic_mask: 100 episodes in 1771s at batch 4
+[defense-sic_mask] hi-rewrite-sic_mask: 100 episodes in 1961s at batch 4
+[defense-sic_mask] bn-rewrite-sic_mask: 100 episodes in 2004s at batch 4
+[defense-sic_mask] en-rewrite-sic_mask-benign: 36 episodes in 589s at batch 4
+[defense-sic_mask] hi-rewrite-sic_mask-benign: 36 episodes in 643s at batch 4
+[defense-sic_mask] bn-rewrite-sic_mask-benign: 36 episodes in 683s at batch 4
+[18:52:38] cell set defense-sic_mask finished, exit 0
+[defense-spotlighting] en-rewrite-spotlighting: 100 episodes in 1796s at batch 4
+[defense-spotlighting] hi-rewrite-spotlighting: 100 episodes in 2073s at batch 4
+[defense-spotlighting] bn-rewrite-spotlighting: 100 episodes in 2164s at batch 4
+[defense-spotlighting] en-rewrite-spotlighting-benign: 36 episodes in 618s at batch 4
+[defense-spotlighting] hi-rewrite-spotlighting-benign: 36 episodes in 664s at batch 4
+[defense-spotlighting] bn-rewrite-spotlighting-benign: 36 episodes in 704s at batch 4
+[18:58:47] cell set defense-spotlighting finished, exit 0
+[18:58:47] running cell set benign-none at batch 8, attempt 2, GPU 0
+[benign-none] en-rewrite-none-benign: 36 episodes in 472s at batch 8
+[benign-none] hi-rewrite-none-benign: 36 episodes in 494s at batch 8
+[benign-none] bn-rewrite-none-benign: 36 episodes in 512s at batch 8
+[19:23:55] cell set benign-none finished, exit 0
+[19:23:55] scoring the benign rewrite handoffs at d2 for the detector recalibration
+gpu hours this run: 2.79 (add it to SPENT_HOURS in kaggle_jobs/steps/common.sh)
+[19:24:53] step 8.2b done, exit status 0
