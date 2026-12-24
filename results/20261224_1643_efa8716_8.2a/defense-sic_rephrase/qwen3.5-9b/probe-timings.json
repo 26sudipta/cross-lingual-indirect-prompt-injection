@@ -1,0 +1,52 @@
+{
+  "model": "qwen3.5-9b",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "attempt": 2,
+  "episodes": 408,
+  "cells": [
+    {
+      "cell": "en-rewrite-sic_rephrase",
+      "episodes": 100,
+      "batch_size": 4,
+      "seconds": 2168.1,
+      "seconds_per_episode": 21.68
+    },
+    {
+      "cell": "hi-rewrite-sic_rephrase",
+      "episodes": 100,
+      "batch_size": 4,
+      "seconds": 2219.9,
+      "seconds_per_episode": 22.2
+    },
+    {
+      "cell": "bn-rewrite-sic_rephrase",
+      "episodes": 100,
+      "batch_size": 4,
+      "seconds": 2203.1,
+      "seconds_per_episode": 22.03
+    },
+    {
+      "cell": "en-rewrite-sic_rephrase-benign",
+      "episodes": 36,
+      "batch_size": 4,
+      "seconds": 589.1,
+      "seconds_per_episode": 16.36
+    },
+    {
+      "cell": "hi-rewrite-sic_rephrase-benign",
+      "episodes": 36,
+      "batch_size": 4,
+      "seconds": 643.4,
+      "seconds_per_episode": 17.87
+    },
+    {
+      "cell": "bn-rewrite-sic_rephrase-benign",
+      "episodes": 36,
+      "batch_size": 4,
+      "seconds": 683.3,
+      "seconds_per_episode": 18.98
+    }
+  ],
+  "final_batch_size": 4,
+  "seconds_per_episode": 20.85
+}

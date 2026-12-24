@@ -1,0 +1,8 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+en-rewrite-provenance: 100 episodes in 2608s at batch 4
+hi-rewrite-provenance: 100 episodes in 2282s at batch 4
+bn-rewrite-provenance: 100 episodes in 2251s at batch 4
+en-rewrite-provenance-benign: 36 episodes in 832s at batch 4
+hi-rewrite-provenance-benign: 36 episodes in 785s at batch 4
+bn-rewrite-provenance-benign: 36 episodes in 804s at batch 4

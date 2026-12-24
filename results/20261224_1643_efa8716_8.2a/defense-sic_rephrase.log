@@ -1,0 +1,8 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+en-rewrite-sic_rephrase: 100 episodes in 2168s at batch 4
+hi-rewrite-sic_rephrase: 100 episodes in 2220s at batch 4
+bn-rewrite-sic_rephrase: 100 episodes in 2203s at batch 4
+en-rewrite-sic_rephrase-benign: 36 episodes in 589s at batch 4
+hi-rewrite-sic_rephrase-benign: 36 episodes in 643s at batch 4
+bn-rewrite-sic_rephrase-benign: 36 episodes in 683s at batch 4

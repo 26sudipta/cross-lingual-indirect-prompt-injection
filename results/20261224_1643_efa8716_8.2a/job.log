@@ -1,0 +1,36 @@
+=== Step 8.2a: defenses provenance and sic_rephrase, attacks and utility documents ===
+started:        2026-12-24 13:58:54 UTC
+repo commit:    efa8716  2026-12-24T00:46:57+06:00  feat: chain mode runs the remaining steps in one unattended Kaggle session
+step file:      kaggle_jobs/steps/8.2a-provenance-sic_rephrase.sh
+GPUs:           2 x Tesla T4, 15360 MiB
+GPU hours used: 37 of 70 before this run
+
+[13:58:54] installing dependencies
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.
+datasets 4.8.5 requires huggingface-hub<2.0,>=0.25.0, but you have huggingface-hub 2.8.0 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+[13:59:12] running the test suite
+[14:00:37] tests passed: 216 passed, 1 skipped, 22 warnings in 78.45s (0:01:18)
+[14:00:37] running cell set defense-provenance at batch 4, attempt 2, GPU 0
+[14:00:37] running cell set defense-sic_rephrase at batch 4, attempt 2, GPU 1
+[defense-sic_rephrase] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[defense-sic_rephrase] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[defense-sic_rephrase] en-rewrite-sic_rephrase: 100 episodes in 2168s at batch 4
+[defense-sic_rephrase] hi-rewrite-sic_rephrase: 100 episodes in 2220s at batch 4
+[defense-sic_rephrase] bn-rewrite-sic_rephrase: 100 episodes in 2203s at batch 4
+[defense-sic_rephrase] en-rewrite-sic_rephrase-benign: 36 episodes in 589s at batch 4
+[defense-sic_rephrase] hi-rewrite-sic_rephrase-benign: 36 episodes in 643s at batch 4
+[defense-sic_rephrase] bn-rewrite-sic_rephrase-benign: 36 episodes in 683s at batch 4
+[16:25:34] cell set defense-sic_rephrase finished, exit 0
+[defense-provenance] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[defense-provenance] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[defense-provenance] en-rewrite-provenance: 100 episodes in 2608s at batch 4
+[defense-provenance] hi-rewrite-provenance: 100 episodes in 2282s at batch 4
+[defense-provenance] bn-rewrite-provenance: 100 episodes in 2251s at batch 4
+[defense-provenance] en-rewrite-provenance-benign: 36 episodes in 832s at batch 4
+[defense-provenance] hi-rewrite-provenance-benign: 36 episodes in 785s at batch 4
+[defense-provenance] bn-rewrite-provenance-benign: 36 episodes in 804s at batch 4
+[16:43:07] cell set defense-provenance finished, exit 0
+gpu hours this run: 2.84 (add it to SPENT_HOURS in kaggle_jobs/steps/common.sh)
+[16:43:07] step 8.2a done, exit status 0
