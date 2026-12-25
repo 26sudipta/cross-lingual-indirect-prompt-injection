@@ -7,8 +7,6 @@ STEP_FILE=${STEP_FILE:-chain}
 # Step file and its estimated GPU hours, in HANDOFF.md's priority order. A step that does not fit in
 # the time left in the session is skipped, not started.
 CHAIN=(
-  "kaggle_jobs/steps/8.2a-provenance-sic_rephrase.sh 3.0"
-  "kaggle_jobs/steps/8.2b-spotlighting-sic_mask.sh 2.5"
   "kaggle_jobs/steps/8.4-adaptive.sh 3.5"
   "kaggle_jobs/steps/9.2-attempt3-noise.sh 1.5"
 )

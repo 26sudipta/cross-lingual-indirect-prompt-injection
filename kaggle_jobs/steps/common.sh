@@ -7,7 +7,7 @@ set -euo pipefail
 
 # Hours of the 70 h GPU cap already used, all steps included. Update it after every Kaggle run,
 # from Kaggle's own usage figure when you have it (HANDOFF.md, "GPU budget").
-SPENT_HOURS=37
+SPENT_HOURS=43
 
 MODEL=qwen3.5-9b   # the primary executor (D19)
 ATTEMPT=2          # the attempt step 6.1 drew (D25); defenses and re-runs pair with it
