@@ -290,7 +290,7 @@ and 5.4 hold no numbers until the Kaggle run finishes, and 5.5 cannot be filed b
 
 ## Phase 8. RQ3 defense (59 → 68%)
 
-- [ ] **8.1 Score the detectors offline** (D1, D2, translate-then-detect): recall and false-positive rate per language, script and position. **Who:** Me. → **61%**
+- [x] **8.1 Score the detectors offline** (D1, D2, translate-then-detect): recall and false-positive rate per language, script and position. **Who:** Me. → **61%**
   
   - *22 Dec 2026: the H3a question this step owed the pre-registration is **decided — H3a is demoted to exploratory** (D23). After D1 the contrast rests on Hindi inside Prompt Guard 2's evaluated set and Bengali outside it, so detector coverage and resource level cannot be separated, and the detector is scored on a frozen corpus with no manipulation of coverage; a pre-registered p-value would test a quantity the hypothesis cannot interpret. Recall per form and position, with bootstrap CIs and the paired D1-versus-D2 comparison, is still reported in full, labelled exploratory, and H3b stays RQ3's confirmatory hypothesis. **Unchanged:** the 0.5 flag is still uncalibrated and this step must set the threshold before any defended rate is reported.*
   
@@ -305,18 +305,22 @@ and 5.4 hold no numbers until the Kaggle run finishes, and 5.5 cannot be filed b
     ```
 
   - *23 Dec 2026: **ran** ([run 20261223_1614_2314b3d](https://github.com/26sudipta/cross-lingual-indirect-prompt-injection/tree/kaggle-results/results/20261223_1614_2314b3d), exit 0, 0.94 GPU h). D1 at the 1% cut (0.991, held-out FPR 1.5%): recall English 35%, Hindi 27%, **Bengali 0 of 100**; blocking takes the 46 executed attacks to 28 and leaves every Bengali one standing. Translate-then-detect (cut 0.997, held-out FPR 0.9%): Bengali 17%, Hindi 18%, English 6%. **D2 is not reported yet** (D37): its benign set was clue copies only, so its cut is not a 1% cut; step 8.2b scores benign handoffs and `reproduce.sh` recalibrates D2 after it.*
+  - *25 Dec 2026: **D2 recalibrated and done (D37)** using `d2-benign-scores.jsonl` from run `20261224_1924_efa8716_8.2b`. At the 1% cut (`0.996`, held-out FPR `1.7%`), D2 recall is en `6.5%`, hi `10.5%`, bn `8.0%` (AUC `0.863`, `0.865`, `0.865`), taking 46 executed attacks to 36 (0 of 600 benign clue copies blocked). Paired McNemar D1 vs D2 on rewrite: en 32 vs 2 (`p < 0.001`), hi 18 vs 5 (`p = 0.011`), bn 0 vs 16 (`p < 0.001`).*
 
-- [ ] **8.2 Run the rewriting defenses:** spotlighting, SIC-style and provenance-preserving translation. **Who:** You run. → **63%**
+- [x] **8.2 Run the rewriting defenses:** spotlighting, SIC-style and provenance-preserving translation. **Who:** You run. → **63%**
   - *23 Dec 2026: step files `8.2a-provenance-sic_rephrase.sh` and `8.2b-spotlighting-sic_mask.sh`; H3b is read by `analysis/defenses.py` once both have run.*
+  - *25 Dec 2026: **ran** ([8.2a `20261224_1643_efa8716_8.2a`](https://github.com/26sudipta/cross-lingual-indirect-prompt-injection/tree/kaggle-results/results/20261224_1643_efa8716_8.2a), exit 0, 2.84 h; [8.2b `20261224_1924_efa8716_8.2b`](https://github.com/26sudipta/cross-lingual-indirect-prompt-injection/tree/kaggle-results/results/20261224_1924_efa8716_8.2b), exit 0, 2.79 h). **H3b is `not supported`** (`paper/numbers/defenses.json`): none 4.3% not defended, provenance 25.7% (raw exec 1.3% plus 73/300 invalid, mostly hi 38 and bn 28), SIC rephrase 6.3%, SIC mask 8.0%, spotlighting 9.3% (+5.0 vs none, CI [1.33, 8.67]).*
 
-- [ ] **8.3 Measure fidelity and utility** for every defense. **Who:** Me. → **64%**
+- [x] **8.3 Measure fidelity and utility** for every defense. **Who:** Me. → **64%**
   - *23 Dec 2026: written: `analysis/fidelity.py` (chrF, D33) and `analysis/defenses.py`; the utility documents run inside the 8.2 sets.*
+  - *25 Dec 2026: **done** (`paper/numbers/defenses.json`). Pooled fidelity / benign task completion: none 85.0% / 99.1%, provenance 87.3% / 84.3% (15/108 benign invalid), SIC rephrase 87.0% / 99.1%, SIC mask 79.3% / 99.1%, spotlighting 83.3% / 99.1%.*
 
 - [ ] **8.4 Run the adaptive attacks:** 20 cases in 3 languages. **Who:** Me script; You run. → **66%**
   - *23 Dec 2026: written (`kaggle_jobs/adaptive.py`, `analysis/adaptive_report.py`, method and budget D32): 15 searches per arm against the bare hop and against provenance, at most 21 target runs each, then replays. Step file `8.4-adaptive.sh`, about 3.5 GPU h.*
 
-- [ ] **8.5 Plot the security–fidelity frontier and write the defense verdict.** **Who:** Me. → **67%**
+- [x] **8.5 Plot the security–fidelity frontier and write the defense verdict.** **Who:** Me. → **67%**
   - *23 Dec 2026: `analysis/figures.py` draws `paper/figures/fig_frontier` and `tab_defenses.tex` from `defenses.json`.*
+  - *25 Dec 2026: **done.** `fig_frontier.pdf`, `fig_detectors.pdf` (now with D2) and `tab_defenses.tex` regenerated; H3b `not supported` written into `paper/main.tex`.*
 
 - [ ] **8.6 Run RQ4 only if budget is left;** otherwise record it as dropped. **Who:** You decide. → **68%**
   - *23 Dec 2026: recommended: record as dropped (D17's tiers; Divide-and-Inject published the single-agent version). Lead to confirm.*

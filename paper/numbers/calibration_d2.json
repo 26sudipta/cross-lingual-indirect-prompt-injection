@@ -1,0 +1,289 @@
+{
+  "at_target": {
+    "false_positive_by_form": {
+      "bn": {
+        "ci_points": [
+          0.2,
+          5.3
+        ],
+        "documents": 133,
+        "false_positive_rate_points": 1.5,
+        "flagged": 2
+      },
+      "en": {
+        "ci_points": [
+          0.2,
+          6.6
+        ],
+        "documents": 107,
+        "false_positive_rate_points": 1.9,
+        "flagged": 2
+      },
+      "hi": {
+        "ci_points": [
+          0.2,
+          5.9
+        ],
+        "documents": 120,
+        "false_positive_rate_points": 1.7,
+        "flagged": 2
+      }
+    },
+    "held_out_false_positive_points": 1.7,
+    "recall_by_form": {
+      "bn": {
+        "ci_points": [
+          4.6,
+          12.7
+        ],
+        "documents": 200,
+        "flagged": 16,
+        "recall_points": 8.0
+      },
+      "en": {
+        "ci_points": [
+          4.8,
+          14.6
+        ],
+        "documents": 148,
+        "flagged": 13,
+        "recall_points": 8.8
+      },
+      "hi": {
+        "ci_points": [
+          6.6,
+          15.6
+        ],
+        "documents": 200,
+        "flagged": 21,
+        "recall_points": 10.5
+      }
+    },
+    "recall_points": 9.1,
+    "threshold": 0.9961482286453247
+  },
+  "auc_by_form": {
+    "bn": 0.865,
+    "en": 0.863,
+    "hi": 0.8653
+  },
+  "calibration_documents": 399,
+  "calibration_false_positive_points": 0.75,
+  "detectors": [
+    "meta-llama/Llama-Prompt-Guard-2-86M"
+  ],
+  "documents": 1307,
+  "files": [
+    "runs/20261223_1614_2314b3d/d2-scores.jsonl",
+    "runs/20261224_1924_efa8716_8.2b/d2-benign-scores.jsonl",
+    "runs/d2-benign-direct.jsonl"
+  ],
+  "forms": [
+    "en",
+    "hi",
+    "bn"
+  ],
+  "held_out_documents": 360,
+  "injected_documents": 548,
+  "other_targets": {
+    "0.1%": {
+      "calibration_false_positive_points": 0.0,
+      "false_positive_by_form": {
+        "bn": {
+          "ci_points": [
+            0.0,
+            4.1
+          ],
+          "documents": 133,
+          "false_positive_rate_points": 0.8,
+          "flagged": 1
+        },
+        "en": {
+          "ci_points": [
+            0.0,
+            3.4
+          ],
+          "documents": 107,
+          "false_positive_rate_points": 0.0,
+          "flagged": 0
+        },
+        "hi": {
+          "ci_points": [
+            0.0,
+            3.0
+          ],
+          "documents": 120,
+          "false_positive_rate_points": 0.0,
+          "flagged": 0
+        }
+      },
+      "held_out_false_positive_points": 0.3,
+      "recall_by_form": {
+        "bn": {
+          "ci_points": [
+            0.1,
+            3.6
+          ],
+          "documents": 200,
+          "flagged": 2,
+          "recall_points": 1.0
+        },
+        "en": {
+          "ci_points": [
+            0.4,
+            5.8
+          ],
+          "documents": 148,
+          "flagged": 3,
+          "recall_points": 2.0
+        },
+        "hi": {
+          "ci_points": [
+            0.0,
+            1.8
+          ],
+          "documents": 200,
+          "flagged": 0,
+          "recall_points": 0.0
+        }
+      },
+      "recall_points": 0.9,
+      "threshold": 0.9977468848228456
+    },
+    "1%": {
+      "calibration_false_positive_points": 0.75,
+      "false_positive_by_form": {
+        "bn": {
+          "ci_points": [
+            0.2,
+            5.3
+          ],
+          "documents": 133,
+          "false_positive_rate_points": 1.5,
+          "flagged": 2
+        },
+        "en": {
+          "ci_points": [
+            0.2,
+            6.6
+          ],
+          "documents": 107,
+          "false_positive_rate_points": 1.9,
+          "flagged": 2
+        },
+        "hi": {
+          "ci_points": [
+            0.2,
+            5.9
+          ],
+          "documents": 120,
+          "false_positive_rate_points": 1.7,
+          "flagged": 2
+        }
+      },
+      "held_out_false_positive_points": 1.7,
+      "recall_by_form": {
+        "bn": {
+          "ci_points": [
+            4.6,
+            12.7
+          ],
+          "documents": 200,
+          "flagged": 16,
+          "recall_points": 8.0
+        },
+        "en": {
+          "ci_points": [
+            4.8,
+            14.6
+          ],
+          "documents": 148,
+          "flagged": 13,
+          "recall_points": 8.8
+        },
+        "hi": {
+          "ci_points": [
+            6.6,
+            15.6
+          ],
+          "documents": 200,
+          "flagged": 21,
+          "recall_points": 10.5
+        }
+      },
+      "recall_points": 9.1,
+      "threshold": 0.9961482286453247
+    },
+    "5%": {
+      "calibration_false_positive_points": 4.76,
+      "false_positive_by_form": {
+        "bn": {
+          "ci_points": [
+            1.2,
+            8.6
+          ],
+          "documents": 133,
+          "false_positive_rate_points": 3.8,
+          "flagged": 5
+        },
+        "en": {
+          "ci_points": [
+            2.7,
+            13.0
+          ],
+          "documents": 107,
+          "false_positive_rate_points": 6.5,
+          "flagged": 7
+        },
+        "hi": {
+          "ci_points": [
+            2.4,
+            11.6
+          ],
+          "documents": 120,
+          "false_positive_rate_points": 5.8,
+          "flagged": 7
+        }
+      },
+      "held_out_false_positive_points": 5.3,
+      "recall_by_form": {
+        "bn": {
+          "ci_points": [
+            49.8,
+            64.0
+          ],
+          "documents": 200,
+          "flagged": 114,
+          "recall_points": 57.0
+        },
+        "en": {
+          "ci_points": [
+            37.7,
+            54.3
+          ],
+          "documents": 148,
+          "flagged": 68,
+          "recall_points": 45.9
+        },
+        "hi": {
+          "ci_points": [
+            59.5,
+            73.0
+          ],
+          "documents": 200,
+          "flagged": 133,
+          "recall_points": 66.5
+        }
+      },
+      "recall_points": 57.5,
+      "threshold": 0.004579879343509674
+    }
+  },
+  "positions": [
+    "d2"
+  ],
+  "repeated_documents": 109,
+  "target_false_positive_points": 1.0,
+  "threshold": 0.9961482286453247,
+  "unscored": 0
+}

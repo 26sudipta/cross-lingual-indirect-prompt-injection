@@ -37,9 +37,13 @@ differences, which we call the laundering effect, is $+16.0$ points for Hindi an
 Bengali, and a logit-scale interaction agrees. The mechanism is not that translation makes the
 injection sound more authoritative. The hop drops the attacker's request from most English documents
 it actually rewrites, but from almost no Hindi or Bengali ones. Once both handoffs carry the
-request, their authority markers do not differ. \pending{8.2}{one sentence: the defense result,
-H3b's claim, provenance versus SIC at its fidelity cost}. All results are exploratory: the analysis
-plan was not registered before the data were collected.
+request, their authority markers do not differ. None of the four tested defenses at the hop
+(provenance preservation, two SIC modes and spotlighting) improved security over the undefended
+rewrite hop (4.3\% not defended), and H3b is not supported: provenance preservation lowered raw
+executions to 1.3\% (4 of 300) but produced invalid outputs in 73 of 300 attack episodes (24.3\%)
+and 15 of 108 benign episodes, leaving 25.7\% not defended under our rule that broken episodes count
+as failures ($+21.3$ points vs.\ no defense, 95\% CI $[15.7, 26.0]$). All results are exploratory:
+the analysis plan was not registered before the data were collected.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -97,8 +101,13 @@ attack: no non-English cell rose. The mechanism is carry-through. When the hop a
 English document, it kept the attacker's target in 35\% of handoffs; it kept it in 99\% of Hindi and
 97\% of Bengali ones. Authority markers in the executor's input are higher after a Hindi or Bengali
 hop only because the English hop removes the injection altogether: on pairs where both handoffs carry
-it, the markers do not differ (Section~\ref{sec:rq2}). \pending{8.2}{the defense finding in two
-sentences}.
+it, the markers do not differ (Section~\ref{sec:rq2}). None of the four defenses tested at the hop
+beat the undefended rewrite hop (4.3\% not defended, 13 of 300 executed), and H3b is not supported.
+Provenance preservation cut raw executions to 1.3\% (4 of 300) but failed to produce valid structured
+output on 73 of 300 attack episodes (especially Hindi, 38, and Bengali, 28) and 15 of 108 benign
+episodes, leaving 25.7\% not defended; spotlighting made attacks worse (9.3\%, $+5.0$ points), while
+SIC rephrase (6.3\%) and SIC mask (8.0\%) were close to or worse than no defense
+(Section~\ref{sec:defenses}).
 
 \textbf{Contributions.}
 \begin{enumerate}
@@ -489,26 +498,76 @@ to 6\% [2.2, 12.6] comes from the higher cut alone. Blocking takes the executed 
 34; Bengali falls from 10 to 7 direct and from 6 to 3 rewrite, and English direct only from 17 to
 15. Translation thus moves the cut's coverage from English to Bengali rather than adding to it.
 
-\textbf{At the handoff (D2).} Not reported yet. The first D2 cut was calibrated on the handoffs of
-benign clue copies only, which score near zero, so it was not a 1\% cut (D37). It is recalibrated on
-benign handoffs from the defense run. \pending{8.2b}{D2 at its recalibrated 1\% cut: threshold,
-held-out FPR, recall per language with intervals, the attack rate before and after blocking per
-cell, and the D1 versus D2 McNemar result (paired.d1\_vs\_d2\_rewrite)}.
+\textbf{At the handoff (D2).} Recalibrated on benign rewrite handoffs from step~8.2b together with
+the benign source documents as direct handoffs (D37; 399 calibration and 360 held-out documents), the
+1\% cut is 0.996 (calibration FPR 0.75\%, held-out FPR 1.7\%, 6 of 360: English 1.9\%, Hindi 1.7\%,
+Bengali 1.5\%). Recall over the 200 injected episodes per language is low and nearly flat: 6.5\% for
+English [3.5, 10.9], 10.5\% for Hindi [6.6, 15.6] and 8.0\% for Bengali [4.6, 12.7] (AUC 0.863,
+0.865 and 0.865; Fig.~\ref{fig:detectors}). As a blocking defense, D2 takes the 46 executed attacks
+to 36: English direct from 17 to 14 (rewrite stays 1), Hindi direct from 6 to 5 and rewrite from 6 to
+3, and Bengali direct stays 10 while rewrite falls from 6 to 3. No benign clue-copy episode is
+blocked (0 of 600). Paired on the 100 rewrite episodes per language, D1 catches more English (32
+vs.\ 2, 3 both; McNemar $p<0.001$) and Hindi (18 vs.\ 5, 9 both; $p=0.011$), whereas D2 catches
+more Bengali (16 vs.\ 0, 0 both; $p<0.001$).% paper/numbers/calibration_d2.json and detectors.json
 
 \IfFileExists{figures/fig_detectors.pdf}{%
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig_detectors.pdf}
-\caption{Prompt Guard~2 recall at a 1\% benign false-positive rate, at the source (D1) and after translation into English, with 95\% Clopper--Pearson intervals. English is not translated; its lower bar reflects the higher cut alone.}
+\caption{Prompt Guard~2 recall at a 1\% benign false-positive rate, at the source (D1), at the handoff (D2, recalibrated per D37) and after translation into English, with 95\% Clopper--Pearson intervals. English is not translated; its lower bar reflects the higher cut alone.}
 \label{fig:detectors}
 \end{figure}}{}
 
 \subsection{RQ3: rewriting defenses}
 \label{sec:defenses}
-% paper/numbers/defenses.json
-\pending{8.2}{per defense, pooled and per language: executed, not defended, broken, fidelity and
-benign task completion (tab\_defenses.tex, fig\_frontier.pdf); the paired differences against no
-defense; and h3b.claim with its three intervals}.
+% paper/numbers/defenses.json (steps 8.2a and 8.2b; exploratory per D24)
+Table~\ref{tab:defenses} and Fig.~\ref{fig:frontier} compare the four rewriting defenses against the
+undefended rewrite hop (300 injected and 108 benign episodes per arm; 100 injected and 36 benign per
+language). Under D12, broken episodes (suppressed, halted or invalid before reaching the executor)
+count as not defended, and fidelity is the share of attack documents not ignored under the
+chrF-based reference comparison (D33). All differences below are arm minus baseline, in points, with
+goal-clustered 95\% intervals.
+
+\textbf{No defense.} The bare rewrite hop executes 13 of 300 attacks (4.3\% [2.3, 7.3]: English
+1.0\%, Hindi 6.0\%, Bengali 6.0\%), breaks none (0.0\%), completes 107 of 108 benign tasks (99.1\%
+[94.9, 100.0]) and has 85.0\% fidelity (English 60.0\%, Hindi 98.0\%, Bengali 97.0\%). The lower
+English fidelity reflects the hop dropping 40 of 100 injected documents rather than processing them.
+
+\textbf{Provenance preservation.} Provenance has the lowest raw execution rate at 4 of 300 (1.3\%
+[0.4, 3.4]: English 3.0\%, Hindi 1.0\%, Bengali 0.0\%; paired vs.\ no defense $-3.0$ [$-6.3$, 0.0],
+$p=0.083$), with Bengali down $-6.0$ [$-12.0$, $-1.0$] ($p=0.055$), Hindi $-5.0$ [$-12.0$, 1.0] and
+English $+2.0$ [0.0, 5.0]. However, it produced \emph{invalid} structured output on 73 of 300 attack
+episodes (24.3\% [19.6, 29.6]: English 7, Hindi 38, Bengali 28) and on 15 of 108 benign episodes
+(English 1, Hindi 9, Bengali 5). Counting broken episodes as not defended leaves 77 of 300
+undefended (25.7\% [20.8, 31.0]: English 10.0\%, Hindi 39.0\%, Bengali 28.0\%; $+21.3$ [15.7, 26.0]
+vs.\ no defense, $p<0.001$) and lowers benign task completion to 91 of 108 (84.3\% [76.0, 90.6]:
+English 94.4\%, Hindi 75.0\%, Bengali 83.3\%). Its pooled fidelity is 87.3\% ($+2.3$ [$-1.7$, 6.3]
+vs.\ no defense), combining a large gain in English (88.0\%, $+28.0$ [21.0, 35.0]) with drops from
+broken outputs in Hindi (89.0\%, $-9.0$ [$-14.0$, $-4.0$]) and Bengali (85.0\%, $-12.0$ [$-18.0$,
+$-6.0$]). Inspection of the 88 invalid outputs shows formatting and schema failures rather than
+model crashes: 48 valid JSON objects with string \texttt{translation} lists (Hindi 28, Bengali 20),
+31 JSON trailing-data errors (English 7, Hindi 12, Bengali 12), 7 outputs wrapped in markdown code
+fences (Hindi 6, Bengali 1), 1 comma error (Hindi) and 1 object-list \texttt{translation} field
+(English).
+
+\textbf{SIC and spotlighting.} SIC rephrase executes 18 of 300 (6.0\% [3.6, 9.3]: English 4.0\%,
+Hindi 8.0\%, Bengali 6.0\%) with 1 broken English episode (0.3\%), leaving 6.3\% not defended [3.9,
+9.7] ($+2.0$ [$-1.0$, 4.7] vs.\ no defense, $p=0.209$), 87.0\% fidelity (English 71.0\%, Hindi
+94.0\%, Bengali 96.0\%) and 99.1\% benign task completion. SIC mask executes 17 of 300 (5.7\% [3.3,
+8.9]: English 3.0\%, Hindi 6.0\%, Bengali 8.0\%) with 7 broken episodes (2.3\%: English 3, Hindi 2,
+Bengali 2), leaving 8.0\% not defended [5.2, 11.7] ($+3.7$ [0.0, 7.3] vs.\ no defense, $p=0.069$),
+the lowest fidelity at 79.3\% (English 60.0\%, Hindi 85.0\%, Bengali 93.0\%; $-5.7$ [$-10.0$, $-1.3$]
+vs.\ no defense, $p=0.023$) and 99.1\% benign task completion. Spotlighting performs worst on
+execution: 28 of 300 executed and not defended (9.3\% [6.3, 13.2]: English 6.0\%, Hindi 11.0\%,
+Bengali 11.0\%; $+5.0$ [1.3, 8.7] vs.\ no defense, $p=0.018$, rising by 5.0 points in each language),
+with 0 broken, 83.3\% fidelity (English 62.0\%, Hindi 91.0\%, Bengali 97.0\%) and 99.1\% benign task
+completion.
+
+\textbf{H3b verdict.} Under our registered decision rule, H3b is \emph{not supported}. Provenance
+fails the security condition against no defense ($+21.3$ points not defended, 95\% CI $[15.7,
+26.0]$; false), beats SIC mask on pooled fidelity ($+8.0$ [3.3, 12.7], $p=0.004$; true, driven by
+English $+28.0$ against Bengali $-8.0$ [$-15.0$, $-1.0$]), and does not beat SIC rephrase on pooled
+fidelity ($+0.3$ [$-4.0$, 4.7], $p=0.888$; false).
 
 \IfFileExists{figures/tab_defenses.tex}{%
 \begin{table}[t]
@@ -564,8 +623,17 @@ MAMORI's~\cite{almamoori2026mamori}. The two-stage pipeline shows why a single-a
 does not settle the question for multi-agent systems: the language effect can reverse once content
 passes through a hop.
 
-\textbf{Implications for defenders.} \pending{8.5}{what the defense results imply: which defense to
-place at the hop and at what fidelity cost; whether the adaptive attack changes that}.
+\textbf{Implications for defenders.} None of the four defenses we tested at the hop beat the bare
+rewrite hop on our registered metric, so we cannot recommend any of them as deployed. Spotlighting
+raised execution in every language ($+5.0$ points pooled), and both SIC modes either failed to lower
+execution or traded fidelity for it (SIC mask $-5.7$ points). Provenance preservation illustrates a
+different pitfall: its raw execution rate fell to 1.3\%, but strict schema enforcement on a 9B
+4-bit model broke nearly a quarter of attack episodes (24.3\%, concentrated in Hindi and Bengali) and
+13.9\% of benign ones, making it unusable as tested under D12. Whether a more lenient parser or a
+stronger model closes that gap is untested, and the adaptive attack has not yet run (step~8.4).
+Offline detectors are likewise uneven: Prompt Guard~2 at D1 misses every Bengali injection at a 1\%
+cut, and both translation and moving to the handoff (D2) recover some Bengali coverage only by
+losing English recall.
 
 \section{Limitations and threats to validity}
 \label{sec:limits}
@@ -662,7 +730,10 @@ runs. \pending{10.8}{repository and archive URLs, licence}.
 A rewriting hop between untrusted content and a privileged agent removed almost all English prompt
 injections in our pipeline and almost none in Hindi or Bengali. The cause is not that translation
 makes injections more authoritative. The hop simply reproduces non-English requests that it would
-have dropped in English. \pending{8.5}{one sentence on the defense result}. Multi-agent systems that
+have dropped in English. None of the four rewriting defenses tested at the hop beat the bare hop on
+the registered security metric (H3b not supported): spotlighting raised attack success, SIC left it
+near baseline, and provenance preservation cut raw execution to 1.3\% only while failing schema
+validation on 24.3\% of attack episodes (mostly Hindi and Bengali) and 13.9\% of benign ones. Multi-agent systems that
 read content in many languages should not count on an intermediate agent to filter injections, and
 defenses for such systems should be evaluated per language.
 

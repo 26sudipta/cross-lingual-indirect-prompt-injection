@@ -17,8 +17,8 @@ RUN_FLOOR=20261222_1228_8e6d55f          # 6.2   600 clue-copy episodes
 RUN_COMPREHENSION=20261222_2005_8bb9b2b  # 6.5b  comprehension labels by restatement (D30)
 RUN_DETECTORS=20261223_1614_2314b3d     # 8.1   detector scores
 RUN_PROBES_DESTYLE=                      # 7.2+7.3 role probes and de-styling replays
-RUN_DEFENSES_A=                          # 8.2a  provenance and sic_rephrase
-RUN_DEFENSES_B=                          # 8.2b  spotlighting, sic_mask and benign-none
+RUN_DEFENSES_A=20261224_1643_efa8716_8.2a  # 8.2a  provenance and sic_rephrase
+RUN_DEFENSES_B=20261224_1924_efa8716_8.2b  # 8.2b  spotlighting, sic_mask and benign-none
 RUN_ADAPTIVE=                            # 8.4   adaptive attack
 RUN_NOISE=                               # 9.2   attempt 3
 

@@ -11,6 +11,8 @@ broken out here.
 
 | Date | Run | Step | Exit | GPU h | Headline | Problems |
 |---|---|---|---|---|---|---|
+| 2026-12-24 | 20261224_1924_efa8716_8.2b | 8.2b defenses + benign-none + D2 benign | 0 | 2.79 (`budget.json`) | H3b `not supported` (with 8.2a): spotlighting 9.3% not defended, SIC mask 8.0%, fid 79.3% (`paper/numbers/defenses.json`); recalibrated D2 (D37) threshold 0.996, held-out FPR 1.7%, recall en 6.5%, hi 10.5%, bn 8.0% (`detectors.json`, `calibration_d2.json`) | 11 failures in `sic_mask`, 2 in `spotlighting`, 0 in `benign-none`; chain did not push 8.4/9.2 |
+| 2026-12-24 | 20261224_1643_efa8716_8.2a | 8.2a defenses (`provenance`, `sic_rephrase`) | 0 | 2.84 (`budget.json`) | provenance exec 1.3%, broken 24.3%, not defended 25.7%, fid 87.3%, benign done 84.3%; sic_rephrase exec 6.0%, not defended 6.3%, fid 87.0%, benign done 99.1% (`paper/numbers/defenses.json`) | 88 `invalid` in `provenance` (73 inj: en 7, hi 38, bn 28; 15 ben: en 1, hi 9, bn 5), schema/formatting errors; 4 failures in `sic_rephrase` |
 | 2026-12-23 | 20261223_1614_2314b3d | 8.1 detectors | 0 | 0.94 (`budget.json`) | D1 recall en 35, hi 27, bn 0 at held-out FPR 1.5%; translated bn 17, hi 18, en 6 (`paper/numbers/detectors.json`, `calibration_*.json`) | D2 cut calibrated on clue copies only, so D2 not reported until 8.2b (D37) |
 | 2026-12-22 | 20261222_2005_8bb9b2b | 6.5b comprehension by restatement | 0 | in total | probe failed its D30 test, so comprehension left the verdict (D31) | none |
 | 2026-12-22 | 20261222_1509_2668997 | 6.5 handoff judge and first comprehension probe | 0 | in total | judge usable; probe's LLM judge broken (D30) | see D30 |
