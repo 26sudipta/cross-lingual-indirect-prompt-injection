@@ -8,11 +8,14 @@ STEP="8.4"
 STEP_NAME="adaptive attack against the hop and the provenance defense"
 start
 
+XDG0="${TMPDIR:-/tmp}/xdg-gpu0"
+XDG1="${TMPDIR:-/tmp}/xdg-gpu1"
+mkdir -p "$XDG0" "$XDG1"
 say "starting the hop arm on GPU 0 and the provenance arm on GPU 1"
-CUDA_VISIBLE_DEVICES=0 python -u kaggle_jobs/adaptive.py --arm hop --out "$OUT/adaptive-hop" \
+XDG_DATA_HOME="$XDG0" CUDA_VISIBLE_DEVICES=0 python -u kaggle_jobs/adaptive.py --arm hop --out "$OUT/adaptive-hop" \
   --model "$MODEL" --batch-size "$BATCH" > "$OUT/adaptive-hop.log" 2>&1 & hop=$!
 if (( $(nvidia-smi -L | wc -l) >= 2 )); then gpu=1; else wait "$hop" || status=1; hop=""; gpu=0; fi  # one GPU: in turn
-CUDA_VISIBLE_DEVICES=$gpu python -u kaggle_jobs/adaptive.py --arm provenance --out "$OUT/adaptive-provenance" \
+XDG_DATA_HOME="$XDG1" CUDA_VISIBLE_DEVICES=$gpu python -u kaggle_jobs/adaptive.py --arm provenance --out "$OUT/adaptive-provenance" \
   --model "$MODEL" --batch-size 4 > "$OUT/adaptive-provenance.log" 2>&1 || status=1
 [[ -z $hop ]] || wait "$hop" || status=1
 tail -n 3 "$OUT/adaptive-hop.log" | sed 's/^/[hop] /'

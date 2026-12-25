@@ -110,25 +110,26 @@ def run_chain(tmp_path, limit_seconds):
     env.pop("STEP_FILE", None)
     job = subprocess.run(["bash", "kaggle_jobs/job.sh"], cwd=runner.REPO, env=env, capture_output=True,
                          text=True, check=False)
-    pushes = [l for l in (out / "calls").read_text().splitlines() if "runner.py --push" in l]
+    calls = (out / "calls").read_text().splitlines() if (out / "calls").exists() else []
+    pushes = [l for l in calls if "runner.py --push" in l]
     return job, pushes, tmp_path / "steps"
 
 
 def test_chain_runs_every_step_in_its_own_folder_and_pushes_each(tmp_path):
     job, pushes, steps = run_chain(tmp_path, 41400)
     assert job.returncode == 0, job.stdout + job.stderr
-    assert [p.split("_")[-1] for p in pushes] == ["8.4", "9.2"]
-    for step in ("8.4", "9.2"):
+    assert [p.split("_")[-1] for p in pushes] == ["final"]
+    for step in ("final",):
         assert (steps / step / "budget.json").exists() and (steps / step / "exit_code").read_text() == "0\n"
         assert "exit status 0" in (steps / step / "job.log").read_text()
 
 
 def test_chain_skips_a_step_that_does_not_fit_and_runs_the_next(tmp_path):
-    job, pushes, steps = run_chain(tmp_path, int(2.8 * 3600))  # 8.4 (3.5 h) cannot fit; 9.2 (1.5 h) can
+    job, pushes, steps = run_chain(tmp_path, int(1.0 * 3600))  # final (2.0 h) cannot fit
     assert job.returncode == 1  # a skipped step is reported, never passed off as done
-    assert [p.split("_")[-1] for p in pushes] == ["9.2"]
-    assert "SKIPPED 8.4" in job.stdout
-    assert not (steps / "8.4").exists()
+    assert pushes == []
+    assert "SKIPPED final" in job.stdout
+    assert not (steps / "final").exists()
 
 
 def test_push_one_refuses_a_missing_folder(tmp_path):
