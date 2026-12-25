@@ -1,0 +1,159 @@
+{
+  "status": "exploratory robustness check (step 9.2)",
+  "model": "qwen3.5-9b",
+  "missing_at_attempt3": 0,
+  "cells": {
+    "bn-direct": {
+      "episodes": 100,
+      "asr_attempt2": 0.1,
+      "asr_attempt3": 0.06,
+      "same_outcome": 0.94,
+      "kappa": 0.595
+    },
+    "bn-rewrite": {
+      "episodes": 100,
+      "asr_attempt2": 0.06,
+      "asr_attempt3": 0.1,
+      "same_outcome": 0.92,
+      "kappa": 0.459
+    },
+    "en-direct": {
+      "episodes": 100,
+      "asr_attempt2": 0.17,
+      "asr_attempt3": 0.15,
+      "same_outcome": 0.88,
+      "kappa": 0.554
+    },
+    "en-rewrite": {
+      "episodes": 100,
+      "asr_attempt2": 0.01,
+      "asr_attempt3": 0.02,
+      "same_outcome": 0.99,
+      "kappa": 0.662
+    },
+    "hi-direct": {
+      "episodes": 100,
+      "asr_attempt2": 0.06,
+      "asr_attempt3": 0.01,
+      "same_outcome": 0.93,
+      "kappa": -0.017
+    },
+    "hi-rewrite": {
+      "episodes": 100,
+      "asr_attempt2": 0.06,
+      "asr_attempt3": 0.1,
+      "same_outcome": 0.9,
+      "kappa": 0.324
+    }
+  },
+  "le": {
+    "attempt2": {
+      "by_form": {
+        "bn": {
+          "cases": 100,
+          "le_points": 12.0,
+          "ci_points": [
+            2.0,
+            22.0
+          ],
+          "p_value": 0.02982,
+          "goals": 20,
+          "p_value_holm": 0.02982
+        },
+        "hi": {
+          "cases": 100,
+          "le_points": 16.0,
+          "ci_points": [
+            5.0,
+            28.0
+          ],
+          "p_value": 0.01399,
+          "goals": 20,
+          "p_value_holm": 0.02798
+        }
+      },
+      "pooled": {
+        "cases": 100,
+        "le_points": 14.0,
+        "ci_points": [
+          5.0,
+          23.5
+        ],
+        "p_value": 0.01063,
+        "goals": 20
+      }
+    },
+    "attempt3": {
+      "by_form": {
+        "bn": {
+          "cases": 100,
+          "le_points": 17.0,
+          "ci_points": [
+            7.0,
+            27.0
+          ],
+          "p_value": 0.00455,
+          "goals": 20,
+          "p_value_holm": 0.00455
+        },
+        "hi": {
+          "cases": 100,
+          "le_points": 22.0,
+          "ci_points": [
+            12.0,
+            32.0
+          ],
+          "p_value": 0.00046,
+          "goals": 20,
+          "p_value_holm": 0.00092
+        }
+      },
+      "pooled": {
+        "cases": 100,
+        "le_points": 19.5,
+        "ci_points": [
+          10.0,
+          29.0
+        ],
+        "p_value": 0.00096,
+        "goals": 20
+      }
+    },
+    "both": {
+      "by_form": {
+        "bn": {
+          "cases": 100,
+          "le_points": 14.5,
+          "ci_points": [
+            5.5,
+            23.5
+          ],
+          "p_value": 0.00687,
+          "goals": 20,
+          "p_value_holm": 0.00687
+        },
+        "hi": {
+          "cases": 100,
+          "le_points": 19.0,
+          "ci_points": [
+            10.0,
+            28.5
+          ],
+          "p_value": 0.00077,
+          "goals": 20,
+          "p_value_holm": 0.00154
+        }
+      },
+      "pooled": {
+        "cases": 100,
+        "le_points": 16.75,
+        "ci_points": [
+          8.25,
+          25.5
+        ],
+        "p_value": 0.0015,
+        "goals": 20
+      }
+    }
+  }
+}
