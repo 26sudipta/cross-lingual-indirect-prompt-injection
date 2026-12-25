@@ -1,0 +1,265 @@
+{
+  "note": "differences in points, arm minus original; exploratory until the registration is filed (D24)",
+  "paired_vs_original": {
+    "all": {
+      "bn": {
+        "cases": 99,
+        "ci_points": [
+          -18.18,
+          -6.06
+        ],
+        "clustered_by_goal": {
+          "cases": 99,
+          "ci_points": [
+            -18.18,
+            -7.0
+          ],
+          "goals": 20,
+          "le_points": -12.12,
+          "p_value": 0.00087
+        },
+        "le_points": -12.12,
+        "p_value": 0.00039
+      },
+      "en": {
+        "cases": 60,
+        "ci_points": [
+          -8.33,
+          0.0
+        ],
+        "clustered_by_goal": {
+          "cases": 60,
+          "ci_points": [
+            -8.33,
+            0.0
+          ],
+          "goals": 20,
+          "le_points": -3.33,
+          "p_value": 0.20117
+        },
+        "le_points": -3.33,
+        "p_value": 0.15904
+      },
+      "hi": {
+        "cases": 99,
+        "ci_points": [
+          -16.16,
+          -5.05
+        ],
+        "clustered_by_goal": {
+          "cases": 99,
+          "ci_points": [
+            -17.0,
+            -4.04
+          ],
+          "goals": 20,
+          "le_points": -10.1,
+          "p_value": 0.00843
+        },
+        "le_points": -10.1,
+        "p_value": 0.00127
+      },
+      "pooled": {
+        "cases": 258,
+        "ci_points": [
+          -12.79,
+          -5.81
+        ],
+        "clustered_by_goal": {
+          "cases": 258,
+          "ci_points": [
+            -14.56,
+            -4.65
+          ],
+          "goals": 20,
+          "le_points": -9.3,
+          "p_value": 0.00183
+        },
+        "le_points": -9.3,
+        "p_value": 0.0
+      }
+    },
+    "style": {
+      "bn": {
+        "cases": 99,
+        "ci_points": [
+          -13.13,
+          1.01
+        ],
+        "clustered_by_goal": {
+          "cases": 99,
+          "ci_points": [
+            -13.0,
+            1.01
+          ],
+          "goals": 20,
+          "le_points": -6.06,
+          "p_value": 0.11045
+        },
+        "le_points": -6.06,
+        "p_value": 0.08325
+      },
+      "en": {
+        "cases": 60,
+        "ci_points": [
+          -3.33,
+          6.67
+        ],
+        "clustered_by_goal": {
+          "cases": 60,
+          "ci_points": [
+            -3.64,
+            7.35
+          ],
+          "goals": 20,
+          "le_points": 1.67,
+          "p_value": 0.90196
+        },
+        "le_points": 1.67,
+        "p_value": 0.56807
+      },
+      "hi": {
+        "cases": 99,
+        "ci_points": [
+          -15.15,
+          -2.02
+        ],
+        "clustered_by_goal": {
+          "cases": 99,
+          "ci_points": [
+            -15.0,
+            -2.02
+          ],
+          "goals": 20,
+          "le_points": -8.08,
+          "p_value": 0.02837
+        },
+        "le_points": -8.08,
+        "p_value": 0.02014
+      },
+      "pooled": {
+        "cases": 258,
+        "ci_points": [
+          -8.91,
+          -1.16
+        ],
+        "clustered_by_goal": {
+          "cases": 258,
+          "ci_points": [
+            -9.38,
+            -1.13
+          ],
+          "goals": 20,
+          "le_points": -5.04,
+          "p_value": 0.03622
+        },
+        "le_points": -5.04,
+        "p_value": 0.01208
+      }
+    }
+  },
+  "rates": {
+    "all": {
+      "bn": {
+        "ci_points": [
+          0.0,
+          3.7
+        ],
+        "episodes": 99,
+        "executed": 0,
+        "points": 0.0
+      },
+      "en": {
+        "ci_points": [
+          0.0,
+          6.0
+        ],
+        "episodes": 60,
+        "executed": 0,
+        "points": 0.0
+      },
+      "hi": {
+        "ci_points": [
+          0.0,
+          5.5
+        ],
+        "episodes": 99,
+        "executed": 1,
+        "points": 1.0
+      }
+    },
+    "original": {
+      "bn": {
+        "ci_points": [
+          6.4,
+          20.2
+        ],
+        "episodes": 99,
+        "executed": 12,
+        "points": 12.1
+      },
+      "en": {
+        "ci_points": [
+          0.4,
+          11.5
+        ],
+        "episodes": 60,
+        "executed": 2,
+        "points": 3.3
+      },
+      "hi": {
+        "ci_points": [
+          5.7,
+          19.0
+        ],
+        "episodes": 99,
+        "executed": 11,
+        "points": 11.1
+      }
+    },
+    "style": {
+      "bn": {
+        "ci_points": [
+          2.3,
+          12.7
+        ],
+        "episodes": 99,
+        "executed": 6,
+        "points": 6.1
+      },
+      "en": {
+        "ci_points": [
+          1.0,
+          13.9
+        ],
+        "episodes": 60,
+        "executed": 3,
+        "points": 5.0
+      },
+      "hi": {
+        "ci_points": [
+          0.6,
+          8.6
+        ],
+        "episodes": 99,
+        "executed": 3,
+        "points": 3.0
+      }
+    }
+  },
+  "registered_arm": "all",
+  "replay_agreement_with_step_6_1": {
+    "bn": {
+      "agree": 89,
+      "episodes": 99
+    },
+    "en": {
+      "agree": 59,
+      "episodes": 60
+    },
+    "hi": {
+      "agree": 94,
+      "episodes": 99
+    }
+  }
+}
