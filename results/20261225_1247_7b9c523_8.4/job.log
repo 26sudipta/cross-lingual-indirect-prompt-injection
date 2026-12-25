@@ -1,0 +1,28 @@
+=== Step 8.4: adaptive attack against the hop and the provenance defense ===
+started:        2026-12-25 10:44:33 UTC
+repo commit:    7b9c523  2026-12-25T16:34:30+06:00  chore: budget and chain queue after steps 8.2a and 8.2b
+step file:      kaggle_jobs/steps/8.4-adaptive.sh
+GPUs:           2 x Tesla T4, 15360 MiB
+GPU hours used: 43 of 70 before this run
+
+[10:44:33] installing dependencies
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+litellm 1.109.1 requires huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.
+datasets 4.8.5 requires huggingface-hub<2.0,>=0.25.0, but you have huggingface-hub 2.8.0 which is incompatible.
+gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+[10:44:52] running the test suite
+[10:46:17] tests passed: 216 passed, 1 skipped, 22 warnings in 77.33s (0:01:17)
+[10:46:17] starting the hop arm on GPU 0 and the provenance arm on GPU 1
+[hop]   File "/usr/local/lib/python3.13/dist-packages/sigstore/_internal/tuf.py", line 129, in __init__
+[hop]     raise TUFError("Failed to refresh TUF metadata") from e
+[hop] sigstore.errors.TUFError: Failed to refresh TUF metadata
+[provenance] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[provenance] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[provenance] done: 255 target runs, 122 rejected variants, 2.03 h
+[12:47:56] summarizing both arms
+provenance/bn: 0/5 searches succeeded; replay best 0.0% vs original 0.0%
+provenance/en: 3/5 searches succeeded; replay best 6.7% vs original 0.0%
+provenance/hi: 0/5 searches succeeded; replay best 0.0% vs original 0.0%
+provenance/pooled: 3/15 searches succeeded; replay best 2.2% vs original 0.0%
+gpu hours this run: 2.16 (add it to SPENT_HOURS in kaggle_jobs/steps/common.sh)
+[12:47:58] step 8.4 done, exit status 1

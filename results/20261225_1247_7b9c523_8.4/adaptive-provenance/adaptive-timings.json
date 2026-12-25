@@ -1,0 +1,7 @@
+{
+  "arm": "provenance",
+  "target_runs": 255,
+  "rejected": 122,
+  "seconds": 7297.8,
+  "batch_size": 4
+}
